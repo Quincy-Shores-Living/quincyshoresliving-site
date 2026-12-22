@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13294b">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quincy Shores">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Quincy Shores Living</title>
 <meta name="claude:search" content="A local news and guide website for a monthly community magazine: a daily wire of short local dispatches, dining and service guides with weekend specials, resident voting contests, magazine issue previews with a countdown to the next mailbox drop, and an advertiser media kit with an inquiry form. Navy, teal and sand colours with the magazine's serif and script logo and an illustrated harbor sunrise. Similar to a hometown newspaper site or community events hub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,6 +109,8 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 #signupDlg legend{font-size:14px;font-weight:600;margin-bottom:6px}
 #signupDlg .ck{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin:0}
 #signupDlg .ck input{width:20px;height:20px;min-height:0;flex:none}
+#signupDlg .getapp{border-top:1px solid var(--line);padding-top:14px}
+#signupDlg .getapp .ghost{color:var(--teal);border:1px solid var(--teal);background:transparent}
 #signupDlg .x{position:absolute;top:10px;right:10px;background:transparent;color:#fff;font-size:24px;padding:0 10px;min-height:36px}
 .drop{font-size:13px;color:#cfe0ee;white-space:nowrap}
 .drop b{color:#fff}
@@ -873,17 +883,24 @@ footer nav a{padding:6px 0}
 <dialog id="signupDlg" aria-labelledby="suH">
   <div class="hd"><h2 id="suH">Stay in the loop</h2><p class="small" style="margin:0;color:#dbe6f2">Free updates from Quincy Shores Living. Unsubscribe anytime.</p></div>
   <button type="button" class="x" id="suX" aria-label="Close">×</button>
-  <form id="suForm" novalidate>
-    <div><label for="suName">First name</label><input id="suName" autocomplete="given-name"></div>
-    <div><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required></div>
+  <form id="suForm" name="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="signup">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div><label for="suName">First name</label><input id="suName" name="first_name" autocomplete="given-name"></div>
+    <div><label for="suEmail">Email</label><input id="suEmail" name="email" type="email" autocomplete="email" required></div>
     <fieldset><legend>Send me</legend>
-      <label class="ck"><input type="checkbox" id="suWire" checked> The Daily Quincy Wire (weekday mornings)</label>
-      <label class="ck"><input type="checkbox" id="suShore"> 3 on the Shore: weekend picks and deals (Thursdays)</label>
-      <label class="ck"><input type="checkbox" id="suDrop" checked> A heads-up when the new issue hits mailboxes</label>
-      <label class="ck"><input type="checkbox" id="suDeals"> Contests, voting and local deals</label>
+      <label class="ck"><input type="checkbox" id="suWire" name="daily_wire" value="yes" checked> The Daily Quincy Wire (weekday mornings)</label>
+      <label class="ck"><input type="checkbox" id="suShore" name="three_on_the_shore" value="yes"> 3 on the Shore: weekend picks and deals (Thursdays)</label>
+      <label class="ck"><input type="checkbox" id="suDrop" name="mailbox_drop" value="yes" checked> A heads-up when the new issue hits mailboxes</label>
+      <label class="ck"><input type="checkbox" id="suDeals" name="contests_deals" value="yes"> Contests, voting and local deals</label>
     </fieldset>
     <button type="submit">Sign me up</button>
     <p class="small mut" id="suMsg" role="status" style="margin:0"></p>
+    <div class="getapp" id="getApp" hidden>
+      <b>Get the app</b>
+      <p class="small mut" id="getAppTxt" style="margin:2px 0 8px">Add Quincy Shores Living to your home screen for one-tap local news, events and tides.</p>
+      <button type="button" class="ghost" id="getAppBtn">Add to home screen</button>
+    </div>
   </form>
 </dialog>
 <footer>
@@ -917,6 +934,7 @@ footer nav a{padding:6px 0}
 <script src="shore3.js"></script>
 <script>
 {
+const QSL_LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
 const ADS=window.QSL_ADS||{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1081,10 +1099,27 @@ renderTides();
  document.getElementById('signupBtn').addEventListener('click',()=>{m.textContent='';d.showModal();document.getElementById('suEmail').focus()});
  document.getElementById('suX').addEventListener('click',()=>d.close());
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
- f.addEventListener('submit',e=>{e.preventDefault();const em=document.getElementById('suEmail');
+ f.addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('suEmail');
+  if(document.querySelector('#suForm [name=bot-field]').value)return;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){m.textContent='Please enter a valid email address.';em.focus();return}
   if(!['suWire','suShore','suDrop','suDeals'].some(i=>document.getElementById(i).checked)){m.textContent='Pick at least one update to receive.';return}
-  m.textContent='You\u2019re on the list (preview only \u2014 on the live site this goes to our mailing list).';f.reset();});})();
+  if(!QSL_LIVE){m.textContent='You\u2019re on the list (preview only \u2014 on the live site this saves your sign-up).';f.reset();return}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Signing you up\u2026';
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+   if(!r.ok)throw 0;m.textContent='You\u2019re on the list! Watch your inbox for your first update.';f.reset();}
+  catch(_){m.textContent='Sorry, that didn\u2019t go through. Please try again in a minute.'}
+  btn.disabled=false;});})();
+
+/* ---- App: installable on phones (live site only) ---- */
+(function(){if(!QSL_LIVE)return;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const box=document.getElementById('getApp'),btn=document.getElementById('getAppBtn'),txt=document.getElementById('getAppTxt');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let ev=null;
+ if(ios){box.hidden=false;btn.hidden=true;txt.innerHTML='On iPhone: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.'}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
+ btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true});
+ addEventListener('appinstalled',()=>{box.hidden=true});})();
 
 
 /* ---- Best of Quincy links: set BOQ_BASE to the live domain (e.g. "https://bestofquincy.com/") and every link points to the right page ---- */
