@@ -182,6 +182,15 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .issue-tease svg{width:110px;flex:none;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .spot{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
 .spot .tag{background:#1e7f86;color:#fff}
+.cz-card{display:flex;flex-direction:column;gap:10px}
+.cz-card .cz-top{display:flex;gap:14px;align-items:center}
+.cz-card .cz-ph{width:76px;height:76px;border-radius:50%;overflow:hidden;flex:none;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font:700 24px Lora,serif;color:#fff}
+.cz-card .cz-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cz-card h3{color:#fff;margin:0}
+.cz-card .cz-t{color:#a9c3dc;font-size:13px;margin:2px 0 0}
+.cz-card p{color:#dbe6f2;margin:0}
+.cz-card .btn{align-self:flex-start;margin-top:auto}
+.cz-card .tag{align-self:flex-start}
 .vote{background:var(--teal);color:#fff;border-radius:12px;padding:20px}
 .vote .btn{background:#fff;color:#13294b}
 </style>
@@ -227,12 +236,7 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
     <div id="stBody"></div>
     <a href="#sports">All scores and schedules</a>
   </div>
-  <div class="spot">
-    <span class="tag">Featured sponsor</span>
-    <h3 style="margin-top:10px">Harborlight Café</h3>
-    <p class="small" style="color:#dbe6f2">Winter soup and sandwich lunch, weekdays 11 to 3. Show this page for a free coffee.</p>
-    <a class="btn ghost" href="#shore" style="color:#fff">See 3 on the Shore</a>
-  </div>
+  <div class="spot cz-card" id="czCard"></div>
   <div class="vote">
     <span class="tag" style="background:#fff;color:#13294b">Best of Quincy Series</span>
     <h3 style="margin-top:10px">Quincy's Best Bartender</h3>
@@ -560,6 +564,33 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 </section>
 
 <!-- NEWS -->
+<section class="view" id="v-citizen">
+<style>
+.cz-hero .wrap{grid-template-columns:1fr!important}
+.cz-nom{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.cz-nom textarea{grid-column:1/-1;min-height:80px}
+.cz-nom button{justify-self:start}
+</style>
+<div class="iv-hero cz-hero"><div class="wrap" id="czHero"></div></div>
+<div class="band"><div class="wrap iv">
+  <aside class="iv-side" id="czSide"></aside>
+  <article id="czBody"></article>
+</div></div>
+<div class="band" style="background:var(--sand)"><div class="wrap">
+  <h3 style="margin:0">Know a neighbor who should be featured?</h3>
+  <p class="small mut" style="margin:4px 0 0">Volunteers, coaches, longtime business owners, the person who shovels the whole block. Tell us who and why.</p>
+  <form class="cz-nom" id="czForm" name="citizen-nomination" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="citizen-nomination">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <input name="nominee" placeholder="Who are you nominating?" aria-label="Nominee's name" required>
+    <input name="your_name" placeholder="Your name" aria-label="Your name">
+    <input name="your_email" type="email" placeholder="Your email" aria-label="Your email" required>
+    <textarea name="why" placeholder="Why should we feature them?" aria-label="Why should we feature them?"></textarea>
+    <button type="submit">Send nomination</button>
+    <p class="small mut" id="czMsg" role="status" style="margin:0;grid-column:1/-1"></p>
+  </form>
+</div></div>
+</section>
 <section class="view" id="v-news">
 <style>
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
@@ -926,6 +957,7 @@ footer nav a{padding:6px 0}
 <script src="tides.js"></script>
 <script src="homes.js"></script>
 <script src="spotlight.js"></script>
+<script src="citizen.js"></script>
 <script src="social.js"></script>
 <script src="sports.js"></script>
 <script src="events.js"></script>
@@ -1031,7 +1063,7 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
  ${deals?`<h3 style="margin:32px 0 12px">This week\u2019s deals</h3><div class="deals">${deals}</div>`:''}
  <div class="nl"><div><b>3 on the Shore, in your inbox every Thursday</b><p class="small mut" style="margin:4px 0 0">Three picks, their specials and the week\u2019s best local deals. Free.</p></div><button type="button" onclick="document.getElementById('signupBtn').click();setTimeout(()=>{const c=document.getElementById('suShore');if(c)c.checked=true},50)">Sign me up</button></div>`}
 
-const views=['home','spotlight','news','events','sports','local','guides','contests','magazine','advertise','editor'];
+const views=['home','spotlight','citizen','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
   let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}
   const v=views.includes(h)?h:'home';
@@ -1215,6 +1247,31 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
   ${I.qa.map(x=>`<dl class="qa"><dt>${esc(x.q)}</dt>${ans(x.a)}</dl>`).join('')}
   ${I.quick&&I.quick.length?`<h3 style="margin-top:34px">Quick takes</h3><div class="quick">${I.quick.map(x=>`<div><span>${esc(x.q)}</span><b>${x.a?esc(x.a):'<i style="font-weight:400;color:var(--mut)">Coming soon</i>'}</b></div>`).join('')}</div>`:''}
   <p style="margin-top:30px"><a href="#">\u2190 Back to Today</a></p>`;})();
+
+/* ---- citizen spotlight (home card + Q&A page) ---- */
+(function(){const C=window.QSL_CITIZEN,card=document.getElementById('czCard');if(!C){card.hidden=true;return}
+ const ini=C.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
+ const pic=C.photo?`<img src="${esc(C.photo)}" alt="${esc(C.photoAlt||C.name)}">`:esc(ini);
+ card.innerHTML=`<span class="tag">Citizen Spotlight${C.month?' \u00b7 '+esc(C.month.split(' ')[0]):''}${C.sample?' \u00b7 sample':''}</span>
+  <div class="cz-top"><div class="cz-ph">${pic}</div><div><h3>${esc(C.name)}</h3><p class="cz-t">${esc(C.title||'')}</p></div></div>
+  <p class="small">${esc(C.teaser||'')}</p>
+  <a class="btn ghost" href="#citizen" style="color:#fff">Read the interview \u2192</a>`;
+ document.getElementById('czHero').innerHTML=`<div><span class="k">Citizen Spotlight${C.month?' \u00b7 '+esc(C.month):''}</span><h2>${esc(C.headline||C.name)}</h2><p>${esc(C.teaser||'')}</p><p class="small" style="font-size:15px;color:#a9c3dc">A conversation with ${esc(C.name)}${C.neighborhood?', '+esc(C.neighborhood):''}</p></div>`;
+ document.getElementById('czSide').innerHTML=`<div class="owner"><div class="op">${C.photo?`<img src="${esc(C.photo)}" alt="${esc(C.photoAlt||C.name)}">`:`<span><b style="display:block;font:700 18px Lora,serif;color:var(--ink)">Portrait</b>Photo goes here<br><small>4:5, at least 800 px wide</small></span>`}</div><div class="on"><b>${esc(C.name)}</b><span class="small mut">${esc(C.title||'')}</span></div></div>`;
+ const ans=a=>a?`<dd>${esc(a)}</dd>`:`<dd class="pending">Answer coming soon.</dd>`;
+ document.getElementById('czBody').innerHTML=`${C.sample?'<span class="ivstat">Sample spotlight</span>':''}<p class="iv-intro">${esc(C.intro||'')}</p>
+  ${(C.qa||[]).map(x=>`<dl class="qa"><dt>${esc(x.q)}</dt>${ans(x.a)}</dl>`).join('')}
+  ${C.quick&&C.quick.length?`<h3 style="margin-top:34px">Quick takes</h3><div class="quick">${C.quick.map(x=>`<div><span>${esc(x.q)}</span><b>${x.a?esc(x.a):'<i style="font-weight:400;color:var(--mut)">Coming soon</i>'}</b></div>`).join('')}</div>`:''}
+  <p style="margin-top:30px"><a href="#">\u2190 Back to Today</a></p>`;
+ const f=document.getElementById('czForm'),m=document.getElementById('czMsg');
+ f.addEventListener('submit',async e=>{e.preventDefault();
+  if(f.querySelector('[name=bot-field]').value)return;
+  if(!f.nominee.value.trim()){m.textContent='Please tell us who you\u2019re nominating.';f.nominee.focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.your_email.value.trim())){m.textContent='Please enter a valid email so we can follow up.';f.your_email.focus();return}
+  if(!QSL_LIVE){m.textContent='Thanks! (Preview only \u2014 on the live site this sends your nomination.)';f.reset();return}
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+   if(!r.ok)throw 0;m.textContent='Thanks! We read every nomination.';f.reset();}
+  catch(_){m.textContent='Sorry, that didn\u2019t go through. Please try again in a minute.'}});})();
 
 {const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear()}
 
