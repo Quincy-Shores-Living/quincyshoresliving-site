@@ -166,6 +166,8 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .score-tease .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .score-tease .row:first-child{border-top:0}
 .score-tease .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.score-tease .row.nxt{flex-direction:column;gap:2px}
+.score-tease .row.nxt b{color:var(--teal)}
 .score-tease .lbl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:10px 0 2px}
 .issue-tease svg{width:110px;flex:none;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .spot{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
@@ -1188,7 +1190,7 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
  const R=S.results.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
  const U=S.upcoming.filter(g=>g.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0];
  el.innerHTML=`<div class="lbl">Latest</div>`+R.map(g=>{const r=g.us>g.them?'W':g.us<g.them?'L':'T';return `<div class="row"><span>${T[g.team]} ${esc(g.sport)} ${g.home===false?'at':'vs.'} ${esc(g.opp)}</span><b>${r} ${g.us}\u2013${g.them}</b></div>`}).join('')+
-  (U?`<div class="lbl">Next up</div><div class="row"><span>${T[U.team]} ${esc(U.sport)} ${U.home===false?'at':'vs.'} ${esc(U.opp)}</span><b>${fd(U.date)}${U.time?', '+esc(U.time):''}</b></div>`:'');})();
+  (U?`<div class="lbl">Next up</div><div class="row nxt"><b>${fd(U.date)}${U.time?', '+esc(U.time):''}</b><span>${T[U.team]} ${esc(U.sport)} ${U.home===false?'at':'vs.'} ${esc(U.opp)}</span></div>`:'');})();
 
 
 /* ---- weather (live from Open-Meteo, with the morning backup in weather.js) ---- */
