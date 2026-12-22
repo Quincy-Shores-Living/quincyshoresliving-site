@@ -16,6 +16,7 @@ window.QSL_ADS={
  "events-infeed":{label:"Events in-feed",size:"Native card in the calendar",sponsor:null},
  "sports-presented":{label:"Scoreboard presenting sponsor",size:"Presented-by strip",sponsor:null},
  "sports-rect":{label:"Sports page box",size:"Medium rectangle · 300×250",sponsor:null},
+ "feature-banner":{label:"Feature article banner",size:"Full-width banner · 970×120",sponsor:null},
  "spotlight-banner":{label:"Spotlight interview banner",size:"Full-width banner · 970×120",sponsor:null},
  "contests-banner":{label:"Contests page banner",size:"Full-width banner · 970×120",sponsor:null}
 };
