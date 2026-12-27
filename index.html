@@ -12,6 +12,18 @@
 <meta name="apple-mobile-web-app-title" content="Quincy Shores">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Quincy Shores Living</title>
+<meta name="description" content="Quincy, MA every day: local news in brief, events, high school scores, tides, dining guides and real estate from Quincy Shores Living magazine.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quincy Shores Living">
+<meta property="og:title" content="Quincy Shores Living · Today on the Quincy Shore">
+<meta property="og:description" content="Local news in brief, events, high school scores, tides, dining guides and real estate for Quincy, MA. Every month in your mailbox. Every day online.">
+<meta property="og:url" content="https://quincyshoresliving-site.netlify.app/">
+<meta property="og:image" content="https://quincyshoresliving-site.netlify.app/photos/quincy-bay-hero.jpg">
+<meta property="og:image:alt" content="Quincy Bay at sunrise">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quincy Shores Living · Today on the Quincy Shore">
+<meta name="twitter:description" content="Local news in brief, events, high school scores, tides, dining guides and real estate for Quincy, MA.">
+<meta name="twitter:image" content="https://quincyshoresliving-site.netlify.app/photos/quincy-bay-hero.jpg">
 <meta name="claude:search" content="A local news and guide website for a monthly community magazine: a daily wire of short local dispatches, dining and service guides with weekend specials, resident voting contests, magazine issue previews with a countdown to the next mailbox drop, and an advertiser media kit with an inquiry form. Navy, teal and sand colours with the magazine's serif and script logo and an illustrated harbor sunrise. Similar to a hometown newspaper site or community events hub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -120,10 +132,10 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ap-steps svg{vertical-align:-5px;color:var(--teal)}
 .ap-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
 #appDlg .ap-done{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font:600 15px Inter,sans-serif;cursor:pointer}
-#signupDlg{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-#signupDlg::backdrop{background:rgba(10,20,40,.55)}
-#signupDlg .hd{background:var(--navy);color:#fff;padding:22px 24px}
-#signupDlg .hd h2{font-size:26px;margin:0 0 4px}
+#signupDlg,#phDlg{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#signupDlg::backdrop,#phDlg::backdrop{background:rgba(10,20,40,.55)}
+#signupDlg .hd,#phDlg .hd{background:var(--navy);color:#fff;padding:22px 24px}
+#signupDlg .hd h2,#phDlg .hd h2{font-size:26px;margin:0 0 4px}
 #signupDlg form{padding:20px 24px 24px;display:grid;gap:14px}
 #signupDlg fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 #signupDlg legend{font-size:14px;font-weight:600;margin-bottom:6px}
@@ -131,11 +143,62 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 #signupDlg .ck input{width:20px;height:20px;min-height:0;flex:none}
 #signupDlg .getapp{border-top:1px solid var(--line);padding-top:14px}
 #signupDlg .getapp .ghost{color:var(--teal);border:1px solid var(--teal);background:transparent}
-#signupDlg .x{position:absolute;top:10px;right:10px;background:transparent;color:#fff;font-size:24px;padding:0 10px;min-height:36px}
+#signupDlg .x,#phDlg .x{position:absolute;top:10px;right:10px;background:transparent;color:#fff;font-size:24px;padding:0 10px;min-height:36px}
 .drop{font-size:13px;color:#cfe0ee;white-space:nowrap}
 .drop b{color:#fff}
 @media(max-width:1100px){.drop{display:none}}
 @media(max-width:760px){.logo img{height:58px}header nav{padding-bottom:6px}.nav-signup{margin-left:auto}}
+/* alerts */
+#alerts{display:grid;gap:0}
+.appbar[hidden]{display:none!important}
+.alrt{display:flex;gap:12px;align-items:flex-start;padding:10px max(4vw,16px);font-size:15px;border-bottom:1px solid rgba(0,0,0,.08)}
+.alrt.warn{background:#fdecd2;color:#5a3300}.alrt.info{background:#e3f1f2;color:#0f3f44}
+:root[data-theme=dark] .alrt.warn{background:#4a3315;color:#ffe2b8}:root[data-theme=dark] .alrt.info{background:#123a3e;color:#d4eef0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .alrt.warn{background:#4a3315;color:#ffe2b8}:root:not([data-theme=light]) .alrt.info{background:#123a3e;color:#d4eef0}}
+.alrt .ic{flex:none;font-size:18px;line-height:1.3}
+.alrt .tx{flex:1;max-width:1240px}
+.alrt .tx b{margin-right:6px}
+.alrt .tx a{color:inherit;font-weight:600;white-space:nowrap}
+.alrt .tx{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){.alrt{font-size:14px;padding-block:8px}.alrt .tx{-webkit-line-clamp:3}.alrt.open .tx{-webkit-line-clamp:unset}}
+.alrt .x{flex:none;background:transparent;color:inherit;min-height:32px;padding:0 8px;font-size:20px;line-height:1;opacity:.7}
+/* search */
+.nav-search{flex:none;align-self:center;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;min-height:38px;padding:0 10px;margin:0}
+.hdr-act{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.hdr-act .nav-signup{margin-left:0!important}
+@media(min-width:761px){header .wrap{gap:14px}}
+.nav-search svg{display:block}
+#searchDlg{border:0;border-radius:16px;padding:0;max-width:640px;width:calc(100% - 24px);margin-top:8vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#searchDlg::backdrop{background:rgba(10,20,40,.55)}
+#searchDlg .sh{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
+#searchDlg .sh input{flex:1}
+#searchDlg .sh button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#sRes{max-height:min(62vh,560px);overflow:auto;padding:6px 14px 14px}
+#sRes .grp{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}
+#sRes a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+#sRes a:hover,#sRes a:focus-visible{background:var(--sand)}
+#sRes a b{display:block;font-weight:600}
+#sRes a span{font-size:14px;color:var(--mut)}
+#sRes mark{background:#fbe3a6;color:inherit;border-radius:2px}
+/* bottom menu (phones) */
+.botnav{display:none}
+@media(max-width:760px){
+ .botnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);border-top:1px solid rgba(255,255,255,.12);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .botnav a,.botnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 0;border-radius:10px;background:transparent;color:#c9d8e8;text-decoration:none;font:600 11.5px Inter,sans-serif}
+ .botnav svg{width:23px;height:23px}
+ .botnav .on{color:#fff;background:rgba(255,255,255,.1)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .appbar{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ .appbar:not(.in){transform:translateY(calc(100% + 160px))!important}
+ .nav-search{margin-right:0}
+}
+#moreDlg{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink)}
+#moreDlg::backdrop{background:rgba(10,20,40,.55)}
+#moreDlg .mh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}
+#moreDlg .mh h3{margin:0}
+#moreDlg .mh button{background:transparent;color:var(--ink);font-size:22px;padding:0 10px}
+#moreDlg nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}
+#moreDlg nav a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--sand);color:var(--ink);text-decoration:none;font-weight:600}
 </style>
 <header>
   <div class="wrap">
@@ -160,9 +223,11 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
     <div class="drop">Next mailbox drop in <b id="dropDays">–</b></div>
     </div>
     </div>
-    <button type="button" class="nav-signup" id="signupBtn">Sign up</button>
+    <div class="hdr-act"><button type="button" class="nav-search" id="searchBtn" aria-label="Search the site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button type="button" class="nav-signup" id="signupBtn">Sign up</button></div>
   </div>
 </header>
+<div id="alerts" role="region" aria-label="Local alerts"></div>
 
 <main>
 
@@ -226,9 +291,10 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <div class="wrap">
     <div class="hero-row">
     <div class="hero-top">
-      <h1>Today on the Quincy Shore</h1>
+      <h1 id="heroTitle">Today on the Quincy Shore</h1>
       <p class="lede">Quick daily dispatches, weekend specials and resident voting. The full stories, profiles and photography arrive in your mailbox every month.</p>
       <p class="hero-date" id="heroDate"></p>
+      <p class="hero-hist" id="heroHist" hidden></p>
     </div>
     <div class="ad small" data-ad="home-headline"></div>
     </div>
@@ -300,6 +366,38 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <div class="ad rect" data-ad="home-rect" style="margin:0;width:100%"></div>
   </div>
 </div>
+<div class="wrap wk-row" style="margin-top:28px">
+<style>
+.wk-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.wk-row{grid-template-columns:1fr}}
+.wk{background:var(--sand);border:0}
+.wk ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+.wk li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.wk li:first-child{border-top:0}
+.wk .when{font-size:13px;font-weight:700;color:var(--sun);text-transform:uppercase;letter-spacing:.03em;line-height:1.3}
+.wk .when small{display:block;color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
+.wk a.t{font:700 17px Lora,serif;color:var(--ink);text-decoration:none}
+.wk a.t:hover{text-decoration:underline}
+.wk .v{display:block;font-size:14px;color:var(--mut)}
+.wk .fr{color:#2c7a4b;font-weight:600}
+.nb{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--teal)}
+.nb ul{margin:0;padding-left:18px;font-size:15px}
+.nb .btn{align-self:flex-start;margin-top:auto}
+</style>
+  <section class="card wk" id="wkBox" aria-labelledby="wkH" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 id="wkH" style="margin:0">This weekend in Quincy</h3><a href="#events">All events</a></div>
+    <p class="small mut" id="wkSub" style="margin:4px 0 0"></p>
+    <ul id="wkList"></ul>
+    <div class="ad strip" data-ad="home-weekend" style="margin:12px 0 0"></div>
+  </section>
+  <section class="card nb" aria-labelledby="nbH">
+    <span class="tag" style="align-self:flex-start">Neighbors</span>
+    <h3 id="nbH" style="margin:0">Share your good news</h3>
+    <p class="small" style="margin:0">New babies, engagements, anniversaries, big birthdays, graduations and neighbors doing great things. Send us a photo and a few lines, and we may feature it here and in the magazine.</p>
+    <a class="btn" id="nbBtn" href="mailto:quincyshoresliving.bvm@gmail.com?subject=Neighbors%20news%20for%20Quincy%20Shores%20Living&body=Your%20name%3A%0AYour%20neighborhood%3A%0AWhat%27s%20the%20news%3F%0A%0A(Attach%20a%20photo%20if%20you%20have%20one.)">Send your news</a>
+    <button type="button" class="ghost" id="phBtn" style="color:var(--teal)">📷 Submit a Quincy photo</button>
+  </section>
+</div>
 <div class="wrap" style="margin-top:28px">
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px"><h3 style="margin:0">Coming up in Quincy</h3><a href="#events">Full calendar</a></div>
   <div class="grid" id="homeEvents" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px"></div>
@@ -314,7 +412,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <div class="grid" id="socFeed" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))"></div>
   </div>
 </div>
-<div class="wrap"><p class="sample">The news wire is live. Guide listings, sponsors, contest nominees and issue details elsewhere on the site are still sample content.</p></div>
+<div class="wrap"><p class="sample">The news wire, events, scores and dining guide are live. Local Services listings, sponsors, contest nominees and issue details elsewhere on the site are still sample content.</p></div>
 </div>
 </section>
 
@@ -405,6 +503,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <div><h2>Events in Quincy</h2><p class="mut" style="margin:0;max-width:62ch">Concerts, story times, markets, meetings and nights out across 02169, 02170 and 02171. Updated every morning.</p></div>
     <p class="small mut" id="evUpd" style="margin:0"></p>
   </div>
+  <div class="ev-when" id="evWhen" role="group" aria-label="Filter by date"></div>
   <div class="ev-filters" id="evCats" role="group" aria-label="Filter by type"></div>
   <label class="ev-free"><input type="checkbox" id="evFree"> Free events only</label>
   <div class="ad strip" data-ad="events-presented"></div>
@@ -417,16 +516,18 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <p class="mut">Hosting something in Quincy? Businesses, schools, churches and nonprofits can send it in for free. We review every listing before it goes up.</p>
     <p class="small mut">Want it at the top of the calendar and on the home page? <a href="#advertise">Ask about featured events.</a></p>
   </div>
-  <form class="card" id="evForm" novalidate>
-    <div class="full"><label for="eTitle">Event name</label><input id="eTitle" required></div>
-    <div><label for="eDate">Date</label><input id="eDate" type="date" required></div>
-    <div><label for="eTime">Start time</label><input id="eTime" type="time"></div>
-    <div class="full"><label for="eVenue">Venue and address</label><input id="eVenue" required></div>
-    <div><label for="eCat">Type</label><select id="eCat"><option>Family &amp; Kids</option><option>Arts &amp; Music</option><option>Food &amp; Drink</option><option>Civic &amp; Business</option><option>Library</option><option>Sports &amp; Outdoors</option><option>Holidays</option></select></div>
-    <div><label for="eCost">Cost</label><input id="eCost" placeholder="Free, $10, tickets…"></div>
-    <div class="full"><label for="eLink">Link for details or tickets</label><input id="eLink" type="url" placeholder="https://"></div>
-    <div class="full"><label for="eDesc">Short description</label><textarea id="eDesc" rows="3"></textarea></div>
-    <div class="full"><label for="eEmail">Your email (not published)</label><input id="eEmail" type="email" autocomplete="email" required></div>
+  <form class="card" id="evForm" name="event-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="event-submission">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div class="full"><label for="eTitle">Event name</label><input id="eTitle" name="event_name" required></div>
+    <div><label for="eDate">Date</label><input id="eDate" name="date" type="date" required></div>
+    <div><label for="eTime">Start time</label><input id="eTime" name="start_time" type="time"></div>
+    <div class="full"><label for="eVenue">Venue and address</label><input id="eVenue" name="venue_address" required></div>
+    <div><label for="eCat">Type</label><select id="eCat" name="type"><option>Family &amp; Kids</option><option>Arts &amp; Music</option><option>Food &amp; Drink</option><option>Civic &amp; Business</option><option>Library</option><option>Sports &amp; Outdoors</option><option>Holidays</option></select></div>
+    <div><label for="eCost">Cost</label><input id="eCost" name="cost" placeholder="Free, $10, tickets…"></div>
+    <div class="full"><label for="eLink">Link for details or tickets</label><input id="eLink" name="link" type="url" placeholder="https://"></div>
+    <div class="full"><label for="eDesc">Short description</label><textarea id="eDesc" name="description" rows="3"></textarea></div>
+    <div class="full"><label for="eEmail">Your email (not published)</label><input id="eEmail" name="email" type="email" autocomplete="email" required></div>
     <div class="full"><button type="submit">Send for review</button> <span class="small" id="eMsg" role="status"></span></div>
   </form>
 </div></div>
@@ -476,7 +577,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   </div>
   <article class="team co" id="tCO" style="margin-top:22px"></article>
   <div style="display:flex;justify-content:center"><div class="ad rect" data-ad="sports-rect"></div></div>
-  <p class="small mut" style="margin-top:14px">Scores from MaxPreps, school athletics accounts and local news; each links to its source. Coaches and parents: send scores to quincyshoresliving.bvm@gmail.com.</p>
+  <p class="small mut" style="margin-top:14px">Scores from MaxPreps, school athletics accounts and local news; each links to its source. Coaches and parents: send scores to quincyshoresliving.bvm@gmail.com. <a href="mailto:quincyshoresliving.bvm@gmail.com?subject=Score%20correction&body=Team%20and%20sport%3A%0AGame%20date%20and%20opponent%3A%0AWhat%27s%20wrong%3A%0ACorrect%20score%20(and%20where%20to%20confirm%20it)%3A">See a wrong score? Tell us.</a></p>
 </div></div>
 </section>
 
@@ -527,14 +628,14 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
       <p class="mut" style="max-width:64ch">High and low tides for the week ahead, for beach walks, clamming, boating and the harbor walk. Heights are in feet above mean lower low water.</p>
       <div id="tideNow" class="tnow"></div>
     </div>
-    <aside class="tsq" aria-label="Tides sponsor">
-      <span class="tsq-lbl">Tides presented by</span>
-      <svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true"><path d="M0 40 q15 -10 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#1e7f86"/><path d="M0 46 q15 -8 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#13294b"/><path d="M52 34 l18 -26 v26z" fill="#fff"/><path d="M48 36 h30 l-5 6 h-22z" fill="#f3a47c"/></svg>
-      <b class="tsq-name">Wharfside Marine Supply</b>
-      <span class="tsq-line">Bait, tackle and boat gear on the bay. 10% off for readers.</span>
-      <a class="tsq-cta" href="#advertise">See the offer</a>
-      <span class="tsq-s">Sample sponsor · <a href="#advertise">Advertise here</a></span>
-    </aside>
+    <aside class="tsq" aria-label="Tides sponsor" id="tsqBox">
+<span class="tsq-lbl">Tides presented by</span>
+<span id="tsqLogo"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true"><path d="M0 40 q15 -10 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#1e7f86"/><path d="M0 46 q15 -8 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#13294b"/><path d="M52 34 l18 -26 v26z" fill="#fff"/><path d="M48 36 h30 l-5 6 h-22z" fill="#f3a47c"/></svg></span>
+<b class="tsq-name" id="tsqName">Your business here</b>
+<span class="tsq-line" id="tsqLine">Put your marina, bait shop or waterfront restaurant beside the tides readers check every week.</span>
+<a class="tsq-cta" id="tsqCta" href="#advertise">Advertise here</a>
+<span class="tsq-s" id="tsqNote">This sponsorship is open</span>
+</aside>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="scroll"><svg class="tchart" id="tideChart" viewBox="0 0 1000 240" role="img" aria-label="Tide height over the next seven days"></svg></div>
@@ -551,8 +652,9 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <h3 style="margin-top:28px">Recent sales</h3>
   <div class="card scroll" id="salesBox"></div>
   <p class="small mut" style="margin-top:10px">Sale prices are public record. We list addresses and prices only.</p>
+<div id="expRealestate"></div>
   <aside class="reo" aria-label="Real estate report sponsor">
-    <div class="reo-hd"><span>The Quincy Real Estate Report is presented by</span><span class="sample" style="margin:0;color:#cfdbe8">Sample sponsor</span></div>
+    <div class="reo-hd"><span>The Quincy Real Estate Report is presented by</span><span class="sample" id="reoTag" style="margin:0;color:#cfdbe8">Open sponsorship</span></div>
     <div class="reo-bd">
       <div class="reo-pic">
         <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of a shingled Cape-style house with a front porch and a sold sign">
@@ -575,17 +677,17 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
       <div class="reo-copy">
         <div class="reo-agent">
           <svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Agent photo placeholder"><circle cx="32" cy="32" r="32" fill="#1e7f86"/><circle cx="32" cy="25" r="11" fill="#e9e1d1"/><path d="M12 54c3-11 11-16 20-16s17 5 20 16" fill="#e9e1d1"/></svg>
-          <div><b>Jordan Ellis</b><br><span class="small mut">Bayside Hearth Realty · Quincy</span></div>
+          <div><b id="reoAgent">Your name here</b><br><span class="small mut" id="reoFirm">Your brokerage · Quincy</span></div>
         </div>
-        <h3 style="margin:14px 0 6px">Thinking about selling in 2027?</h3>
-        <p class="small" style="margin-bottom:12px">Find out what your Quincy home is worth today. Get a free, no-pressure market analysis built on the latest neighborhood sales, from Squantum to Houghs Neck.</p>
+        <h3 style="margin:14px 0 6px" id="reoHead">Put your brokerage beside Quincy’s home sales</h3>
+        <p class="small" style="margin-bottom:12px" id="reoBody">Readers come here every month for the market snapshot and recent sales. Present the report and your offer sits right beside them.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <a class="btn" href="#advertise">Get my free home value</a>
-          <span class="small"><b>(617) 555-0142</b></span>
+          <a class="btn" id="reoCta" href="#advertise">Ask about this spot</a>
+          <span class="small"><b id="reoPhone"></b></span>
         </div>
       </div>
     </div>
-    <div class="reo-ft"><span class="small">Want your brokerage here? This sponsorship is open.</span><a href="#advertise" style="color:#fff">Ask about this spot</a></div>
+    <div class="reo-ft" id="reoFt"><span class="small">Want your brokerage here? This sponsorship is open.</span><a href="#advertise" style="color:#fff">Ask about this spot</a></div>
   </aside>
 </div>
 </div></div>
@@ -637,6 +739,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <aside class="iv-side" id="czSide"></aside>
   <article id="czBody"></article>
 </div></div>
+<div class="wrap"><div class="ad leader" data-ad="citizen-banner" style="margin-top:0"></div></div>
 <div class="band" style="background:var(--sand)"><div class="wrap">
   <h3 style="margin:0">Know a neighbor who should be featured?</h3>
   <p class="small mut" style="margin:4px 0 0">Volunteers, coaches, longtime business owners, the person who shovels the whole block. Tell us who and why.</p>
@@ -733,7 +836,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <div class="tabs" role="tablist" id="gTabs"></div>
   <div class="ad strip" id="gAd"></div>
   <div id="gBody"></div>
-  <p class="sample">Sample listings and specials.</p>
+  <p class="sample" id="gNote"></p>
 </div></div>
 </section>
 
@@ -854,9 +957,10 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <img src="photos/magazine-cover-sample.jpg" width="1103" height="1426" alt="Sample Quincy Shores Living magazine cover showing a family of five on the rocks by the ocean at sunset">
     <div class="mag-sticker" aria-hidden="true">Coming Soon!</div>
   </figure>
-  <p style="margin:22px 0 0;font:italic 400 18px Lora,Georgia,serif;color:var(--mut);text-align:center">Brought to you by Best Version Media.</p>
+  <p style="margin:22px 0 0;font:italic 400 18px Lora,Georgia,serif;color:var(--mut);text-align:center">Brought to you by Granite Bay Media.</p>
   <p class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The magazine page is coming soon.</p>
 </div></div>
+<div class="wrap"><div class="ad leader" data-ad="magazine-banner"></div></div>
 </section>
 
 <!-- ADVERTISE -->
@@ -893,7 +997,6 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <div class="grid" style="margin-top:28px">
     <div class="card"><h3>The magazine</h3><p>Mailed free to 3,000 Quincy households every month. See what's coming to mailboxes next.</p><a href="#magazine">See the next issue</a></div>
     <div class="card"><h3>Contest case study</h3><p>Ballot sign-ups, QR scans and sponsor mentions from our first contest will be published here when voting closes.</p></div>
-    <div class="card"><h3>Sister publications</h3><p>Quincy Shores Living is part of Best Version Media's network of community magazines.</p></div>
   </div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -905,14 +1008,16 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 <div class="band" style="background:var(--sand)"><div class="wrap">
   <img src="logo-color.png" alt="" width="126" height="80" style="display:block;height:80px;width:auto;margin-bottom:12px"><h2>Become a Charter Member</h2>
   <p class="mut" style="max-width:60ch">Tell us a little about your business and we'll send a local visibility snapshot and options for print, digital and sponsorships.</p>
-  <form id="inq" class="inq" novalidate>
-    <div><label for="iName">Your name</label><input id="iName" autocomplete="name" required></div>
-    <div><label for="iBiz">Business</label><input id="iBiz" autocomplete="organization" required></div>
-    <div><label for="iEmail">Email</label><input id="iEmail" type="email" autocomplete="email" required></div>
-    <div><label for="iPhone">Phone</label><input id="iPhone" type="tel" autocomplete="tel"></div>
-    <div><label for="iCat">Category</label><select id="iCat"><option>Restaurant or bar</option><option>Home services</option><option>Health and wellness</option><option>Real estate</option><option>Retail</option><option>Professional services</option><option>Other</option></select></div>
-    <div><label for="iInt">Most interested in</label><select id="iInt"><option>Print ad</option><option>Section sponsorship</option><option>Contest sponsorship</option><option>Expert Contributor</option><option>Not sure yet</option></select></div>
-    <div class="full"><label for="iNote">Anything we should know?</label><textarea id="iNote" rows="3"></textarea></div>
+  <form id="inq" class="inq" name="advertise-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="advertise-inquiry">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div><label for="iName">Your name</label><input id="iName" name="name" autocomplete="name" required></div>
+    <div><label for="iBiz">Business</label><input id="iBiz" name="business" autocomplete="organization" required></div>
+    <div><label for="iEmail">Email</label><input id="iEmail" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="iPhone">Phone</label><input id="iPhone" name="phone" type="tel" autocomplete="tel"></div>
+    <div><label for="iCat">Category</label><select id="iCat" name="category"><option>Restaurant or bar</option><option>Home services</option><option>Health and wellness</option><option>Real estate</option><option>Retail</option><option>Professional services</option><option>Other</option></select></div>
+    <div><label for="iInt">Most interested in</label><select id="iInt" name="interested_in"><option>Print ad</option><option>Section sponsorship</option><option>Contest sponsorship</option><option>Expert Contributor</option><option>Not sure yet</option></select></div>
+    <div class="full"><label for="iNote">Anything we should know?</label><textarea id="iNote" name="notes" rows="3"></textarea></div>
     <div class="full"><button type="submit">Request my snapshot</button> <span id="iMsg" class="small" role="status"></span></div>
   </form>
   <p class="small" style="margin-top:18px">Or reach Michael Lee, Founder &amp; Publisher, directly: (508) 404-5619 · quincyshoresliving.bvm@gmail.com</p>
@@ -997,6 +1102,21 @@ footer nav a{padding:6px 0}
     <button type="button" class="ap-done" id="apDone">Got it</button>
   </div>
 </dialog>
+<dialog id="phDlg" aria-labelledby="phH">
+  <div class="hd"><h2 id="phH">Share your Quincy photo</h2><p class="small" style="margin:0;color:#dbe6f2">Sunsets over the bay, neighborhood moments, local landmarks. We pick favorites for "Quincy this week" and the magazine, with credit.</p></div>
+  <button type="button" class="x" id="phX" aria-label="Close">×</button>
+  <form id="phForm" class="phform" name="photo-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="photo-submission">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div><label for="phFile">Photo (JPG or PNG, under 8 MB)</label><input id="phFile" name="photo" type="file" accept="image/jpeg,image/png,image/heic,image/webp" required></div>
+    <div><label for="phCap">Where and what is it?</label><input id="phCap" name="caption" placeholder="Sunrise at Wollaston Beach" required></div>
+    <div><label for="phName">Your name (for the photo credit)</label><input id="phName" name="name" autocomplete="name" required></div>
+    <div><label for="phEmail">Your email (not published)</label><input id="phEmail" name="email" type="email" autocomplete="email" required></div>
+    <label class="ck"><input type="checkbox" id="phOk" name="permission" value="yes" required> I took this photo and give Quincy Shores Living permission to publish it online and in print, with credit.</label>
+    <button type="submit">Send my photo</button>
+    <p class="small mut" id="phMsg" role="status" style="margin:0"></p>
+  </form>
+</dialog>
 <dialog id="signupDlg" aria-labelledby="suH">
   <div class="hd"><h2 id="suH">Stay in the loop</h2><p class="small" style="margin:0;color:#dbe6f2">Free updates from Quincy Shores Living. Unsubscribe anytime.</p></div>
   <button type="button" class="x" id="suX" aria-label="Close">×</button>
@@ -1010,7 +1130,9 @@ footer nav a{padding:6px 0}
       <label class="ck"><input type="checkbox" id="suShore" name="three_on_the_shore" value="yes"> 3 on the Shore: weekend picks and deals (Thursdays)</label>
       <label class="ck"><input type="checkbox" id="suDrop" name="mailbox_drop" value="yes" checked> A heads-up when the new issue hits mailboxes</label>
       <label class="ck"><input type="checkbox" id="suDeals" name="contests_deals" value="yes"> Contests, voting and local deals</label>
+      <label class="ck"><input type="checkbox" id="suStorm" name="storm_alerts" value="yes"> Storm, snow emergency and parking ban alerts</label>
     </fieldset>
+    <div id="suMobWrap" hidden><label for="suMobile">Mobile number for text alerts (optional)</label><input id="suMobile" name="mobile" type="tel" autocomplete="tel" placeholder="617-555-0123"></div>
     <button type="submit">Sign me up</button>
     <p class="small mut" id="suMsg" role="status" style="margin:0"></p>
     <div class="getapp" id="getApp" hidden>
@@ -1032,11 +1154,38 @@ footer nav a{padding:6px 0}
         <p><b>Accuracy.</b> Event details, specials, sports scores and real estate figures come from organizers, businesses and public sources and can change without notice; please confirm with the source before you go. Real estate figures are for general information and are not an appraisal. Tide times are NOAA predictions for Boston Harbor, may differ along Quincy's shore, and are not for navigation.</p>
         <p><b>Contests.</b> Best of Quincy contests are free to enter and vote; no purchase necessary. Winners are decided by public vote under the official rules on the contest site; sponsors have no role in results.</p>
         <p><b>Your information.</b> Emails and details you share are used only for the updates or requests you sign up for and are never sold. You can unsubscribe anytime. Spot an error or want something corrected? Email <a href="mailto:quincyshoresliving.bvm@gmail.com">quincyshoresliving.bvm@gmail.com</a>.</p>
-        <p>&copy; <span id="yr">2026</span> Quincy Shores Living. All rights reserved.</p>
+        <p>&copy; <span id="yr">2026</span> Quincy Shores Living, a Granite Bay Media publication. All rights reserved.</p>
       </div>
     </div>
   </div>
 </footer>
+
+<form name="passport-entry" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="passport-entry"><input name="season"><input name="level"><input name="entries"><input name="stamps"><input name="reward_codes"><input name="neighborhood"><input name="print_ok"><input name="name"><input name="email"><input name="phone"><input name="bot-field"></form>
+<nav class="botnav" id="botnav" aria-label="App menu">
+ <a href="#" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Today</a>
+ <a href="#news" data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a>
+ <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+ <a href="#sports" data-v="sports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>Scores</a>
+ <button type="button" data-v="more" id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+</nav>
+<dialog id="moreDlg" aria-labelledby="moreH">
+ <div class="mh"><h3 id="moreH">More from Quincy Shores Living</h3><button type="button" id="moreX" aria-label="Close">✕</button></div>
+ <nav>
+  <a href="#dining">🍽️ Where to eat</a>
+  <a href="#guides">📍 Guides</a>
+  <a href="#local">🌊 Tides &amp; homes</a>
+  <a href="#city">🏛️ City info</a>
+  <a href="#passport">🎟️ Shop local passport</a>
+  <a href="#contests">🏆 Contests</a>
+  <a href="#magazine">📰 Magazine</a>
+  <a href="#advertise">📣 Advertise</a>
+  <a href="#" id="moreSearch">🔍 Search</a>
+ </nav>
+</dialog>
+<dialog id="searchDlg" aria-label="Search Quincy Shores Living">
+ <div class="sh"><input type="search" id="sQ" placeholder="Search news, events, restaurants, city info…" aria-label="Search" autocomplete="off"><button type="button" id="sX">Close</button></div>
+ <div id="sRes" aria-live="polite"></div>
+</dialog>
 
 <script src="news.js"></script>
 <script src="photos.js"></script>
@@ -1051,6 +1200,117 @@ footer nav a{padding:6px 0}
 <script src="ads.js"></script>
 <script src="weather.js"></script>
 <script src="shore3.js"></script>
+<script src="passport.js"></script>
+<script src="experts.js"></script>
+<script src="guides.js"></script>
+<script src="alerts.js"></script>
+<style>
+/* calendar + share menus */
+.qm{position:relative;display:inline-block}
+.qm>summary{list-style:none;cursor:pointer;color:var(--teal);border:1.5px solid var(--line);padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--card);user-select:none}
+.qm>summary::-webkit-details-marker{display:none}
+.qm>summary:hover,.qm[open]>summary{border-color:var(--teal)}
+.qm.sm>summary{padding:4px 8px;font-size:13px}
+.qm .qmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(10,20,40,.18);padding:6px;display:grid}
+.qm.up .qmenu{top:auto;bottom:calc(100% + 6px)}
+.qm .qmenu a,.qm .qmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 15px Inter,sans-serif;background:none;border:0;min-height:0;cursor:pointer}
+.qm .qmenu a:hover,.qm .qmenu button:hover,.qm .qmenu a:focus-visible,.qm .qmenu button:focus-visible{background:var(--sand)}
+.qm .qmenu .ic{width:22px;text-align:center;flex:none}
+.qm .qmenu small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.qm .qmh{font-size:12px;color:var(--mut);padding:6px 12px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ev.hl{outline:3px solid var(--sun);outline-offset:4px;border-radius:12px;transition:outline-color 2s}
+.ev-when{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ev-when button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;min-height:0}
+.ev-when button[aria-pressed=true]{background:var(--navy,#13294b);border-color:var(--navy,#13294b);color:#fff}
+.hero-hist{margin:10px 0 0;font-size:15px;line-height:1.45;max-width:60ch;padding:10px 14px;border-left:3px solid var(--sun);background:rgba(255,255,255,.55);border-radius:0 10px 10px 0}
+:root[data-theme=dark] .hero-hist{background:rgba(255,255,255,.06)}
+.hero-hist b{color:var(--navy,#13294b)}
+:root[data-theme=dark] .hero-hist b{color:#e9d49a}
+.xlink{display:inline-block;margin-left:12px;font-size:14px;font-weight:600}
+.phform{display:grid;gap:12px;padding:18px 20px 20px}
+.phform label{font-weight:600;font-size:14px}
+.phform input,.phform textarea{width:100%}
+.phform .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.phform .ck input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+</style>
+<script>
+/* Shared helpers: "Add to calendar" choices (Google, Apple/iCal, Outlook, Office 365, Yahoo) and "Share" menus. */
+window.QSLcal=(function(){
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const pad=n=>String(n).padStart(2,'0');
+ const reg=[];
+ function to24(t){const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'');if(!m)return null;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return pad(h)+':'+m[2]}
+ /* Eastern time offset for a date (US rules: DST from the 2nd Sunday of March to the 1st Sunday of November) */
+ function etOff(date){const [y,m,d]=date.split('-').map(Number);const nth=(mo,n)=>{const f=new Date(y,mo-1,1).getDay();return 1+((7-f)%7)+7*(n-1)};
+  const k=m*100+d,start=300+nth(3,2),end=1100+nth(11,1);return (k>=start&&k<end)?-4:-5}
+ function addDays(date,n){const x=new Date(date+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
+ /* returns {allDay, s:{date,hm}, e:{date,hm}} in local Quincy time */
+ function span(e){const st=to24(e.time);if(!st)return{allDay:true,sd:e.date,ed:addDays(e.date,1)};
+  let en=to24(e.end),ed=e.date;if(!en){const h=(+st.slice(0,2)+(e.dur||1));en=pad(h%24)+st.slice(2);if(h>=24)ed=addDays(e.date,1)}else if(en<=st)ed=addDays(e.date,1);
+  return{allDay:false,sd:e.date,st,ed,en}}
+ function utc(date,hm){const off=etOff(date);const [y,m,d]=date.split('-').map(Number);const [h,mi]=hm.split(':').map(Number);const x=new Date(Date.UTC(y,m-1,d,h-off,mi));
+  return x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+'T'+pad(x.getUTCHours())+pad(x.getUTCMinutes())+'00Z'}
+ const isoLocal=(date,hm)=>{const o=etOff(date);return date+'T'+hm+':00'+(o<0?'-':'+')+pad(Math.abs(o))+':00'};
+ const loc=e=>{const city=e.city===undefined?'Quincy, MA':e.city;const v=[e.venue,e.addr].filter(Boolean);if(!v.length)return city;return [...v,(/quincy|,\s*ma\b/i.test(e.addr||'')||!city)?'':city].filter(Boolean).join(', ')};
+ const body=e=>(e.desc||'')+(e.u?(e.desc?'\n\n':'')+'Details: '+e.u:'')+'\n\nFrom Quincy Shores Living';
+ function google(e){const s=span(e);const q=new URLSearchParams({action:'TEMPLATE',text:e.title,dates:s.allDay?s.sd.replace(/-/g,'')+'/'+s.ed.replace(/-/g,''):s.sd.replace(/-/g,'')+'T'+s.st.replace(':','')+'00/'+s.ed.replace(/-/g,'')+'T'+s.en.replace(':','')+'00',ctz:'America/New_York',location:loc(e),details:body(e)});return 'https://calendar.google.com/calendar/render?'+q}
+ function outlook(e,host){const s=span(e);const q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:e.title,location:loc(e),body:body(e)});
+  if(s.allDay){q.set('startdt',s.sd);q.set('enddt',s.ed);q.set('allday','true')}else{q.set('startdt',isoLocal(s.sd,s.st));q.set('enddt',isoLocal(s.ed,s.en));q.set('allday','false')}
+  return 'https://'+host+'/calendar/0/deeplink/compose?'+q}
+ function yahoo(e){const s=span(e);const q=new URLSearchParams({v:'60',title:e.title,desc:body(e),in_loc:loc(e)});
+  if(s.allDay){q.set('st',s.sd.replace(/-/g,''));q.set('dur','allday')}else{q.set('st',utc(s.sd,s.st));q.set('et',utc(s.ed,s.en))}return 'https://calendar.yahoo.com/?'+q}
+ function ics(e){const s=span(e),ie=t=>String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+  const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Quincy Shores Living//Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+   'UID:'+slug(e)+'@quincyshoresliving','DTSTAMP:'+stamp,
+   ...(s.allDay?['DTSTART;VALUE=DATE:'+s.sd.replace(/-/g,''),'DTEND;VALUE=DATE:'+s.ed.replace(/-/g,'')]:['DTSTART:'+utc(s.sd,s.st),'DTEND:'+utc(s.ed,s.en)]),
+   'SUMMARY:'+ie(e.title),'LOCATION:'+ie(loc(e)),'DESCRIPTION:'+ie(body(e)),...(e.u?['URL:'+e.u]:[]),'END:VEVENT','END:VCALENDAR'];
+  /* fold long lines at 74 chars */
+  return L.map(l=>{let o='';while(l.length>74){o+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return o+l}).join('\r\n')+'\r\n'}
+ function slug(e){return (e.date+'-'+String(e.title||'')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
+ function base(){return location.origin+location.pathname}
+ function link(e){return base()+'?ev='+encodeURIComponent(slug(e))+'#events'}
+ function calMenu(e,opt){opt=opt||{};const i=reg.push(e)-1;const lbl=opt.label||'Add to calendar';
+  return `<details class="qm${opt.sm?' sm':''}${opt.up?' up':''}"><summary aria-label="${esc(lbl)}: ${esc(e.title)}">${opt.icon?'\u{1F4C5}':''}${opt.icon&&!opt.text?'':esc(lbl)} <span aria-hidden="true">\u25BE</span></summary><div class="qmenu" role="menu">
+  <div class="qmh">Choose your calendar</div>
+  <a role="menuitem" href="${esc(google(e))}" target="_blank" rel="noopener"><span class="ic">\u{1F4C6}</span>Google Calendar</a>
+  <button type="button" role="menuitem" data-ics="${i}"><span class="ic">\u{1F34E}</span><span>Apple Calendar (iPhone, Mac)<small>Downloads an .ics file</small></span></button>
+  <a role="menuitem" href="${esc(outlook(e,'outlook.live.com'))}" target="_blank" rel="noopener"><span class="ic">\u2709\uFE0F</span>Outlook.com / Hotmail</a>
+  <a role="menuitem" href="${esc(outlook(e,'outlook.office.com'))}" target="_blank" rel="noopener"><span class="ic">\u{1F4BC}</span>Outlook / Office 365 (work)</a>
+  <a role="menuitem" href="${esc(yahoo(e))}" target="_blank" rel="noopener"><span class="ic">\u{1F7E3}</span>Yahoo Calendar</a>
+  <button type="button" role="menuitem" data-ics="${i}"><span class="ic">\u{1F4E5}</span><span>Other calendar app<small>.ics file for Outlook desktop and others</small></span></button>
+  </div></details>`}
+ function shareMenu(o,opt){opt=opt||{};const i=reg.push(o)-1;const url=o.url,txt=o.text||o.title;
+  return `<details class="qm${opt.sm?' sm':''}${opt.up?' up':''}"><summary aria-label="Share: ${esc(o.title)}">${esc(opt.label||'Share')} <span aria-hidden="true">\u25BE</span></summary><div class="qmenu" role="menu">
+  ${navigator.share?`<button type="button" role="menuitem" data-share="${i}"><span class="ic">\u{1F4E4}</span>Share\u2026</button>`:''}
+  <button type="button" role="menuitem" data-copy="${i}"><span class="ic">\u{1F517}</span><span class="cl">Copy link</span></button>
+  <a role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener"><span class="ic">\u{1F4D8}</span>Facebook</a>
+  <a role="menuitem" href="sms:?&body=${encodeURIComponent(txt+' '+url)}"><span class="ic">\u{1F4AC}</span>Text message</a>
+  <a role="menuitem" href="mailto:?subject=${encodeURIComponent(o.title)}&body=${encodeURIComponent(txt+'\n\n'+url)}"><span class="ic">\u2709\uFE0F</span>Email</a>
+  </div></details>`}
+ function eventShare(e,opt){const d=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  return shareMenu({title:e.title,text:`${e.title} \u2014 ${d}${e.time?', '+e.time:''} at ${e.venue||'Quincy'}`,url:link(e)},opt)}
+ document.addEventListener('click',ev=>{
+  const ic=ev.target.closest('[data-ics]');if(ic){const e=reg[+ic.dataset.ics];const blob=new Blob([ics(e)],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=slug(e)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);ic.closest('details').open=false;return}
+  const sh=ev.target.closest('[data-share]');if(sh){const o=reg[+sh.dataset.share];navigator.share({title:o.title,text:o.text||o.title,url:o.url}).catch(()=>{});sh.closest('details').open=false;return}
+  const cp=ev.target.closest('[data-copy]');if(cp){const o=reg[+cp.dataset.copy];const done=()=>{const s=cp.querySelector('.cl');s.textContent='Link copied!';setTimeout(()=>{s.textContent='Copy link';cp.closest('details').open=false},1200)};
+   if(navigator.clipboard)navigator.clipboard.writeText(o.url).then(done,()=>prompt('Copy this link:',o.url));else prompt('Copy this link:',o.url);return}
+  /* close other open menus; close a menu after choosing a link */
+  document.querySelectorAll('details.qm[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false});
+  const a=ev.target.closest('details.qm .qmenu a');if(a)setTimeout(()=>{a.closest('details').open=false},50);
+ });
+ /* place open menus on screen (fixed position, so cards with hidden overflow can't clip them); flip up near the bottom */
+ document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.matches||!d.matches('details.qm'))return;if(!d.open){delete d.dataset.sy;return}
+  const sm=d.querySelector('summary'),mn=d.querySelector('.qmenu');mn.style.position='fixed';mn.style.top='0';mn.style.left='0';mn.style.right='auto';mn.style.bottom='auto';
+  const r=sm.getBoundingClientRect(),w=mn.offsetWidth,h=mn.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let left=Math.min(Math.max(8,r.right-w),vw-w-8);let top=r.bottom+6;const bot=vh-(document.getElementById('botnav')&&getComputedStyle(document.getElementById('botnav')).display!=='none'?70:8);
+  if(top+h>bot)top=Math.max(8,r.top-6-h);mn.style.left=left+'px';mn.style.top=top+'px';d.dataset.sy=scrollY},true);
+ addEventListener('scroll',()=>document.querySelectorAll('details.qm[open]').forEach(d=>{if(d.dataset.sy!==undefined&&Math.abs(scrollY-(+d.dataset.sy))>40)d.open=false}),{passive:true});
+ addEventListener('resize',()=>document.querySelectorAll('details.qm[open]').forEach(d=>d.open=false));
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.querySelectorAll('details.qm[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
+ return{calMenu,shareMenu,eventShare,slug,link,base,ics,google,outlook,yahoo,span};
+})();
+</script>
 <script>
 {
 const QSL_LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
@@ -1063,12 +1323,14 @@ const topics=['All','Dining','Civic','Sports/Youth','Business'];
 let topic='All';
 const ctas=[{h:'The full story is in print',p:'Our January issue goes deeper on the people behind this week\u2019s news.',a:'#magazine',l:'Preview the issue'},{h:'Weekend specials, sponsored by local partners',p:'See where to eat and what\u2019s on this weekend.',a:'#guides',l:'Open the specials hub'}];
 
+/* match news stories to restaurants in the dining guide (by name) */
+const dineMatch=w=>{const L=(window.QSL_GUIDES||{}).dining||[],t=(w.h+' '+w.s).toLowerCase();return L.find(x=>x.n&&x.n.length>=5&&t.includes(x.n.toLowerCase()))};
 function renderWire(){
   document.getElementById('chips').innerHTML=topics.map(x=>`<button type="button" aria-pressed="${x===topic}" data-t="${x}">${x}</button>`).join('');
   const list=wires.filter(w=>topic==='All'||w.t===topic);
   let out='';
   list.forEach((w,i)=>{
-    out+=`<article class="wire" id="w${i}"><div><time>${esc(w.d)}</time><br><span class="tag">${esc(w.t)}</span></div><div class="body"><h3><a href="${esc(w.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(w.h)}</a></h3><p>${esc(w.s)}</p><a href="${esc(w.u)}" target="_blank" rel="noopener">Read more at ${esc(w.src)} ↗</a></div></article>`;
+    out+=`<article class="wire" id="w${i}"><div><time>${esc(w.d)}</time><br><span class="tag">${esc(w.t)}</span></div><div class="body"><h3><a href="${esc(w.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(w.h)}</a></h3><p>${esc(w.s)}</p><a href="${esc(w.u)}" target="_blank" rel="noopener">Read more at ${esc(w.src)} ↗</a>${dineMatch(w)?`<a class="xlink" href="#dining">\u{1F4CD} ${esc(dineMatch(w).n)} in our dining guide</a>`:''}</div></article>`;
     if(i===1&&typeof adHTML==='function'){const a=ADS['news-infeed'];out+=a&&a.sponsor&&a.sponsor.name?adHTML('news-infeed'):`<div class="ad ph native" style="margin:8px 0">${adHTML('news-infeed')}</div>`}
     if((i+1)%3===0){const c=ctas[(i+1)/3%2|0];out+=`<div class="cta"><div><b>${c.h}</b><br><span class="small mut">${c.p}</span></div><a class="btn" href="${c.a}">${c.l}</a></div>`}
   });
@@ -1087,20 +1349,78 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
  car.addEventListener('click',e=>{if(e.target.closest('.prev'))go(k-1),auto();else if(e.target.closest('.next'))go(k+1),auto()});
  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...dots.children].indexOf(b));auto()}});auto();})();
 document.getElementById('heroDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+/* Daily greeting for the Today title: holidays first, otherwise a different line each day (same for everyone all day, Quincy time). */
+(function(){
+ try{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const Y=+p.year,M=+p.month,D=+p.day,W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+  const key=(m,d)=>m*100+d, today=key(M,D);
+  const nth=(m,wd,n)=>{const f=new Date(Y,m-1,1).getDay();return 1+((wd-f+7)%7)+7*(n-1)}; // nth weekday of month
+  const last=(m,wd)=>{const ld=new Date(Y,m,0).getDate(),l=new Date(Y,m-1,ld).getDay();return ld-((l-wd+7)%7)};
+  const easter=(()=>{const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return key(mo,da)})();
+  const lunar={2027:206,2028:126,2029:213,2030:203}[Y];
+  const hanukkah={2026:[1205,1212]}[Y];
+  const H=[
+   [key(1,1),"Happy New Year, Quincy!!!"],
+   [key(12,31),"Happy New Year's Eve!!!"],
+   [key(12,25),"Merry Christmas!!!"],
+   [key(12,24),"Merry Christmas Eve!!!"],
+   [key(11,nth(11,4,4)),"Happy Thanksgiving!!!"],
+   [key(11,nth(11,4,4)+1),"Happy Black Friday — Shop Local, Quincy!"],
+   [key(7,4),"Happy Fourth of July!!!"],
+   [easter,"Happy Easter!!!"],
+   [lunar,"Happy Lunar New Year!!!"],
+   [key(10,31),"Happy Halloween!!!"],
+   [key(2,14),"Happy Valentine's Day!!!"],
+   [key(3,17),"Happy St. Patrick's Day!!!"],
+   [key(5,nth(5,0,2)),"Happy Mother's Day!!!"],
+   [key(6,nth(6,0,3)),"Happy Father's Day!!!"],
+   [key(5,last(5,1)),"Honoring Our Heroes This Memorial Day"],
+   [key(11,11),"Thank You, Veterans!"],
+   [key(9,nth(9,1,1)),"Happy Labor Day!!!"],
+   [key(1,nth(1,1,3)),"Honoring Dr. Martin Luther King Jr."],
+   [key(2,nth(2,1,3)),"Happy Presidents' Day from the City of Presidents!!!"],
+   [key(4,nth(4,1,3)),"Happy Patriots' Day!!!"],
+   [key(6,19),"Happy Juneteenth!"],
+   [key(10,30),"Happy Birthday, John Adams!!!"],
+   [key(7,11),"Happy Birthday, John Quincy Adams!!!"]
+  ];
+  let t=(H.find(h=>h[0]===today)||[])[1];
+  if(!t&&hanukkah&&today>=hanukkah[0]&&today<=hanukkah[1])t="Happy Hanukkah!!!";
+  if(!t){
+   const any=["Good Day, Quincy!","Hello from the Quincy Shore!","Today on the Quincy Shore","What's Happening in Quincy Today","Your Daily Dose of Quincy","Hello, Neighbor!","Fresh from the City of Presidents","Life's Better on the Shore","Here's Your Quincy Today","From Wollaston to Houghs Neck — Good Morning!","Greetings from America's Hometown","Shore Thing, It's a Great Day!","Catch Up on Your City","The Daily Dispatch from Quincy"];
+   const days=[["Happy Sunday, Quincy!","Sunday Funday on the Shore"],["Happy Monday, Quincy!","Monday Starts Here"],["Happy Tuesday, Quincy!","Terrific Tuesday on the Shore"],["Happy Wednesday — Halfway There!","Hump Day on the Quincy Shore"],["Happy Thursday, Quincy!","Almost the Weekend, Quincy!"],["Happy Friday, Quincy!","TGIF on the Quincy Shore!"],["Happy Saturday, Quincy!","Weekend Mode: On"]][W];
+   const season=M===12?["Happy Holidays, Quincy!","'Tis the Season on the Shore","Holiday Cheer from Quincy Center"]:M<=2?["Stay Warm, Quincy!","Winter on the Quincy Shore","Cozy Days in the City of Presidents"]:M<=5?["Spring Has Sprung in Quincy!","Blooming on the Quincy Shore","Hello, Spring!"]:M<=8?["Summer on the Shore!","Beach Days Ahead, Quincy!","Sun's Out in Wollaston!"]:M<=10?["Hello, Fall!","Crisp Days on the Quincy Shore","Autumn in the City of Presidents"]:["Cozy Up, Quincy!","Grateful for Our Hometown","Hello, November!"];
+   const pool=any.concat(days,season,days);
+   let n=Y*372+M*31+D; n=(n*2654435761>>>0)%pool.length;
+   t=pool[n];
+  }
+  document.getElementById('heroTitle').textContent=t;
+ }catch(e){}
+})();
+
 document.getElementById('todayList').innerHTML='<div class="wh"><h3 style="margin:0">Today\u2019s wire</h3><a href="#news">All dispatches</a></div>'+wires.slice(0,3).map(w=>`<a class="wire-mini" href="${esc(w.u)}" target="_blank" rel="noopener"><span class="tag">${esc(w.t)}</span><b>${esc(w.h)}</b><span class="small mut">${esc(w.d)} · ${esc(w.src)} ↗</span></a>`).join('');
 
 const guides={
- 'Where to Eat & Drink':[
-  {n:'Harborlight Café',m:'Breakfast and lunch · Wollaston',p:'Soups, sandwiches and harbor views; counter service.',s:1},
-  {n:'Granite Street Tavern',m:'Pub · Quincy Center',p:'Burgers, local drafts and trivia on Wednesdays.',s:1},
-  {n:'Pho Seventy',m:'Vietnamese · North Quincy',p:'Pho, banh mi and rice plates; quick weekday lunch.'},
-  {n:'Bayside Bagel Co.',m:'Bakery · Squantum',p:'Hand-rolled bagels; open from 6 AM.'}],
+ 'Where to Eat & Drink':'dining',
  '3 on the Shore':'three',
+ 'Shop Local Passport':'passport',
+ 'City Info':'city',
  'Local Services':[
   {n:'Shoreline Plumbing & Heating',m:'Home services',p:'Emergency heat calls, 24 hours in winter.',s:1},
   {n:'Merrymount Pet Grooming',m:'Pets',p:'Grooming by appointment; Saturday walk-in nail trims.'},
   {n:'Quarry Hill Tutoring',m:'Education',p:'Math and SAT prep for Quincy students.'}]
 };
+let dHood='All';
+function renderDining(){const G=window.QSL_GUIDES||{},L=G.dining||[];if(!L.length)return'<p class="mut">The dining guide is coming soon.</p>';
+ const hoods=['All',...new Set(L.map(x=>x.hood).filter(Boolean))];if(!hoods.includes(dHood))dHood='All';
+ const list=L.filter(x=>dHood==='All'||x.hood===dHood);
+ const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Quincy, MA');
+ return `<div class="chips" id="dHoods" role="group" aria-label="Filter by neighborhood" style="margin-bottom:16px">${hoods.map(x=>`<button type="button" aria-pressed="${x===dHood}" data-h="${esc(x)}">${esc(x)}${x==='All'?' ('+L.length+')':''}</button>`).join('')}</div>
+ <div class="grid">${list.map(x=>`<div class="card entry">${x.partner?'<span class="partner">Print partner</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)} \u00b7 ${esc(x.hood)}</div><p>${esc(x.p)}</p><p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${map(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Website \u2197</a>`:''}${(()=>{const w=wires.find(w=>dineMatch(w)===x);return w?`<a href="${esc(w.u)}" target="_blank" rel="noopener">In the news \u2197</a>`:''})()}</p></div>`).join('')}</div>`}
+function renderCity(){const G=window.QSL_GUIDES||{},C=G.city||[];
+ return `<div class="grid">${C.map(sec=>`<section class="card"><h3>${sec.icon?`<span aria-hidden="true">${sec.icon}</span> `:''}${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a>`:i.tel?`<a href="tel:${esc(i.tel)}">${esc(i.t)}</a>`:esc(i.t)}</b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`).join('')}</div>`}
+document.getElementById('gBody').addEventListener('click',e=>{const b=e.target.closest('#dHoods button');if(b){dHood=b.dataset.h;renderGuides()}});
 const three=[{d:'Friday',h:'Fish fry and live acoustic set',w:'Granite Street Tavern · from 6 PM'},{d:'Saturday',h:'Two-for-one hot chocolate on the harbor walk',w:'Harborlight Café · 9 AM to noon'},{d:'Sunday',h:'Family brunch with kids eat free',w:'Bayside Bagel Co. · 8 AM to 1 PM'}];
 const cal=[['Mon Dec 22','City council meeting','City Hall, 6:30 PM'],['Wed Dec 24','Library closes early','All branches, 1 PM'],['Sat Dec 27','Winter bird walk','Merrymount Park, 9 AM'],['Wed Dec 31','First Night family skate','Community rink, 4 PM'],['Thu Jan 1','City offices closed','All day']];
 let gTab=store.get('qsl-gtab','Where to Eat & Drink');if(!(gTab in guides))gTab='Where to Eat & Drink';
@@ -1108,9 +1428,13 @@ function renderGuides(){
   document.getElementById('gTabs').innerHTML=Object.keys(guides).map(k=>`<button role="tab" aria-selected="${k===gTab}" data-g="${esc(k)}">${esc(k)}</button>`).join('');
   const g=guides[gTab];let h='';
   if(g==='three'){h=renderShore3()}
-  else{h=`<div class="grid">${g.map(x=>`<div class="card entry">${x.s?'<span class="partner">Print partner</span>':''}<h3>${x.n}</h3><div class="meta">${x.m}</div><p>${x.p}</p></div>`).join('')}</div>`}
+  else if(g==='passport'){h='<div id="ppRoot"></div>';setTimeout(function(){window.qslPassport&&window.qslPassport()},0)}
+  else if(g==='dining'){h=renderDining()}
+  else if(g==='city'){h=renderCity()}
+  else{h=`<div class="grid">${g.map(x=>`<div class="card entry">${x.s?'<span class="partner">Print partner</span>':''}<h3>${x.n}</h3><div class="meta">${x.m}</div><p>${x.p}</p></div>`).join('')}</div>`+(gTab==='Local Services'?'<div id="expServices"></div>':'');setTimeout(function(){window.qslExperts&&window.qslExperts()},0)}
   document.getElementById('gBody').innerHTML=h;
-  {const map={'Where to Eat & Drink':'guides-eat','3 on the Shore':'guides-specials','Local Services':'guides-services'};const el=document.getElementById('gAd');const id=map[gTab];el.className='ad strip';el.removeAttribute('hidden');if(id){el.dataset.ad=id;fillAd(el)}else el.hidden=true}
+  {const GN=window.QSL_GUIDES||{};document.getElementById('gNote').textContent=g==='dining'?'Listings checked '+(GN.checked||'recently')+'. Hours change, so call ahead or check the restaurant\u2019s site. Own a Quincy restaurant that\u2019s missing? Email quincyshoresliving.bvm@gmail.com.':g==='city'?'Phone numbers and links checked December 2026. In an emergency, always call 911.':g==='three'||g==='passport'?'':'Sample listings.'}
+  {const map={'Where to Eat & Drink':'guides-eat','3 on the Shore':'guides-specials','Local Services':'guides-services','City Info':'guides-city','Shop Local Passport':'guides-passport'};const el=document.getElementById('gAd');const id=map[gTab];el.className='ad strip';el.removeAttribute('hidden');el.style.display='';if(id){el.dataset.ad=id;fillAd(el)}else{el.hidden=true;el.style.display='none'}}
 }
 document.getElementById('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gTab=b.dataset.g;store.set('qsl-gtab',gTab);renderGuides()}});
 
@@ -1130,7 +1454,9 @@ document.getElementById('alert')?.addEventListener('submit',e=>{e.preventDefault
 document.getElementById('inq').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('iMsg');
   const need=['iName','iBiz','iEmail'].filter(i=>!document.getElementById(i).value.trim());
   if(need.length){m.textContent='Please add your name, business and email.';document.getElementById(need[0]).focus();return}
-  m.textContent='Saved in this preview. On the live site this would go to the publisher\u2019s inbox.';e.target.reset()});
+  const f=e.target;if(f.querySelector('[name=bot-field]').value)return;
+  if(!QSL_LIVE){m.textContent='Thanks! (Preview only \u2014 on the live site this goes to the publisher\u2019s inbox.)';f.reset();return}
+  m.textContent='Sending\u2026';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;m.textContent='Thanks! We\u2019ll be in touch within two business days.';f.reset()}).catch(()=>{m.textContent='Sorry, that didn\u2019t go through. Please email quincyshoresliving.bvm@gmail.com.'})});
 
 
 /* ---- 3 on the Shore ---- */
@@ -1152,10 +1478,11 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
 
 const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}
+  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(h==='passport'){gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  {const main=['home','news','events','sports'];document.querySelectorAll('#botnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&!main.includes(v))))}
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -1217,11 +1544,12 @@ renderTides();
 (function(){const d=document.getElementById('signupDlg'),f=document.getElementById('suForm'),m=document.getElementById('suMsg');
  document.getElementById('signupBtn').addEventListener('click',()=>{m.textContent='';d.showModal();document.getElementById('suEmail').focus()});
  document.getElementById('suX').addEventListener('click',()=>d.close());
+ document.getElementById('suStorm').addEventListener('change',e=>{document.getElementById('suMobWrap').hidden=!e.target.checked});
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  f.addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('suEmail');
   if(document.querySelector('#suForm [name=bot-field]').value)return;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){m.textContent='Please enter a valid email address.';em.focus();return}
-  if(!['suWire','suShore','suDrop','suDeals'].some(i=>document.getElementById(i).checked)){m.textContent='Pick at least one update to receive.';return}
+  if(!['suWire','suShore','suDrop','suDeals','suStorm'].some(i=>document.getElementById(i).checked)){m.textContent='Pick at least one update to receive.';return}
   if(!QSL_LIVE){m.textContent='You\u2019re on the list (preview only \u2014 on the live site this saves your sign-up).';f.reset();return}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Signing you up\u2026';
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
@@ -1260,11 +1588,16 @@ const APP_PITCH=[
  /* sign-up box: same install flow */
  const box=document.getElementById('getApp'),gb=document.getElementById('getAppBtn');
  if(box&&!standalone&&mobile){box.hidden=false;gb.addEventListener('click',()=>{document.getElementById('signupDlg').close();install()})}
- /* banner: phones only, not already installed, not snoozed; shows on the 2nd visit right away, otherwise after 25 seconds */
+ /* banner: phones only, shown ONCE per visitor (never again after it appears), not on the first visit,
+    and only after the reader has scrolled down the page for a while. ?showapp=1 forces it for testing. */
  const force=/[?&]showapp=1/.test(location.search);
- if(!force&&(standalone||!mobile||get('qslInstalled')||+(get('qslAppSnooze')||0)>Date.now()))return;
+ if(!force&&(standalone||!mobile||get('qslInstalled')||get('qslAppShown')||+(get('qslAppSnooze')||0)>Date.now()))return;
  const visits=+(get('qslVisits')||0)+1;put('qslVisits',String(visits));
- setTimeout(()=>{bar.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('in')))},force||visits>1?2500:25000);
+ if(!force&&visits<2)return;
+ const t0=Date.now();let done=false;
+ const show=()=>{if(done)return;done=true;removeEventListener('scroll',onS);put('qslAppShown','1');bar.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('in')))};
+ const onS=()=>{if(scrollY>innerHeight*1.5&&Date.now()-t0>8000)show()};
+ if(force)setTimeout(show,1500);else addEventListener('scroll',onS,{passive:true});
 })();
 
 
@@ -1285,7 +1618,7 @@ document.querySelectorAll('[data-boq]').forEach(a=>{a.href=BOQ_BASE?BOQ_BASE+(BO
   const recs=(S.records||[]).filter(r=>r.team===k&&(sport==='All'||r.sport===sport));
   return `<div class="team-hd"><div><h3>${T[k][0]}</h3><small>${T[k][1]}</small></div><div class="recs">${recs.map(r=>`<span>${esc(r.sport)} ${esc(r.rec)}</span>`).join('')}</div></div>`+
    (R.length?`<ul class="games">${R.map(g=>{const r=g.us>g.them?'W':g.us<g.them?'L':'T';return `<li><span class="wl ${r}" aria-label="${r==='W'?'Win':r==='L'?'Loss':'Tie'}">${r}</span><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)} \u00b7 ${fd(g.date)}</span></span><span class="g-score">${g.us}\u2013${g.them}${g.u?`<a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.src||'Recap')} \u2197</a>`:''}</span></li>`}).join('')}</ul>`:'<p class="empty">No recent results for this sport.</p>')+
-   (U.length?`<div class="up-h">Coming up</div><ul class="games upc">${U.map(g=>`<li><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)}${g.where?' \u00b7 '+esc(g.where):''}</span></span><span class="when">${fd(g.date)}<br>${esc(g.time||'')}</span></li>`).join('')}</ul>`:'');}
+   (U.length?`<div class="up-h">Coming up</div><ul class="games upc">${U.map(g=>`<li><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)}${g.where?' \u00b7 '+esc(g.where):''}</span></span><span class="when">${fd(g.date)}<br>${esc(g.time||'')}<br>${QSLcal.calMenu({title:`${T[k][0]} ${g.sport} ${ha(g)} ${g.opp}`,date:g.date,time:g.time,dur:2,venue:g.where||'',addr:'',city:g.home===true?'Quincy, MA':'',desc:'High school '+g.sport+(g.home===true?' (home game)':g.home===false?' (away game)':''),u:''},{sm:true,label:'Add'})}</span></li>`).join('')}</ul>`:'');}
  function draw(){document.getElementById('spFilter').innerHTML=sports.map(x=>`<button type="button" aria-pressed="${x===sport}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
   const has=k=>[...S.results,...S.upcoming].some(g=>g.team===k&&(sport==='All'||g.sport===sport));
   ['nq','qhs'].forEach(k=>{const el=document.getElementById(k==='nq'?'tNQ':'tQHS');el.hidden=!has(k);if(has(k))el.innerHTML=team(k)});
@@ -1314,31 +1647,42 @@ document.querySelectorAll('[data-boq]').forEach(a=>{a.href=BOQ_BASE?BOQ_BASE+(BO
   else{const n=new Date(e.date+'T12:00');n.setDate(n.getDate()+1);dates=d+'/'+tk(n).replace(/-/g,'')}
   const q=new URLSearchParams({action:'TEMPLATE',text:e.title,dates,ctz:'America/New_York',location:[e.venue,e.addr,'Quincy, MA'].filter(Boolean).join(', '),details:(e.desc||'')+(e.u?'\n'+e.u:'')});
   return 'https://calendar.google.com/calendar/render?'+q.toString()}
- function card(e,i){const d=D(e.date);return `<article class="ev"><div class="cd"><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small></div>
+ function card(e,i){const d=D(e.date);const sl=QSLcal.slug(e);return `<article class="ev" id="ev-${sl}" data-slug="${sl}"><div class="cd"><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small></div>
   <div><h4><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a></h4><div class="meta"><b>${e.time?esc(e.time)+(e.end?'\u2013'+esc(e.end):''):'Times vary'}</b> \u00b7 ${esc(e.venue)}${e.addr?', '+esc(e.addr):''}</div><p>${esc(e.desc||'')}</p>
   <div class="tags"><span>${esc(e.cat)}</span>${e.cost?`<span class="${isFree(e)?'free':''}">${esc(e.cost)}</span>`:''}</div></div>
-  <div class="act"><a href="${esc(e.u)}" target="_blank" rel="noopener">Details \u2197</a><a class="addcal" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a></div></article>`}
+  <div class="act"><a href="${esc(e.u)}" target="_blank" rel="noopener">Details \u2197</a>${QSLcal.calMenu(e)}${QSLcal.eventShare(e)}</div></article>`}
+ /* date filter: Today / This weekend (Fri-Sun; rest of it if today is Fri-Sun) / Next 7 days */
+ const wkFri=new Date(today);if(dow>=1&&dow<=4)wkFri.setDate(today.getDate()+(5-dow));else if(dow===6)wkFri.setDate(today.getDate()-1);else if(dow===0)wkFri.setDate(today.getDate()-2);
+ const wkSun=new Date(wkFri);wkSun.setDate(wkFri.getDate()+2);const wkFrom=dow===5||dow===6||dow===0?T:tk(wkFri),wkTo=tk(wkSun);
+ const in7=new Date(today);in7.setDate(today.getDate()+6);
+ const whens=[['all','All dates'],['today','Today'],['weekend','This weekend'],['week','Next 7 days']];let when='all';
+ const whenOk=e=>when==='all'||(when==='today'&&e.date===T)||(when==='weekend'&&e.date>=wkFrom&&e.date<=wkTo)||(when==='week'&&e.date<=tk(in7));
  function draw(){const free=document.getElementById('evFree').checked;
+  document.getElementById('evWhen').innerHTML=whens.map(([k,l])=>`<button type="button" aria-pressed="${k===when}" data-w="${k}">${l}</button>`).join('')+(when==='weekend'?QSLcal.shareMenu({title:'This weekend in Quincy',text:'Things to do in Quincy this weekend',url:QSLcal.base()+'#weekend'},{label:'Share this list'}):'');
   document.getElementById('evCats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  const list=items.map((e,i)=>({e,i})).filter(x=>(cat==='All'||x.e.cat===cat)&&(!free||isFree(x.e)));
+  const list=items.map((e,i)=>({e,i})).filter(x=>(cat==='All'||x.e.cat===cat)&&(!free||isFree(x.e))&&whenOk(x.e));
   const g={};list.forEach(x=>{(g[group(x.e)]=g[group(x.e)]||[]).push(x)});
   let n=0;const adAt=3;const adBlk=()=>{const A=(window.QSL_ADS||{})['events-infeed'];if(!A||typeof adHTML!=='function')return'';return A.sponsor&&A.sponsor.name?`<div style="margin:14px 0">${adHTML('events-infeed')}</div>`:`<div class="ad ph native" style="margin:14px 0">${adHTML('events-infeed')}</div>`};
   document.getElementById('evList').innerHTML=order.filter(k=>g[k]).map(k=>`<div class="ev-group"><h3>${k}</h3>${g[k].map(x=>{n++;return card(x.e,x.i)+(n===adAt?adBlk():'')}).join('')}</div>`).join('')||'<p class="mut" style="margin-top:24px">No upcoming events match. Try another filter.</p>';}
  document.getElementById('evCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}});
  document.getElementById('evFree').addEventListener('change',draw);
- const F=EV.featured;if(F&&F.date>=T){const d=D(F.date);document.getElementById('evFeat').innerHTML=`<aside class="ev-feat"><div class="dt">${d.toLocaleDateString('en-US',{month:'short'})}<b>${d.getDate()}</b></div><div><span class="lbl">Featured event${F.sample?' \u00b7 sample':''}</span><h3>${esc(F.title)}</h3><span class="small" style="color:#dbe6f2">${esc(F.venue)}${F.time?' \u00b7 '+esc(F.time):''} \u2014 ${esc(F.blurb||'')}</span></div><a class="btn" href="${esc(F.u)}">${F.sample?'Feature your event':'Details'}</a></aside>`}
+ document.getElementById('evWhen').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){when=b.dataset.w;draw()}});
+ window.qslEvWhen=w=>{when=w;draw()};
+ const F=EV.featured;if(F&&F.date>=T){const d=D(F.date);document.getElementById('evFeat').innerHTML=`<aside class="ev-feat"><div class="dt">${d.toLocaleDateString('en-US',{month:'short'})}<b>${d.getDate()}</b></div><div><span class="lbl">Featured event${F.sample?' \u00b7 sample':''}</span><h3>${esc(F.title)}</h3><span class="small" style="color:#dbe6f2">${esc(F.venue)}${F.time?' \u00b7 '+esc(F.time):''} \u2014 ${esc(F.blurb||'')}</span></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><a class="btn" href="${esc(F.u)}">${F.sample?'Feature your event':'Details'}</a>${F.sample?'':QSLcal.calMenu(F,{sm:true})}</div></aside>`}
  if(EV.updated)document.getElementById('evUpd').textContent='Updated '+D(EV.updated).toLocaleDateString('en-US',{month:'long',day:'numeric'});
  draw();
  document.getElementById('homeEvents').innerHTML=items.slice(0,4).map(e=>{const d=D(e.date);return `<a class="card" href="${esc(e.u)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;padding:16px"><span class="small" style="color:var(--sun);font-weight:700;text-transform:uppercase;letter-spacing:.04em">${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}${e.time?' \u00b7 '+esc(e.time):''}</span><b style="display:block;font:700 17px Lora,serif;margin:6px 0 4px">${esc(e.title)}</b><span class="small mut">${esc(e.venue)}</span>${isFree(e)?' <span class="small" style="color:#2c7a4b;font-weight:600">\u00b7 Free</span>':''}</a>`}).join('');
  document.getElementById('evForm').addEventListener('submit',ev=>{ev.preventDefault();const m=document.getElementById('eMsg');const need=['eTitle','eDate','eVenue','eEmail'].find(i=>!document.getElementById(i).value.trim());
   if(need){m.textContent='Please fill in the event name, date, venue and your email.';document.getElementById(need).focus();return}
   if(!/^\S+@\S+\.\S+$/.test(document.getElementById('eEmail').value)){m.textContent='Please enter a valid email.';return}
-  m.textContent='Thanks! Saved in this preview. On the live site this goes to the editor for review.';ev.target.reset()});
+  const f=ev.target;if(f.querySelector('[name=bot-field]').value)return;
+  if(!QSL_LIVE){m.textContent='Thanks! (Preview only \u2014 on the live site this goes to the editor for review.)';f.reset();return}
+  m.textContent='Sending\u2026';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;m.textContent='Thanks! We\u2019ll review it and add it to the calendar.';f.reset()}).catch(()=>{m.textContent='Sorry, that didn\u2019t go through. Please try again, or email quincyshoresliving.bvm@gmail.com.'})});
 })();
 
 
 /* ---- ad slots ---- */
-const adWhere={"weather":"Every page (header)","home":"Home","feature":"Feature article","spotlight":"Spotlight interview","news":"News","guides":"Guides","events":"Events","sports":"Sports","magazine":"Magazine","contests":"Contests"};
+const adWhere={"weather":"Every page (header)","home":"Home","feature":"Feature article","spotlight":"Spotlight interview","news":"News","guides":"Guides","events":"Events","sports":"Sports","magazine":"Magazine","contests":"Contests","local":"Tides & Real Estate","citizen":"Citizen Spotlight"};
 function adHTML(id){const a=ADS[id];if(!a)return'';const S=a.sponsor;
  if(S&&S.name)return `<a class="ad filled" href="${esc(S.url||'#')}" target="_blank" rel="noopener sponsored"><span class="tag-ad">Sponsored</span>${S.img?`<img src="${esc(S.img)}" alt="${esc(S.name)}">`:''}<span style="flex:1;min-width:200px"><b>${esc(S.name)}</b><span class="l">${esc(S.line||'')}</span></span><span class="btn">${esc(S.cta||'Learn more')}</span></a>`;
  return `<span class="tag-ad">Advertisement</span><span><b>Your ad here</b><small>${esc(a.label)} \u00b7 ${esc(a.size)}</small></span><a href="#advertise">Advertise with us \u2192</a>`}
@@ -1450,6 +1794,603 @@ setInterval(renderCount,60000);
 
 addEventListener('claude:export',e=>e.detail.setRows('#wireList',wires.map(w=>({Date:w.d,Topic:w.t,Headline:w.h,Summary:w.s,Link:w.u,Source:w.src}))));
 }
+</script>
+<script>
+(function(){
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'T'+pad(now.getHours())+':'+pad(now.getMinutes());
+
+/* ---- alerts banner ---- */
+(function(){const A=window.QSL_ALERTS||{},box=document.getElementById('alerts');if(!box)return;
+ const gone=lsGet('qslAlertsX')||[];
+ const list=(A.items||[]).filter(a=>a&&a.h&&(!a.until||a.until>=nowKey)&&!gone.includes(a.id));
+ box.innerHTML=list.map(a=>`<div class="alrt ${a.level==='warn'?'warn':'info'}" data-id="${esc(a.id)}"><span class="ic" aria-hidden="true">${a.level==='warn'?'\u26A0\uFE0F':'\u2139\uFE0F'}</span><div class="tx"><b>${esc(a.h)}</b>${esc(a.s||'')} ${a.u?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.src||'Details')} \u2197</a>`:''}</div><button type="button" class="x" aria-label="Dismiss this alert">\u2715</button></div>`).join('');
+ box.addEventListener('click',e=>{const t=e.target.closest('.tx');if(t&&!e.target.closest('a')){t.parentElement.classList.toggle('open');return}const b=e.target.closest('.x');if(!b)return;const el=b.closest('.alrt');gone.push(el.dataset.id);lsSet('qslAlertsX',gone.slice(-30));el.remove()});})();
+
+/* ---- this weekend ---- */
+(function(){const EV=window.QSL_EVENTS,box=document.getElementById('wkBox');if(!EV||!box)return;
+ const tk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const d=new Date(now);const dow=d.getDay();
+ // Mon-Thu: the coming Fri-Sun. Fri-Sun: the rest of the current weekend.
+ const fri=new Date(d);if(dow>=1&&dow<=4)fri.setDate(d.getDate()+(5-dow));else if(dow===6)fri.setDate(d.getDate()-1);else if(dow===0)fri.setDate(d.getDate()-2);
+ const sun=new Date(fri);sun.setDate(fri.getDate()+2);
+ const from=dow===5||dow===6||dow===0?tk(d):tk(fri),to=tk(sun);
+ const to24=t=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'');if(!m)return'00:00';let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return pad(h)+':'+m[2]};
+ const items=(EV.items||[]).filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+to24(a.time)).localeCompare(b.date+to24(b.time)));
+ if(!items.length)return;box.hidden=false;
+ {const a=box.querySelector('a[href="#events"]');if(a&&window.QSLcal){a.outerHTML=`<span style="display:flex;gap:10px;align-items:center">${QSLcal.shareMenu({title:'This weekend in Quincy',text:'Things to do in Quincy this weekend',url:QSLcal.base()+'#weekend'},{sm:true})}<a href="#weekend">See all</a></span>`}}
+ const f=s=>new Date(s+'T12:00');
+ document.getElementById('wkSub').textContent=f(tk(fri)).toLocaleDateString('en-US',{month:'long',day:'numeric'})+'\u2013'+f(to).toLocaleDateString('en-US',{month:f(to).getMonth()===fri.getMonth()?undefined:'long',day:'numeric'})+' \u00b7 '+items.length+' thing'+(items.length>1?'s':'')+' to do';
+ const free=e=>/^free(\s*\u00b7.*)?$/i.test(e.cost||'');
+ document.getElementById('wkList').innerHTML=items.slice(0,6).map(e=>`<li><span class="when">${f(e.date).toLocaleDateString('en-US',{weekday:'short'})}<small>${esc(e.time||'All day')}</small></span><span><a class="t" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a><span class="v">${esc(e.venue)}${free(e)?' \u00b7 <span class="fr">Free</span>':''}</span></span></li>`).join('')+(items.length>6?`<li><span></span><a href="#events">+ ${items.length-6} more this weekend</a></li>`:'');})();
+
+/* ---- search ---- */
+(function(){const dlg=document.getElementById('searchDlg'),q=document.getElementById('sQ'),res=document.getElementById('sRes');if(!dlg)return;
+ let idx=null;
+ function build(){const I=[],add=(g,t,s,u,ext,txt)=>I.push({g,t,s,u,ext,k:(t+' '+s+' '+(txt||'')).toLowerCase()});
+  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#local'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].forEach(([t,u])=>add('Pages',t,'',u,false));
+  ((window.QSL_WIRE||{}).items||[]).forEach(w=>add('News',w.h,w.d+' \u00b7 '+w.src,w.u,true,w.s+' '+w.t));
+  const T=new Date().toISOString().slice(0,10);
+  ((window.QSL_EVENTS||{}).items||[]).filter(e=>e.date>=T).forEach(e=>add('Events',e.title,new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(e.time?' \u00b7 '+e.time:'')+' \u00b7 '+e.venue,e.u,true,(e.desc||'')+' '+e.cat+' '+(e.cost||'')+' '+(e.addr||'')));
+  const G=window.QSL_GUIDES||{};
+  (G.dining||[]).forEach(r=>add('Restaurants',r.n,r.c+' \u00b7 '+r.hood+' \u00b7 '+r.addr,'#dining',false,r.p));
+  (G.city||[]).forEach(sec=>sec.items.forEach(i=>add('City info',i.t,i.d,i.u||(i.tel?'tel:'+i.tel:'#city'),!!i.u,sec.h)));
+  const S=window.QSL_SPORTS||{};const TN={nq:'North Quincy',qhs:'Quincy High',co:'Quincy/North Quincy'};
+  (S.upcoming||[]).filter(g=>g.date>=T).forEach(g=>add('Games',`${TN[g.team]||''} ${g.sport} ${g.home===false?'at':'vs.'} ${g.opp}`,new Date(g.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(g.time?' \u00b7 '+g.time:'')+(g.where?' \u00b7 '+g.where:''),'#sports',false,'game schedule upcoming'));
+  (S.results||[]).forEach(g=>add('Games',`${TN[g.team]||''} ${g.sport} ${g.home===false?'at':'vs.'} ${g.opp}: ${g.us}\u2013${g.them}`,new Date(g.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})+' \u00b7 final','#sports',false,'score result'));
+  return I}
+ const hi=(s,ws)=>{let h=esc(s);ws.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+ function run(){idx=idx||build();const v=q.value.trim().toLowerCase();
+  if(v.length<2){res.innerHTML='<p class="small mut" style="padding:10px 4px">Try \u201cpizza\u201d, \u201cstory time\u201d, \u201ctrash\u201d, \u201cMarina Bay\u201d or \u201chockey\u201d.</p>';return}
+  const ws=v.split(/\s+/).filter(Boolean),hits=idx.filter(x=>ws.every(w=>x.k.includes(w)));
+  if(!hits.length){res.innerHTML=`<p class="small mut" style="padding:10px 4px">Nothing found for \u201c${esc(q.value)}\u201d. Try a shorter word.</p>`;return}
+  const order=['Pages','City info','Events','News','Restaurants','Games'],gr={};hits.forEach(h=>(gr[h.g]=gr[h.g]||[]).push(h));
+  res.innerHTML=order.filter(g=>gr[g]).map(g=>`<div class="grp">${g}</div>`+gr[g].slice(0,8).map(h=>`<a href="${esc(h.u)}"${h.ext?' target="_blank" rel="noopener"':''} data-int="${h.ext?'':'1'}"><b>${hi(h.t,ws)}${h.ext?' \u2197':''}</b>${h.s?`<span>${hi(h.s,ws)}</span>`:''}</a>`).join('')).join('')}
+ function open(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');run();setTimeout(()=>q.focus(),30)}
+ window.qslSearch=open;
+ document.getElementById('searchBtn').addEventListener('click',open);
+ document.getElementById('sX').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('a[data-int="1"]');if(a)dlg.close()});
+ q.addEventListener('input',run);
+ addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!dlg.open){e.preventDefault();open()}});})();
+
+/* ---- photo submissions (Netlify Forms, with upload) ---- */
+(function(){const d=document.getElementById('phDlg'),f=document.getElementById('phForm'),m=document.getElementById('phMsg'),b=document.getElementById('phBtn');if(!d||!f||!b)return;
+ const LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
+ b.addEventListener('click',()=>{m.textContent='';if(d.showModal)d.showModal();else d.setAttribute('open','')});
+ document.getElementById('phX').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ f.addEventListener('submit',async e=>{e.preventDefault();if(f.querySelector('[name=bot-field]').value)return;
+  const file=f.photo.files[0];
+  if(!file){m.textContent='Please choose a photo.';return}
+  if(file.size>8e6){m.textContent='That photo is over 8 MB. Please send a smaller copy.';return}
+  if(!f.caption.value.trim()||!f.name.value.trim()){m.textContent='Please add a caption and your name for the credit.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){m.textContent='Please enter a valid email.';return}
+  if(!f.permission.checked){m.textContent='Please confirm you took the photo and we may publish it.';return}
+  if(!LIVE){m.textContent='Thanks! (Preview only \u2014 on the live site your photo is sent to the editor.)';f.reset();return}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Uploading\u2026';
+  try{const r=await fetch('/',{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;m.textContent='Thanks! We\u2019ll let you know if we use it.';f.reset()}
+  catch(_){m.textContent='Sorry, that didn\u2019t go through. You can also email it to quincyshoresliving.bvm@gmail.com.'}
+  btn.disabled=false});})();
+
+/* ---- On this day in Quincy history (facts checked against published sources) ---- */
+(function(){const el=document.getElementById('heroHist');if(!el)return;
+ const DATED=[
+  ['1737-01-23','John Hancock was born in the north precinct of Braintree, now Quincy.'],
+  ['1848-02-23','John Quincy Adams, Quincy\u2019s own sixth president, died in Washington. He is buried in Quincy at United First Parish Church.'],
+  ['1826-07-04','John Adams died at Peacefield, his Quincy home, on the 50th anniversary of the Declaration of Independence.'],
+  ['1767-07-11','John Quincy Adams was born in the north precinct of Braintree, now Quincy.'],
+  ['1941-09-23','The battleship USS Massachusetts, \u201cBig Mamie,\u201d was launched at the Fore River Shipyard. She remains the heaviest ship ever launched in Quincy.'],
+  ['1940-09-30','The last passenger train ran on the Granite Branch, the line that grew out of the Granite Railway.'],
+  ['1826-10-07','The Granite Railway began running, hauling Quincy granite toward the Neponset River. It is often called the first commercial railroad in America.'],
+  ['1735-10-30','John Adams, the second president, was born in what is now Quincy.']];
+ const MONTH=[
+  [2,'February 1792','Quincy split off from Braintree and became its own town, named for Col. John Quincy, Abigail Adams\u2019s grandfather.'],
+  [5,'Memorial Day weekend, 1950','William Rosenberg opened his coffee-and-doughnut shop at 543 Southern Artery. It became the very first Dunkin\u2019 Donuts.']];
+ const DYK=[
+  'Quincy was settled in 1625, at Mount Wollaston, before Boston.',
+  'Quincy became a city in 1888.',
+  'In 1925 Howard Johnson took over a soda fountain in Wollaston and doubled the butterfat in his ice cream. A national restaurant chain followed.',
+  'The Old Colony Railroad reached Quincy in 1845, which historians call the start of Quincy\u2019s growth as a Boston suburb.',
+  'The Fore River Shipyard moved to Quincy Point in 1901 and built ships for the Navy for most of the next century.',
+  'Fore River workers built 71 destroyers during World War II, more than any other shipyard in the country.',
+  'Quincy is pronounced \u201cKWIN-zee,\u201d unlike most of the other Quincys in the United States.',
+  'Building the Granite Railway took about six months in 1826, from April 1 to October 7, and horses pulled the cars.',
+  'The first Dunkin\u2019 Donuts, opened in Quincy in 1950, charged five cents for a doughnut and ten cents for a coffee.'];
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const Y=+p.year,M=+p.month,D=+p.day,today=new Date(Y,M-1,D);
+ const md=s=>{const [y,m,d]=s.split('-').map(Number);return{y,m,d}};
+ const fmt=(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ let html='';
+ const exact=DATED.find(x=>{const a=md(x[0]);return a.m===M&&a.d===D});
+ if(exact){const a=md(exact[0]);html=`<b>On this day in ${a.y}:</b> ${exact[1]}`}
+ else{let best=null,bd=9;DATED.forEach(x=>{const a=md(x[0]);for(const yy of [Y-1,Y,Y+1]){const dd=Math.round((new Date(yy,a.m-1,a.d)-today)/864e5);if(Math.abs(dd)<=3&&Math.abs(dd)<bd){bd=Math.abs(dd);best=x}}});
+  if(best){const a=md(best[0]);html=`<b>This week in Quincy history (${fmt(a.m,a.d)}, ${a.y}):</b> ${best[1]}`}
+  else{const mo=MONTH.find(x=>x[0]===M);if(mo)html=`<b>This month in Quincy history (${mo[1]}):</b> ${mo[2]}`;
+   else{const n=Math.floor((today-new Date(Y,0,1))/864e5);html=`<b>Did you know?</b> ${DYK[n%DYK.length]}`}}}
+ el.innerHTML=html;el.hidden=false;})();
+
+/* ---- sponsor click counting (optional) ----
+   To see how many taps each ad and featured event gets, make an account at goatcounter.com (check its plans for business use),
+   then put your site code below (for "qsl.goatcounter.com" the code is "qsl"). Clicks show up there as "click/…". */
+(function(){const GOATCOUNTER_CODE='';
+ const LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
+ if(!GOATCOUNTER_CODE||!LIVE)return;
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GOATCOUNTER_CODE+'.goatcounter.com/count';document.head.appendChild(s);
+ const count=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}};
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+  const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
+  if(a.matches('[rel~=sponsored]')){const n=(a.querySelector('b')||a).textContent.trim();count('click/ad/'+slug(n),'Ad: '+n);return}
+  if(a.closest('.ev-feat')){const h=a.closest('.ev-feat').querySelector('h3');count('click/featured-event/'+slug(h&&h.textContent),'Featured event');return}
+  if(a.closest('#bizCard')){count('click/spotlight/'+slug(a.textContent),'Spotlight link');return}
+  if(a.closest('.s3c')){count('click/3-on-the-shore/'+slug(a.textContent),'3 on the Shore link')}
+ },true);})();
+
+/* ---- link to one event: ?ev=<id>#events scrolls to it and highlights it ---- */
+(function(){const id=new URLSearchParams(location.search).get('ev');if(!id)return;
+ if(location.hash!=='#events'){location.hash='#events'}
+ setTimeout(()=>{const el=document.querySelector('.ev[data-slug="'+CSS.escape(id)+'"]');if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),4000)},120);})();
+
+/* ---- bottom menu (phones) ---- */
+(function(){const m=document.getElementById('moreDlg');if(!m)return;
+ document.getElementById('moreBtn').addEventListener('click',()=>{if(m.showModal)m.showModal();else m.setAttribute('open','')});
+ document.getElementById('moreX').addEventListener('click',()=>m.close());
+ m.addEventListener('click',e=>{if(e.target===m)m.close();const a=e.target.closest('a');if(a){m.close();if(a.id==='moreSearch'){e.preventDefault();window.qslSearch&&window.qslSearch()}}});
+ const main=['home','news','events','sports'],mark=()=>{const h=location.hash.slice(1)||'home';const v=['shore','city','dining','passport'].includes(h)?'guides':h;document.querySelectorAll('#botnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&!main.includes(v))))};
+ addEventListener('hashchange',mark);mark();})();
+})();
+</script>
+<!-- ===== 3 on the Shore "nearby" pop-up =====
+     Shows this week's 3 on the Shore specials to visitors whose internet connection places them
+     within about 25 miles of Quincy. Reads shore3.js, so it updates whenever the picks change.
+     Shows once per week per visitor, about 6 seconds after they arrive. Hidden while every pick is
+     still marked sample:true. Test it anywhere by adding ?s3pop=1 to the address. -->
+<style>
+.s3pop{position:fixed;z-index:70;right:16px;bottom:16px;width:min(380px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,20,40,.28);overflow:hidden;transform:translateY(24px);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:Inter,system-ui,sans-serif}
+.s3pop.in{transform:none;opacity:1}
+.s3pop .top{background:linear-gradient(135deg,#1e7f86,#13294b);color:#fff;padding:14px 46px 12px 16px;position:relative}
+.s3pop .kick{font:600 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.s3pop h2{font:700 20px Lora,Georgia,serif;margin:2px 0 0;color:#fff}
+.s3pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:600 20px/1 Inter,sans-serif;cursor:pointer}
+.s3pop .x:hover{background:rgba(255,255,255,.26)}
+.s3pop ol{list-style:none;margin:0;padding:6px 16px 4px}
+.s3pop li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.s3pop li:last-child{border-bottom:0}
+.s3pop .n{width:30px;height:30px;border-radius:50%;background:#f3a47c;color:#13294b;font:700 16px Lora,serif;display:grid;place-items:center}
+.s3pop .nm{font-weight:600;font-size:14.5px}
+.s3pop .nm span{font-weight:400;color:var(--mut)}
+.s3pop .sp{font-size:14px;margin-top:2px}
+.s3pop .wh{font-size:12.5px;color:var(--mut);margin-top:1px}
+.s3pop .act{display:flex;gap:8px;padding:8px 16px 16px}
+.s3pop .act a,.s3pop .act button{flex:1;min-height:44px;border-radius:10px;font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.s3pop .go{background:var(--sun);color:#fff;border:0}
+.s3pop .later{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:760px){.s3pop{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.s3pop{transition:none}}
+</style>
+<script>
+(function(){
+ var S=window.QSL_SHORE3;if(!S||!S.picks||!S.picks.length)return;
+ var qs=new URLSearchParams(location.search),test=qs.get('s3pop')==='1';
+ var picks=S.picks.slice(0,3);
+ if(!test&&picks.every(function(p){return p.sample}))return;          // nothing real to promote yet
+ var KEY='qsl-s3pop',wk=S.week||'';
+ function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+ function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+ if(!test&&get()===wk)return;                                           // already seen this week's picks
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ // Within ~25 miles of Quincy City Hall counts as "nearby" (Quincy, the South Shore and Boston).
+ function near(lat,lon){var R=3959,r=Math.PI/180,a=42.2529,b=-71.0023,
+   d=Math.sin((lat-a)*r/2)**2+Math.cos(a*r)*Math.cos(lat*r)*Math.sin((lon-b)*r/2)**2;
+   return 2*R*Math.asin(Math.sqrt(d))<=25}
+ function where(){
+   // 1) Netlify edge function on the live site, if it's been added; 2) a free IP lookup service.
+   return fetch('/api/geo',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+    .catch(function(){return fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){if(!r.ok)throw 0;return r.json()})})
+    .then(function(g){var lat=parseFloat(g.latitude),lon=parseFloat(g.longitude);if(isNaN(lat)||isNaN(lon))throw 0;return near(lat,lon)});
+ }
+ function onShorePage(){return location.hash==='#shore'}
+ function show(){
+   if(onShorePage()||document.querySelector('.s3pop'))return;
+   var el=document.createElement('aside');el.className='s3pop';el.setAttribute('role','dialog');el.setAttribute('aria-label','3 on the Shore specials near you');
+   el.innerHTML='<div class="top"><div class="kick">Near Quincy? · '+esc(wk)+'</div><h2>3 on the Shore specials</h2>'+
+    '<button class="x" type="button" aria-label="Close">×</button></div><ol>'+
+    picks.map(function(p,i){return '<li><span class="n">'+(i+1)+'</span><div><div class="nm">'+esc(p.name)+(p.hood?' <span>· '+esc(p.hood)+'</span>':'')+'</div>'+
+     (p.special?'<div class="sp">'+esc(p.special)+'</div>':'')+(p.when?'<div class="wh">'+esc(p.when)+'</div>':'')+'</div></li>'}).join('')+
+    '</ol><div class="act"><a class="go" href="#shore">See the specials</a><button class="later" type="button">Not now</button></div>';
+   document.body.appendChild(el);
+   requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('in')})});
+   function close(){set(wk);el.classList.remove('in');document.removeEventListener('keydown',key);setTimeout(function(){el.remove()},350)}
+   function key(e){if(e.key==='Escape')close()}
+   el.querySelector('.x').addEventListener('click',close);
+   el.querySelector('.later').addEventListener('click',close);
+   el.querySelector('.go').addEventListener('click',close);
+   document.addEventListener('keydown',key);
+   addEventListener('hashchange',function(){if(onShorePage()&&document.body.contains(el))close()});
+ }
+ setTimeout(function(){
+   if(test){show();return}
+   where().then(function(ok){if(ok)show()}).catch(function(){});        // location unknown → no pop-up
+ },6000);
+})();
+</script>
+<!-- ===== Shop Local Passport (Guides tab + #passport) =====
+     Data lives in passport.js. Stamps are kept on the reader's device. Entries go to Netlify Forms ("passport-entry").
+     Stamp links for QR signs: /?stamp=<stop id>&code=<code word>#passport
+     Admin helper: add ?passport-admin=1 to the address and open #passport. -->
+<style>
+.pp-hd{background:linear-gradient(135deg,#13294b,#1e7f86);color:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;margin-bottom:20px}
+@media(max-width:700px){.pp-hd{grid-template-columns:1fr}}
+.pp-hd .ss{color:#f3a47c;font-weight:600;font-size:13.5px;text-transform:uppercase;letter-spacing:.07em}
+.pp-hd h3{color:#fff;font-size:30px;margin:2px 0 6px}
+.pp-hd p{color:#dbe6f2;margin:0;max-width:62ch}
+.pp-prog{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;min-width:220px;text-align:center}
+.pp-prog b{display:block;font:700 34px Lora,serif;color:#fff}
+.pp-prog span{font-size:13.5px;color:#dbe6f2}
+.pp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+.pp-bar i{display:block;height:100%;background:#f3a47c;border-radius:99px;transition:width .4s}
+.pp-prize{display:flex;gap:12px;align-items:center;background:var(--sand);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:15px}
+.pp-prize .ic{font-size:26px}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.pp-st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.pp-st h4{margin:0;font:700 19px Lora,serif;padding-right:72px}
+.pp-st .meta{font-size:13.5px;color:var(--mut)}
+.pp-st .of{font-size:14.5px;font-weight:600;border-left:3px solid var(--teal);padding-left:9px}
+.pp-st .pp-addr{font-size:13px}
+.pp-seal{position:absolute;top:12px;right:12px;width:62px;height:62px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:600 10.5px Inter,sans-serif;color:var(--mut);text-align:center;line-height:1.15}
+.pp-st.got .pp-seal{border:3px solid var(--sun);color:var(--sun);transform:rotate(-12deg);font:700 11px Inter,sans-serif;background:light-dark(#fff5ef,#2a2230)}
+.pp-st.got .pp-seal b{display:block;font:700 20px Lora,serif}
+.pp-code{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.pp-code input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:500 15px Inter,sans-serif;background:var(--bg);color:var(--ink);text-transform:uppercase}
+.pp-code button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:var(--navy);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.pp-msg{font-size:13px;min-height:1em;color:var(--sun)}
+.pp-enter{margin-top:24px;background:var(--card);border:2px solid var(--sun);border-radius:16px;padding:20px 22px}
+.pp-enter h3{margin:0 0 4px}
+.pp-enter form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.pp-enter input{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:500 15px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.pp-enter button{min-height:44px;border:0;border-radius:9px;background:var(--sun);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.pp-done{margin-top:24px;background:var(--sand);border-radius:16px;padding:18px 22px;font-size:15.5px}
+.pp-rules{margin-top:20px;font-size:13.5px;color:var(--mut)}
+.pp-rules ul{margin:6px 0 0;padding-left:18px}
+.pp-admin{margin-top:24px;border:2px dashed var(--teal);border-radius:14px;padding:16px 18px;font-size:14px}
+.pp-admin select,.pp-admin input{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:500 14px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.pp-admin code{display:block;word-break:break-all;background:var(--sand);padding:8px;border-radius:8px;margin-top:6px;font-size:12.5px}
+.pp-side{display:flex;flex-direction:column;gap:10px;min-width:220px}
+.pp-scanbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:12px;background:var(--sun);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.pp-scanbtn:hover{filter:brightness(1.05)}
+#ppScan{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#ppScan::backdrop{background:rgba(8,16,30,.7)}
+.pp-sc-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px}
+.pp-sc-hd button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.pp-sc-v{position:relative;background:#000;aspect-ratio:1/1;overflow:hidden}
+.pp-sc-v video{width:100%;height:100%;object-fit:cover;display:block}
+.pp-sc-frame{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.pp-sc-msg{margin:12px 16px 4px;font-size:14.5px;min-height:1.3em}
+.pp-sc-alt{padding:6px 16px 16px}
+.pp-sc-alt .btn{display:flex;justify-content:center;min-height:44px;align-items:center}
+.pp-h{font:700 22px Lora,serif;margin:4px 0 12px}
+.pp-bar{position:relative}
+.pp-bar s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}
+.pp-bar s:last-child{display:none}
+.pp-next{display:block;margin-top:8px;font-size:13px;color:#f3c9b2}
+.pp-lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:20px}
+.pp-lv{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.pp-lv-top{display:flex;gap:12px;align-items:center}
+.pp-lv-badge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--sand);flex:none}
+.pp-lv h4{margin:0;font:700 19px Lora,serif}
+.pp-lv .meta{font-size:13px;color:var(--mut)}
+.pp-lv-rw{margin:0;font-size:15px;font-weight:600}
+.pp-lv-st{font-size:13.5px;color:var(--mut)}
+.pp-lv-lock{opacity:.78}
+.pp-lv-lock .pp-lv-badge{filter:grayscale(1)}
+.pp-lv-ready{border:2px solid var(--sun);box-shadow:0 8px 22px rgba(224,90,58,.15)}
+.pp-lv-ready .pp-lv-badge{background:#fde3d6}
+.pp-lv-used .pp-lv-st{color:var(--teal);font-weight:600}
+.pp-lv-btn{min-height:44px;border:0;border-radius:10px;background:var(--sun);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:auto}
+.pp-chk{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.pp-chk input{min-height:0;width:18px;height:18px;margin-top:2px}
+#ppRew{border:0;padding:0;border-radius:20px;width:min(420px,calc(100vw - 24px));background:transparent}
+#ppRew::backdrop{background:rgba(8,16,30,.75)}
+.pp-rw{position:relative;background:linear-gradient(160deg,#13294b,#1e7f86);color:#fff;border-radius:20px;padding:26px 22px 20px;text-align:center;overflow:hidden}
+.pp-rw-x{position:absolute;z-index:2;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:17px;cursor:pointer}
+.pp-rw-k{padding:0 40px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.pp-rw-lv{font:700 30px Lora,serif;margin-top:8px}
+.pp-rw-nm{font-size:16px;opacity:.9}
+.pp-rw-what{font-size:18px;font-weight:600;margin:14px 0}
+.pp-rw-code{display:inline-block;background:#fff;color:#13294b;font:700 28px ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:10px 18px;border-radius:12px}
+.pp-rw-dates{font-size:13.5px;opacity:.85;margin-top:10px}
+.pp-rw-pin{margin-top:18px;background:rgba(255,255,255,.1);border-radius:12px;padding:12px;text-align:left}
+.pp-rw-pin label{font-size:13.5px;display:block;margin-bottom:8px}
+.pp-rw-pin div{display:flex;gap:8px}
+.pp-rw-pin input{flex:1;min-width:0;min-height:44px;border:0;border-radius:9px;padding:0 12px;font:600 18px Inter,sans-serif}
+.pp-rw-pin button{min-height:44px;border:0;border-radius:9px;padding:0 16px;background:#f3a47c;color:#13294b;font:700 15px Inter,sans-serif;cursor:pointer}
+.pp-rw-used{display:inline-block;margin-top:18px;border:4px solid #f3a47c;color:#f3a47c;border-radius:10px;padding:6px 18px;font:800 26px Inter,sans-serif;letter-spacing:.1em;transform:rotate(-8deg)}
+.pp-rw.is-used .pp-rw-code,.pp-rw.is-exp .pp-rw-code{opacity:.45;text-decoration:line-through}
+.pp-rw-msg{min-height:1.2em;margin:10px 0 0;color:#ffd7c4;font-size:14px}
+.pp-rw-fine{font-size:11.5px;opacity:.7;margin:6px 0 0}
+.pp-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font:600 15px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+@media(min-width:761px){.pp-toast{bottom:28px}}
+</style>
+<script>
+(function(){
+ var P=window.QSL_PASSPORT;if(!P||!P.stops)return;
+ var KEY='qsl-passport-'+(P.season||'').replace(/\W+/g,'-').toLowerCase(),EKEY=KEY+'-entered';
+ function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+ function nice(iso){if(!iso)return'';var p=iso.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+ function closed(){return P.end&&today()>P.end}
+ function notYet(){return P.start&&today()<P.start&&new URLSearchParams(location.search).get('passport-admin')!=='1'}
+ function sha(t){if(!(window.crypto&&crypto.subtle))return Promise.reject(0);
+   return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+ function norm(w){return String(w||'').trim().toUpperCase().replace(/\s+/g,' ')}
+ function stop(id){return P.stops.filter(function(s){return s.id===id})[0]}
+ function stamps(){return load(KEY,{})}
+ function count(){var s=stamps();return P.stops.filter(function(x){return s[x.id]}).length}
+ function check(id,word){var s=stop(id);if(!s)return Promise.resolve(false);return sha(id+':'+norm(word)).then(function(h){return h===s.hash})}
+ function stampIt(id){var s=stamps();if(!s[id]){s[id]=today();save(KEY,s)}}
+ function toast(t){var o=document.querySelector('.pp-toast');if(o)o.remove();var el=document.createElement('div');el.className='pp-toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove()},4200)}
+
+ // ---- Award levels and rewards ----
+ var RKEY=KEY+'-rewards',PKEY=KEY+'-me';
+ function levels(){return (P.levels||[]).map(function(l){var o={};for(var k in l)o[k]=l[k];o.need=l.stamps==='all'?P.stops.length:Math.min(+l.stamps||1,P.stops.length);return o}).sort(function(a,b){return a.need-b.need})}
+ function reached(n){return levels().filter(function(l){return n>=l.need})}
+ function nextLevel(n){return levels().filter(function(l){return n<l.need})[0]}
+ function topLevel(n){var r=reached(n);return r[r.length-1]}
+ function rank(id){var L=levels();for(var i=0;i<L.length;i++)if(L[i].id===id)return i;return -1}
+ function entriesFor(n){return reached(n).reduce(function(t,l){return t+(+l.entries||0)},0)}
+ function useBy(){return P.rewardsUseBy||''}
+ function expired(){return useBy()&&today()>useBy()}
+ function rewards(){return load(RKEY,{})}
+ function makeCode(id){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint8Array(5),t='';try{crypto.getRandomValues(r)}catch(e){for(var i=0;i<5;i++)r[i]=Math.random()*256}
+  for(var j=0;j<5;j++)t+=A[r[j]%A.length];return id.slice(0,3).toUpperCase()+'-'+t}
+ function syncRewards(){var R=rewards(),n=count(),ch=false;reached(n).forEach(function(l){if(!R[l.id]){R[l.id]={code:makeCode(l.id),earned:today(),used:null};ch=true}});if(ch)save(RKEY,R);return R}
+ function me(){return load(PKEY,{})}
+ function firstName(){var n=(me().name||'').trim().split(/\s+/)[0];return n||''}
+ function stampMsg(name,before,had){var after=count();if(had)return 'You already have the '+name+' stamp.';
+  var newL=reached(after).filter(function(l){return before<l.need})[0];
+  if(newL)return 'Stamped! You’re now a'+(/^[AEIOU]/.test(newL.name)?'n ':' ')+newL.name+'. Your reward is ready.';
+  var nx=nextLevel(after);return 'Stamped at '+name+'! '+after+' of '+P.stops.length+(nx?' · '+(nx.need-after)+' more for '+nx.name:'')+'.'}
+
+ function render(){
+  var root=document.getElementById('ppRoot');if(!root)return;
+  var s=stamps(),n=count(),total=P.stops.length,R=syncRewards(),L=levels(),top=topLevel(n),nx=nextLevel(n),
+      entered=load(EKEY,null),anySample=P.stops.some(function(x){return x.sample}),admin=new URLSearchParams(location.search).get('passport-admin')==='1';
+  if(entered===true)entered=L[0]&&L[0].id; // older format
+  var status=closed()?'This passport closed on '+nice(P.end)+'.':notYet()?'Stamps open '+nice(P.start)+' and run through '+nice(P.end)+'.':'Open now through '+nice(P.end)+'.';
+  var ticks=L.map(function(l){return '<s style="left:'+(l.need/total*100)+'%" title="'+esc(l.name)+'"></s>'}).join('');
+  var h='<div class="pp-hd"><div><div class="ss">'+esc(P.season)+' · '+esc(status)+'</div><h3>'+esc(P.title)+'</h3><p>'+esc(P.intro)+'</p></div>'+
+   '<div class="pp-side"><div class="pp-prog" aria-live="polite"><b>'+n+' of '+total+'</b><span>'+(top?'Level: '+esc(top.name)+' · ':'')+'stamps</span><div class="pp-bar"><i style="width:'+Math.min(100,Math.round(n/total*100))+'%"></i>'+ticks+'</div>'+
+   '<span class="pp-next">'+(nx?(nx.need-n)+' more for '+esc(nx.name):'Every stop visited. You’re a '+esc(top?top.name:'')+'!')+'</span></div>'+
+   (closed()?'':'<button type="button" class="pp-scanbtn" id="ppScanBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg>Scan QR code</button>')+'</div></div>';
+  // levels
+  var cum=0;
+  h+='<h3 class="pp-h">Award levels</h3><div class="pp-lvls">'+L.map(function(l,i){cum+=(+l.entries||0);var got=n>=l.need,r=R[l.id],st=!got?'lock':r&&r.used?'used':expired()?'exp':'ready';
+    return '<article class="pp-lv pp-lv-'+st+'"><div class="pp-lv-top"><span class="pp-lv-badge" aria-hidden="true">'+['🧭','🏠','🏆','⭐','🌊'][i%5]+'</span><div><h4>'+esc(l.name)+'</h4><div class="meta">'+(l.stamps==='all'?'All '+l.need+' stops':l.need+' stamps')+' · '+cum+' drawing '+(cum===1?'entry':'entries')+'</div></div></div>'+
+     '<p class="pp-lv-rw">'+esc(l.reward)+'</p>'+
+     (st==='lock'?'<div class="pp-lv-st">🔒 '+(l.need-n)+' more stamp'+(l.need-n===1?'':'s')+' to unlock</div>':
+      st==='used'?'<div class="pp-lv-st">✓ Reward used '+esc(nice(r.used))+'</div>':
+      st==='exp'?'<div class="pp-lv-st">This reward expired '+esc(nice(useBy()))+'</div>':
+      '<button type="button" class="pp-lv-btn" data-rew="'+esc(l.id)+'">Show reward at the counter</button>'+(useBy()?'<div class="pp-lv-st">Use by '+esc(nice(useBy()))+'</div>':''))+
+    '</article>'}).join('')+'</div>';
+  if(P.prize)h+='<div class="pp-prize"><span class="ic" aria-hidden="true">🎁</span><div><b>Grand prize:</b> '+esc(P.prize)+'. Every level adds more chances to win.</div></div>';
+  h+='<h3 class="pp-h">Passport stops</h3>';
+  if(anySample)h+='<p class="sample" style="margin:0 0 14px">Sample businesses shown. Participating shops will be listed here when the passport opens.</p>';
+  h+='<div class="pp-grid">'+P.stops.map(function(x){var got=s[x.id];
+    return '<article class="pp-st'+(got?' got':'')+'"><div class="pp-seal">'+(got?'<span><b>✓</b>'+esc(nice(got))+'</span>':'<span>No stamp<br>yet</span>')+'</div>'+
+     '<h4>'+esc(x.name)+'</h4><div class="meta">'+esc(x.category)+(x.hood?' · '+esc(x.hood):'')+(x.sample?' · <span class="sample" style="margin:0">sample</span>':'')+'</div>'+
+     (x.offer?'<div class="of">'+esc(x.offer)+'</div>':'')+
+     (x.address?'<a class="pp-addr" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.address)+'" target="_blank" rel="noopener">'+esc(x.address)+' ↗</a>':'')+
+     (got||closed()?'':'<form class="pp-code" data-id="'+esc(x.id)+'"><input name="w" aria-label="Code word for '+esc(x.name)+'" placeholder="Code word" autocomplete="off" autocapitalize="characters"><button type="submit">Stamp</button></form><div class="pp-msg" aria-live="polite"></div>')+
+    '</article>'}).join('')+'</div>';
+  // drawing entry
+  if(top){var ent=entriesFor(n),upgrade=entered&&rank(entered)<rank(top.id),done=entered&&!upgrade;
+   if(done)h+='<div class="pp-done">🎉 <b>You’re entered with '+ent+' chance'+(ent===1?'':'s')+' to win.</b> '+(nx?'Reach '+esc(nx.name)+' for more chances. ':'')+'We’ll email the winner after the passport closes on '+esc(nice(P.end))+'.</div>';
+   else if(!closed()){var M=me(),prev=entered?entriesFor(levels()[rank(entered)].need):0;
+    h+='<div class="pp-enter"><h3>'+(upgrade?'You reached '+esc(top.name)+'! Update your entry':'You’re a'+(/^[AEIOU]/.test(top.name)?'n ':' ')+esc(top.name)+'! Enter the drawing')+'</h3>'+
+     '<p class="small" style="margin:0">'+(upgrade?'This adds '+(ent-prev)+' more chance'+(ent-prev===1?'':'s')+', for '+ent+' in all.':'That’s '+ent+' chance'+(ent===1?'':'s')+' to win so far.')+' We only use your details to contact the winner'+(top.magazine?' and, if you say yes, to list you as a Shore Champion':'')+'.</p>'+
+     '<form id="ppForm" name="passport-entry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>'+
+     '<input type="hidden" name="form-name" value="passport-entry"><input type="hidden" name="season" value="'+esc(P.season)+'"><input type="hidden" name="level" value="'+esc(top.name)+'"><input type="hidden" name="entries" value="'+ent+'">'+
+     '<input type="hidden" name="stamps" value="'+esc(P.stops.filter(function(x){return s[x.id]}).map(function(x){return x.name+' ('+s[x.id]+')'}).join('; '))+'">'+
+     '<input type="hidden" name="reward_codes" value="'+esc(reached(n).map(function(l){return l.name+': '+(R[l.id]&&R[l.id].code)}).join('; '))+'">'+
+     '<p hidden><label>Leave blank <input name="bot-field"></label></p>'+
+     '<input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" value="'+esc(M.name||'')+'" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" value="'+esc(M.email||'')+'" required><input name="phone" type="tel" placeholder="Phone (optional)" aria-label="Phone (optional)" autocomplete="tel" value="'+esc(M.phone||'')+'">'+
+     (top.magazine?'<input name="neighborhood" placeholder="Your neighborhood (optional)" aria-label="Your neighborhood (optional)" value="'+esc(M.hood||'')+'"><label class="pp-chk"><input type="checkbox" name="print_ok" value="yes"'+(M.print?' checked':'')+'> List my first name and neighborhood in the magazine’s Shore Champions list</label>':'')+
+     '<button type="submit">'+(upgrade?'Update my entry':'Enter to win')+'</button></form><div class="pp-msg" id="ppFormMsg" aria-live="polite"></div></div>';
+   }
+  }
+  if(P.rules&&P.rules.length)h+='<div class="pp-rules"><b>How it works</b><ul>'+P.rules.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul></div>';
+  if(P.rewardRules&&P.rewardRules.length)h+='<div class="pp-rules"><b>Using your rewards</b><ul>'+P.rewardRules.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul></div>';
+  if(admin)h+='<div class="pp-admin"><b>Passport admin helper</b> (only shows with ?passport-admin=1)<p style="margin:6px 0">Pick a stop and type its code word to get the hash for passport.js and the stamp link to turn into a QR code for the counter sign.</p>'+
+   '<select id="ppAId">'+P.stops.map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.id)+' · '+esc(x.name)+'</option>'}).join('')+'</select> <input id="ppAW" placeholder="Code word"> <button type="button" id="ppAGo" class="btn">Make hash &amp; link</button><div id="ppAOut"></div>'+
+   '<p style="margin:14px 0 6px"><b>Staff PIN</b>: type a new PIN for counter staff to get the line for passport.js.</p><input id="ppAPin" inputmode="numeric" placeholder="New staff PIN"> <button type="button" id="ppAPinGo" class="btn">Make PIN hash</button><div id="ppAPinOut"></div>'+
+   '<p class="small" style="margin:8px 0 0">For a new stop, add it to passport.js with any short id (letters only) first, then come back here. <button type="button" id="ppAReset" class="btn" style="margin-left:6px">Reset my test passport</button></p></div>';
+  root.innerHTML=h;
+ }
+ window.qslPassport=render;render();
+
+ // Reward screen shown at the counter; staff confirm with the PIN.
+ function rewardDlg(id){var l=levels().filter(function(x){return x.id===id})[0],r=syncRewards()[id];if(!l||!r)return;
+  var d=document.getElementById('ppRew');if(!d){d=document.createElement('dialog');d.id='ppRew';document.body.appendChild(d);
+   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.pp-rw-x'))d.close()});
+   d.addEventListener('submit',function(e){if(e.target.id!=='ppPinF')return;e.preventDefault();var f=e.target,m=d.querySelector('.pp-rw-msg'),rid=f.dataset.id,pin=String(f.pin.value||'').trim();
+    if(!pin){m.textContent='Staff: type the passport PIN.';return}
+    if(!P.staffPinHash){m.textContent='No staff PIN is set up yet.';return}
+    sha('staff:'+pin).then(function(hh){if(hh!==P.staffPinHash){m.textContent='That PIN isn’t right.';f.pin.value='';return}
+     var R=rewards();if(R[rid]&&!R[rid].used){R[rid].used=today();save(RKEY,R)}render();rewardDlg(rid)}).catch(function(){m.textContent='This browser couldn’t check the PIN.'})});}
+  var nm=firstName(),used=r.used,ex=!used&&expired();
+  d.innerHTML='<div class="pp-rw '+(used?'is-used':ex?'is-exp':'')+'"><button type="button" class="pp-rw-x" aria-label="Close">✕</button>'+
+   '<div class="pp-rw-k">Quincy Shores Living · '+esc(P.title)+'</div><div class="pp-rw-lv">'+esc(l.name)+' reward</div>'+(nm?'<div class="pp-rw-nm">for '+esc(nm)+'</div>':'')+
+   '<p class="pp-rw-what">'+esc(l.reward)+'</p><div class="pp-rw-code" aria-label="Reward code">'+esc(r.code)+'</div>'+
+   '<div class="pp-rw-dates">Earned '+esc(nice(r.earned))+(useBy()?' · Use by '+esc(nice(useBy())):'')+'</div>'+
+   (used?'<div class="pp-rw-used">USED '+esc(nice(used))+'</div>':ex?'<div class="pp-rw-used">EXPIRED</div>':
+    '<form id="ppPinF" class="pp-rw-pin" data-id="'+esc(id)+'"><label for="ppPin">Staff: enter the passport PIN to mark this reward used</label><div><input id="ppPin" name="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><button type="submit">Mark used</button></div></form>')+
+   '<p class="pp-rw-msg" aria-live="polite"></p><p class="pp-rw-fine">Not valid on alcohol, tobacco, gift cards, tax or tips. No cash value.</p></div>';
+  if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rew]');if(b){rewardDlg(b.dataset.rew)}});
+
+ document.addEventListener('submit',function(e){
+  var f=e.target;
+  if(f.classList&&f.classList.contains('pp-code')){e.preventDefault();var id=f.dataset.id,w=f.w.value,msg=f.nextElementSibling;
+   if(!w.trim()){msg.textContent='Type the code word from the counter.';return}
+   if(notYet()){msg.textContent='Stamps open '+nice(P.start)+'.';return}
+   var before=count();
+   check(id,w).then(function(ok){if(ok){var had=stamps()[id];stampIt(id);render();toast(stampMsg(stop(id).name,before,had))}
+    else msg.textContent='That code word doesn’t match. Check with the staff and try again.'}).catch(function(){msg.textContent='Your browser couldn’t check the code. Try another browser.'});
+  }
+  if(f.id==='ppForm'){e.preventDefault();var m=document.getElementById('ppFormMsg');
+   if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){m.textContent='Please add your name and a valid email.';return}
+   m.textContent='Sending…';
+   var lvl=topLevel(count());
+   save(PKEY,{name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),hood:f.neighborhood?f.neighborhood.value.trim():(me().hood||''),print:f.print_ok?f.print_ok.checked:!!me().print});
+   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw 0;save(EKEY,lvl&&lvl.id);render();toast('You’re entered. Good luck!')})
+    .catch(function(){m.textContent='Couldn’t send right now. Please try again, or email quincyshoresliving.bvm@gmail.com with your name and stamps.'});
+  }
+ });
+ document.addEventListener('click',function(e){var t=e.target;
+  if(t.id==='ppAGo'){var id=document.getElementById('ppAId').value,w=norm(document.getElementById('ppAW').value),out=document.getElementById('ppAOut');
+   if(!w){out.textContent='Type a code word first.';return}
+   sha(id+':'+w).then(function(h){var link='https://quincyshoresliving-site.netlify.app/?stamp='+encodeURIComponent(id)+'&code='+encodeURIComponent(w)+'#passport';
+    out.innerHTML='Hash for passport.js:<code>hash:"'+h+'"</code>QR stamp link:<code>'+esc(link)+'</code>'})}
+  if(t.id==='ppAPinGo'){var p=String(document.getElementById('ppAPin').value||'').trim(),o=document.getElementById('ppAPinOut');if(!p){o.textContent='Type a PIN first.';return}
+   sha('staff:'+p).then(function(h){o.innerHTML='Line for passport.js:<code>staffPinHash:"'+h+'",</code>'})}
+  if(t.id==='ppAReset'){[KEY,EKEY,RKEY,PKEY].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});render();toast('Test passport cleared.')}
+ });
+
+ // One place that turns a stop id + code word into a stamp (used by QR links and the in-page scanner).
+ function useStamp(id,w,bad){var s=stop(id);if(!s){toast('That code isn’t for a current passport stop.');return Promise.resolve(false)}
+  if(closed()){toast('This passport has closed.');return Promise.resolve(false)}
+  if(notYet()){toast('Stamps open '+nice(P.start)+'.');return Promise.resolve(false)}
+  return check(id,w).then(function(ok){if(!ok){toast(bad||'That code didn’t work. Ask the staff for the code word.');return false}
+   var before=count(),had=stamps()[id];stampIt(id);render();toast(stampMsg(s.name,before,had));return true}).catch(function(){return false});
+ }
+ // QR stamp links opened from the phone's own camera app: ?stamp=<id>&code=<word>
+ (function(){var q=new URLSearchParams(location.search),id=q.get('stamp'),w=q.get('code');if(!id||!w)return;
+  q.delete('stamp');q.delete('code');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}
+  if(location.hash==='#passport'){window.qslPassport&&window.qslPassport()}else{location.hash='#passport'}
+  useStamp(id,w,'That stamp link didn’t work. Ask the staff for the code word.');
+ })();
+
+ // ---- In-page QR scanner ----
+ var JSQR='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',jsqrP=null;
+ function loadJsQR(){if(window.jsQR)return Promise.resolve(window.jsQR);if(jsqrP)return jsqrP;
+  jsqrP=new Promise(function(ok,no){var sc=document.createElement('script');sc.src=JSQR;sc.onload=function(){window.jsQR?ok(window.jsQR):no()};sc.onerror=function(){jsqrP=null;no()};document.head.appendChild(sc)});return jsqrP}
+ function parseQR(t){try{var u=new URL(t,location.href),id=u.searchParams.get('stamp'),w=u.searchParams.get('code');return id&&w?{id:id,w:w}:null}catch(e){return null}}
+ var scan={stream:null,raf:0,det:null,busy:false};
+ function scanDlg(){var d=document.getElementById('ppScan');if(d)return d;d=document.createElement('dialog');d.id='ppScan';d.setAttribute('aria-label','Scan a passport QR code');
+  d.innerHTML='<div class="pp-sc-hd"><b>Scan the QR sign at the counter</b><button type="button" id="ppScX" aria-label="Close">✕</button></div>'+
+   '<div class="pp-sc-v"><video id="ppScV" playsinline muted></video><div class="pp-sc-frame" aria-hidden="true"></div></div>'+
+   '<p class="pp-sc-msg" id="ppScMsg" aria-live="polite">Starting the camera…</p>'+
+   '<div class="pp-sc-alt"><label class="btn" style="cursor:pointer">📸 Take a photo instead<input type="file" accept="image/*" capture="environment" id="ppScFile" hidden></label></div>';
+  document.body.appendChild(d);
+  d.querySelector('#ppScX').addEventListener('click',stopScan);
+  d.addEventListener('cancel',function(){stopScan()});
+  d.addEventListener('click',function(e){if(e.target===d)stopScan()});
+  d.querySelector('#ppScFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(f)scanImage(f);e.target.value=''});
+  return d}
+ function msg(t){var m=document.getElementById('ppScMsg');if(m)m.textContent=t}
+ function found(text){if(scan.busy)return;var r=parseQR(text);
+  if(!r){msg('That QR code isn’t a passport stamp. Look for the Quincy Shores Living sign.');return}
+  scan.busy=true;stopScan();useStamp(r.id,r.w).then(function(){scan.busy=false})}
+ function decodeCanvas(cv){var ctx=cv.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,cv.width,cv.height),c=window.jsQR&&window.jsQR(img.data,img.width,img.height,{inversionAttempts:'dontInvert'});return c&&c.data}
+ function startScan(){var d=scanDlg();scan.busy=false;msg('Starting the camera…');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){msg('This browser can’t open the camera here. Use “Take a photo instead,” your phone’s camera app, or type the code word.');return}
+  var v=document.getElementById('ppScV');
+  if('BarcodeDetector' in window){try{scan.det=new BarcodeDetector({formats:['qr_code']})}catch(e){scan.det=null}}
+  var lib=scan.det?Promise.resolve():loadJsQR();
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(st){
+   if(!d.open){st.getTracks().forEach(function(t){t.stop()});return}
+   scan.stream=st;v.srcObject=st;return v.play().then(function(){return lib}).then(function(){msg('Point your camera at the QR code.');loop()})
+  }).catch(function(e){msg(e&&e.name==='NotAllowedError'?'Camera access was blocked. Allow the camera for this site in your browser settings, use “Take a photo instead,” or type the code word.':'Couldn’t start the camera. Use “Take a photo instead,” or type the code word.')});
+ }
+ function loop(){var v=document.getElementById('ppScV'),cv=document.createElement('canvas');
+  (function tick(){if(!scan.stream)return;
+   if(v.readyState>=2&&v.videoWidth){
+    if(scan.det){scan.det.detect(v).then(function(c){if(c&&c[0])found(c[0].rawValue)}).catch(function(){})}
+    else{var w=Math.min(720,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cv.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,w,h);var t=decodeCanvas(cv);if(t){found(t);return}}
+   }
+   scan.raf=setTimeout(tick,180)})();
+ }
+ function scanImage(file){msg('Reading the photo…');var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){var cv=document.createElement('canvas'),w=Math.min(1200,img.naturalWidth),h=Math.round(img.naturalHeight*w/img.naturalWidth);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+   loadJsQR().then(function(){var t=decodeCanvas(cv);if(t)found(t);else msg('Couldn’t find a QR code in that photo. Try again a little closer, or type the code word.')}).catch(function(){msg('The QR reader couldn’t load. Check your connection, or type the code word.')})};
+  img.onerror=function(){msg('Couldn’t open that photo.')};img.src=url}
+ function stopScan(){clearTimeout(scan.raf);if(scan.stream){scan.stream.getTracks().forEach(function(t){t.stop()});scan.stream=null}var v=document.getElementById('ppScV');if(v)v.srcObject=null;var d=document.getElementById('ppScan');if(d&&d.open)d.close()}
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ppScanBtn')){e.preventDefault();if(closed()){toast('This passport has closed.');return}startScan()}});
+})();
+</script>
+<!-- ===== Expert Contributors + Local page sponsor spots =====
+     Experts: data in experts.js, shown on the Real Estate page (#expRealestate) and the Local Services guide (#expServices).
+     Tides and Real Estate Report sponsors: filled from ads.js ("local-tides", "local-realestate"). -->
+<style>
+.exp{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.exp-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding:14px 20px;border-bottom:1px solid var(--line);background:light-dark(#f4f8fb,#1b2638)}
+.exp-hd h3{margin:0;font-size:20px}
+.exp-kick{font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.exp-bd{padding:18px 20px 16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+@media(max-width:640px){.exp-bd{grid-template-columns:1fr;gap:14px}}
+.exp-who{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+@media(max-width:640px){.exp-who{flex-direction:row;align-items:center}}
+.exp-pic{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 28px Lora,serif;flex:none}
+.exp-name{font-weight:600;font-size:15px;line-height:1.3}
+.exp-role{font-size:13px;color:var(--mut);line-height:1.35}
+.exp-art h4{margin:0 0 8px;font:700 21px/1.25 Lora,serif}
+.exp-art p{margin:0 0 10px;font-size:16px;line-height:1.6}
+.exp-art details summary{cursor:pointer;font-weight:600;color:var(--teal);margin:4px 0 10px;list-style:none}
+.exp-art details summary::-webkit-details-marker{display:none}
+.exp-art details summary::after{content:' ↓'}
+.exp-art details[open] summary::after{content:' ↑'}
+.exp-link{display:inline-block;margin-top:4px;font-weight:600}
+.exp-fine{font-size:12.5px;color:var(--mut);margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.exp-next{font-size:13px;color:var(--mut);margin:6px 0 0}
+.exp-open .exp-bd{grid-template-columns:1fr}
+.exp-open p{margin:0 0 10px}
+</style>
+<script>
+(function(){
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ function monthNow(){var q=parseInt(new URLSearchParams(location.search).get('expmonth'),10);return q>=1&&q<=12?q:new Date().getMonth()+1}
+ function pick(page){var m=monthNow(),want=m%2?'odd':'even',sl=page.slots||[];
+  var cur=sl.filter(function(s){return s.months===want})[0]||{},other=sl.filter(function(s){return s.months!==want})[0]||{};return{m:m,cur:cur.expert,next:other.expert}}
+ function initials(n){return String(n||'').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()}
+ function card(page){var p=pick(page),e=p.cur,mo=MONTHS[p.m-1];
+  if(!e){return '<section class="exp exp-open" aria-label="'+esc(page.heading)+'"><div class="exp-hd"><h3>'+esc(page.heading)+'</h3><span class="exp-kick">Expert Contributor · '+esc(mo)+'</span></div>'+
+   '<div class="exp-bd"><div><p><b>This month\u2019s '+esc(page.category)+' expert spot is open.</b> Local professionals can write a helpful article here, shown every other month to readers already looking for this kind of help.</p>'+
+   '<a class="btn" href="#advertise">Become our '+esc(page.category)+' expert</a>'+(p.next?'<p class="exp-next">Next month: '+esc(p.next.name)+', '+esc(p.next.business)+'</p>':'')+'</div></div></section>'}
+  var body=e.body||[],first=body[0]||'',rest=body.slice(1);
+  return '<section class="exp" aria-label="'+esc(page.heading)+'"><div class="exp-hd"><h3>'+esc(page.heading)+'</h3><span class="exp-kick">Expert Contributor · '+esc(mo)+(e.sample?' · sample':'')+'</span></div>'+
+   '<div class="exp-bd"><div class="exp-who">'+(e.photo?'<img class="exp-pic" src="'+esc(e.photo)+'" alt="'+esc(e.name)+'">':'<span class="exp-pic" aria-hidden="true">'+esc(initials(e.name))+'</span>')+
+   '<div><div class="exp-name">'+esc(e.name)+'</div><div class="exp-role">'+esc(e.role)+(e.business?' · '+esc(e.business):'')+'</div></div></div>'+
+   '<div class="exp-art"><h4>'+esc(e.title)+'</h4><p>'+esc(first)+'</p>'+
+   (rest.length?'<details><summary>Read the full article</summary>'+rest.map(function(t){return'<p>'+esc(t)+'</p>'}).join('')+(e.bio?'<p class="small mut"><i>'+esc(e.bio)+'</i></p>':'')+'</details>':'')+
+   (e.url?'<a class="exp-link" href="'+esc(e.url)+'" target="_blank" rel="noopener sponsored">Visit '+esc(e.business||e.name)+' \u2192</a>':'')+
+   '<p class="exp-fine">'+esc(e.name)+' pays to appear as our '+esc(page.category)+' Expert Contributor. This article is general information, not personal advice.</p>'+
+   (p.next?'<p class="exp-next">Next month: '+esc(p.next.name)+', '+esc(p.next.business)+'</p>':'')+'</div></div></section>'}
+ function render(){var X=window.QSL_EXPERTS;if(!X)return;
+  var a=document.getElementById('expRealestate');if(a&&X.realestate)a.innerHTML=card(X.realestate);
+  var b=document.getElementById('expServices');if(b&&X.services)b.innerHTML=card(X.services)}
+ window.qslExperts=render;render();
+
+ // Sponsor spots on the Local page, filled from ads.js
+ var A=window.QSL_ADS||{};
+ function set(id,v,attr){var el=document.getElementById(id);if(!el)return;if(attr)el.setAttribute(attr,v);else el.textContent=v}
+ var T=A['local-tides'],TS=T&&T.sponsor;
+ if(TS&&TS.name){set('tsqName',TS.name);set('tsqLine',TS.line||'');set('tsqCta',TS.cta||'See the offer');set('tsqCta',TS.url||'#advertise','href');
+  var c=document.getElementById('tsqCta');if(c&&TS.url){c.target='_blank';c.rel='noopener sponsored'}
+  set('tsqNote','Sponsored');if(TS.img){var lg=document.getElementById('tsqLogo');if(lg)lg.innerHTML='<img src="'+esc(TS.img)+'" alt="'+esc(TS.name)+'" style="max-width:140px;max-height:64px">'}}
+ else if(!T){var tb=document.getElementById('tsqBox');if(tb)tb.hidden=true}
+ var R=A['local-realestate'],RS=R&&R.sponsor;
+ if(RS&&RS.name){set('reoTag','Sponsored');set('reoAgent',RS.agent||RS.name);set('reoFirm',(RS.agent?RS.name+' · ':'')+'Quincy');
+  set('reoHead',RS.headline||RS.line||'');set('reoBody',RS.body||'');set('reoCta',RS.cta||'Learn more');set('reoCta',RS.url||'#advertise','href');set('reoPhone',RS.phone||'');
+  var rc=document.getElementById('reoCta');if(rc&&RS.url){rc.target='_blank';rc.rel='noopener sponsored'}
+  var ft=document.getElementById('reoFt');if(ft)ft.hidden=true}
+ else if(!R){var ro=document.querySelector('.reo');if(ro)ro.hidden=true}
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
