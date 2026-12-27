@@ -22,7 +22,7 @@ body:[
  "It was not quick. Planning and public input took 10 years. It was not cheap. News reports put the price at $32 million to $35 million. Roughly $12 million of the budget went to roads and other infrastructure, since traffic needed a new path.",
  "Then came September 8, 2018. More than 2,000 people showed up to see the new park. They heard music and cannons. Governor Charlie Baker, Mayor Thomas Koch and historian David McCullough took part.",
  "Where cars once rolled, people could now walk. Visitors found green lawns, shade trees and fountains. Tall bronze statues of John Adams and John Hancock stood over it all. Sculptor Sergey Eylanbekov won the job through an international contest.",
- "But someone was missing. A statue of Abigail Adams had stood in Quincy Center for years, then went into storage during construction. People noticed, and they spoke up. After a rally, the city moved ahead with a new Abigail statue, planned for a spot beside the church.",
+ "But someone was missing. A statue of Abigail Adams had stood in Quincy Center for years, then went into storage during construction. People noticed, and they spoke up. After a rally, the city moved ahead with a new Abigail statue, unveiled on the Common in November 2022.",
  {h:"So what did the Common change?"},
  "It joined the church, City Hall and the cemetery in one place you can cross on foot. It gave downtown what its designers’ team called a new “front yard.” It also became part of something bigger. In 2020, the Boston Globe counted the park among the reasons for downtown’s comeback.",
  "The Common did not do all of that alone. But it gave Quincy Center a middle again.",
