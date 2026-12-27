@@ -4,26 +4,28 @@
    {img:"photos/x.jpg", alt:"...", cap:"..."} for a photo inside the story.
    Set sample:false once it is a real article. */
 window.QSL_FEATURE={
-sample:true,
+sample:false,
 kicker:"Feature",
 date:"December 2026",
 headline:"How Hancock Adams Common Changed Quincy Center",
-dek:"A stretch of road became the city's front lawn. Here's how the Common reshaped downtown, and what residents want next.",
-byline:"Quincy Shores Living staff",
-readTime:"5 min read",
+dek:"The Road That Became a Park",
+byline:"Michael Lee",
+readTime:"2 min read",
 photo:"photos/quincy-center.jpg",
 photoAlt:"John Adams statue and fountains on Hancock Adams Common in Quincy Center, with fall foliage and flags on the historic granite building",
 photoCredit:"",
 body:[
- "Sample article: this placeholder text shows how a feature story will look on the site. Replace it with your own article in feature.js.",
- "Not long ago, the space between City Hall and the Church of the Presidents was a busy stretch of pavement that most people crossed as quickly as they could. Today it is Hancock Adams Common: granite plazas, shade trees, splashing fountains and bronze statues of two of Quincy's most famous sons.",
- "For many residents, the change has been less about monuments than about how downtown feels. Lunch crowds spill onto the benches. Kids run through the fountains on summer afternoons. In the evenings, the plaza lights up for concerts, holiday gatherings and the occasional impromptu game of tag.",
- {h:"A new kind of town square"},
- "Quincy has always had history; what it lacked was a place to linger in it. The Common gave Quincy Center a gathering spot that ties together the city's past and its present, steps from the historic churchyard, the Red Line and the shops along Hancock Street.",
- {quote:"Placeholder pull quote: this is where a resident or business owner's words would go.",by:"Name, title"},
- "Business owners nearby say foot traffic follows the events, and families from every neighborhood now have a reason to come downtown on a weekend.",
- {h:"What residents want next"},
- "Ask around and the wish list is long: more shade in summer, more seating, more winter programming and more events that bring Wollaston, Houghs Neck and Squantum into the center of the city.",
- "In a future issue we'll look at what's planned, who decides, and how residents can weigh in. Have a story about the Common? Email us; we'd love to hear it."
+ "For a long time, the heart of Quincy Center was a road.",
+ "Four lanes of Hancock Street ran between the old church and City Hall. On one side was United First Parish Church, the resting place of two presidents, John Adams and John Quincy Adams. On the other side were City Hall and Hancock Cemetery. The history was all there, but traffic cut it in two.",
+ "The land had an older story too. Local militia once trained on it.",
+ "The city had a big idea. What if the road went away?",
+ "It was not quick. Planning and public input took 10 years. It was not cheap. News reports put the price at $32 million to $35 million. Roughly $12 million of the budget went to roads and other infrastructure, since traffic needed a new path.",
+ "Then came September 8, 2018. More than 2,000 people showed up to see the new park. They heard music and cannons. Governor Charlie Baker, Mayor Thomas Koch and historian David McCullough took part.",
+ "Where cars once rolled, people could now walk. Visitors found green lawns, shade trees and fountains. Tall bronze statues of John Adams and John Hancock stood over it all. Sculptor Sergey Eylanbekov won the job through an international contest.",
+ "But someone was missing. A statue of Abigail Adams had stood in Quincy Center for years, then went into storage during construction. People noticed, and they spoke up. After a rally, the city moved ahead with a new Abigail statue, planned for a spot beside the church.",
+ {h:"So what did the Common change?"},
+ "It joined the church, City Hall and the cemetery in one place you can cross on foot. It gave downtown what its designers’ team called a new “front yard.” It also became part of something bigger. In 2020, the Boston Globe counted the park among the reasons for downtown’s comeback.",
+ "The Common did not do all of that alone. But it gave Quincy Center a middle again.",
+ "Once, people hurried through. Now they have a reason to stop."
 ]
 };
