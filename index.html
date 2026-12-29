@@ -527,6 +527,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <div class="ad strip" data-ad="events-presented"></div>
   <div id="evFeat"></div>
   <div id="evList"></div>
+  <div class="ad leader" data-ad="events-banner"></div>
 </div></div>
 <div class="band" style="background:var(--sand)"><div class="wrap submit" id="submit-event">
   <div>
@@ -633,7 +634,9 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <article class="team qhs" id="tQHS"></article>
     <article class="team co" id="tCO"></article>
   </div>
+  <div class="ad leader" data-ad="sports-banner"></div>
   <div class="sp-low"><section class="fj" id="fjBox" aria-labelledby="fjH" hidden></section><div class="ad rect" data-ad="sports-rect"></div></div>
+  <div class="ad leader" data-ad="sports-bottom"></div>
   <p class="small mut" style="margin-top:14px">Scores from MaxPreps, school athletics accounts and local news; each links to its source. Coaches and parents: send scores to quincyshoresliving.bvm@gmail.com. <a href="mailto:quincyshoresliving.bvm@gmail.com?subject=Score%20correction&body=Team%20and%20sport%3A%0AGame%20date%20and%20opponent%3A%0AWhat%27s%20wrong%3A%0ACorrect%20score%20(and%20where%20to%20confirm%20it)%3A">See a wrong score? Tell us.</a></p>
 </div></div>
 </section>
@@ -642,7 +645,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 <section class="view" id="v-local">
 <style>
 .tnow{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
-.tnow>div{background:var(--sand);border-radius:12px;padding:14px 20px;min-width:200px}
+.tnow>div{background:var(--card);border-radius:12px;padding:14px 20px;min-width:200px}
 .tide-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
 .tsq{aspect-ratio:1;background:var(--navy);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .tsq-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9c3dc}
@@ -679,36 +682,8 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 .sales td.r,.sales th.r{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <div class="band"><div class="wrap">
-  <div class="tide-top">
-    <div>
-      <h2>Tides on the Quincy Shore</h2>
-      <p class="mut" style="max-width:64ch">High and low tides for the week ahead, for beach walks, clamming, boating and the harbor walk. Heights are in feet above mean lower low water.</p>
-      <div id="tideNow" class="tnow"></div>
-    </div>
-    <aside class="tsq" aria-label="Tides sponsor" id="tsqBox">
-<span class="tsq-lbl">Tides presented by</span>
-<span id="tsqLogo"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true"><path d="M0 40 q15 -10 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#1e7f86"/><path d="M0 46 q15 -8 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#13294b"/><path d="M52 34 l18 -26 v26z" fill="#fff"/><path d="M48 36 h30 l-5 6 h-22z" fill="#f3a47c"/></svg></span>
-<b class="tsq-name" id="tsqName">Your business here</b>
-<span class="tsq-line" id="tsqLine">Put your marina, bait shop or waterfront restaurant beside the tides readers check every week.</span>
-<a class="tsq-cta" id="tsqCta" href="#advertise">Advertise here</a>
-<span class="tsq-s" id="tsqNote">This sponsorship is open</span>
-</aside>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="scroll"><svg class="tchart" id="tideChart" viewBox="0 0 1000 240" role="img" aria-label="Tide height over the next seven days"></svg></div>
-    <div class="tdays" id="tideDays"></div>
-    <p class="small mut" id="tideSrc" style="margin:14px 0 0"></p>
-  </div>
-</div></div>
-<div class="band" style="background:var(--sand)"><div class="wrap">
   <h2>Quincy Real Estate</h2>
   <p class="mut" style="max-width:64ch">The monthly market picture and recent home sales around the city, from public records and the Massachusetts Association of Realtors.</p>
-  <h3 style="margin-top:20px" id="mktH">Market snapshot</h3>
-  <div class="stats" id="mkt"></div>
-  <p class="small mut" id="mktSrc" style="margin-top:10px"></p>
-  <h3 style="margin-top:28px">Recent sales</h3>
-  <div class="card scroll" id="salesBox"></div>
-  <p class="small mut" style="margin-top:10px">Sale prices are public record. We list addresses and prices only.</p>
 <div id="expRealestate"></div>
   <aside class="reo" aria-label="Real estate report sponsor">
     <div class="reo-hd"><span>The Quincy Real Estate Report is presented by</span><span class="sample" id="reoTag" style="margin:0;color:#cfdbe8">Open sponsorship</span></div>
@@ -746,7 +721,34 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     </div>
     <div class="reo-ft" id="reoFt"><span class="small">Want your brokerage here? This sponsorship is open.</span><a href="#advertise" style="color:#fff">Ask about this spot</a></div>
   </aside>
-</div>
+  <h3 style="margin-top:32px" id="mktH">Market snapshot</h3>
+  <div class="stats" id="mkt"></div>
+  <p class="small mut" id="mktSrc" style="margin-top:10px"></p>
+  <h3 style="margin-top:28px">Recent sales</h3>
+  <div class="card scroll" id="salesBox"></div>
+  <p class="small mut" style="margin-top:10px">Sale prices are public record. We list addresses and prices only.</p>
+</div></div>
+<div class="band" id="tides" style="background:var(--sand)"><div class="wrap">
+  <div class="tide-top">
+    <div>
+      <h2>Tides on the Quincy Shore</h2>
+      <p class="mut" style="max-width:64ch">High and low tides for the week ahead, for beach walks, clamming, boating and the harbor walk. Heights are in feet above mean lower low water.</p>
+      <div id="tideNow" class="tnow"></div>
+    </div>
+    <aside class="tsq" aria-label="Tides sponsor" id="tsqBox">
+<span class="tsq-lbl">Tides presented by</span>
+<span id="tsqLogo"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true"><path d="M0 40 q15 -10 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#1e7f86"/><path d="M0 46 q15 -8 30 0 t30 0 t30 0 t30 0 V56 H0z" fill="#13294b"/><path d="M52 34 l18 -26 v26z" fill="#fff"/><path d="M48 36 h30 l-5 6 h-22z" fill="#f3a47c"/></svg></span>
+<b class="tsq-name" id="tsqName">Your business here</b>
+<span class="tsq-line" id="tsqLine">Put your marina, bait shop or waterfront restaurant beside the tides readers check every week.</span>
+<a class="tsq-cta" id="tsqCta" href="#advertise">Advertise here</a>
+<span class="tsq-s" id="tsqNote">This sponsorship is open</span>
+</aside>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="scroll"><svg class="tchart" id="tideChart" viewBox="0 0 1000 240" role="img" aria-label="Tide height over the next seven days"></svg></div>
+    <div class="tdays" id="tideDays"></div>
+    <p class="small mut" id="tideSrc" style="margin:14px 0 0"></p>
+  </div>
 </div></div>
 </section>
 
@@ -787,13 +789,14 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 <section class="view" id="v-citizen">
 <style>
 .cz-hero .wrap{grid-template-columns:1fr!important}
+.cz-ad{margin:0}
 .cz-nom{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
 .cz-nom textarea{grid-column:1/-1;min-height:80px}
 .cz-nom button{justify-self:start}
 </style>
 <div class="iv-hero cz-hero"><div class="wrap" id="czHero"></div></div>
 <div class="band"><div class="wrap iv">
-  <aside class="iv-side" id="czSide"></aside>
+  <aside class="iv-side"><div id="czSide"></div><div class="ad rect cz-ad" data-ad="citizen-rect"></div></aside>
   <article id="czBody"></article>
 </div></div>
 <div class="wrap"><div class="ad leader" data-ad="citizen-banner" style="margin-top:0"></div></div>
@@ -871,6 +874,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 .three li{background:rgba(255,255,255,.08);border-radius:10px;padding:16px;counter-increment:t}
 .three li::before{content:counter(t);font:700 28px Lora,serif;color:#f3a47c;display:block}
 .entry h3{margin-bottom:4px}
+.ad.g-ad{margin:0;min-height:200px;flex-direction:column}.g-ad>.ad{margin:0;height:100%;box-sizing:border-box}
 .sv{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start;margin-bottom:32px}
 .sv-cats{display:grid;gap:6px}
 .sv-cats button{background:var(--sand);color:var(--ink);justify-content:space-between;text-align:left;padding:8px 14px}
@@ -1519,14 +1523,18 @@ const guides={
 };
 if(QSL_PP_OFF)delete guides['Shop Local Passport'];
 let dHood='All';
+/* ad spots inside a guide: cards that sit in the grid, plus a banner under it */
+const gAdCard=id=>{const A=(window.QSL_ADS||{})[id];return !A?'':A.sponsor&&A.sponsor.name?`<div class="g-ad">${adHTML(id)}</div>`:`<div class="ad ph g-ad">${adHTML(id)}</div>`};
+const gAdBanner=id=>{const A=(window.QSL_ADS||{})[id];return !A?'':A.sponsor&&A.sponsor.name?adHTML(id):`<div class="ad ph leader">${adHTML(id)}</div>`};
+const gAdMix=(cards,at)=>cards.map((c,i)=>c+(at[i+1]?gAdCard(at[i+1]):'')).join('');
 function renderDining(){const G=window.QSL_GUIDES||{},L=G.dining||[];if(!L.length)return'<p class="mut">The dining guide is coming soon.</p>';
  const hoods=['All',...new Set(L.map(x=>x.hood).filter(Boolean))];if(!hoods.includes(dHood))dHood='All';
  const list=L.filter(x=>dHood==='All'||x.hood===dHood);
  const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Quincy, MA');
  return `<div class="chips" id="dHoods" role="group" aria-label="Filter by neighborhood" style="margin-bottom:16px">${hoods.map(x=>`<button type="button" aria-pressed="${x===dHood}" data-h="${esc(x)}">${esc(x)}${x==='All'?' ('+L.length+')':''}</button>`).join('')}</div>
- <div class="grid">${list.map(x=>`<div class="card entry" data-sid="${QSLcal.sid(x.n)}">${x.partner?'<span class="partner">Print partner</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)} \u00b7 ${esc(x.hood)}</div><p>${esc(x.p)}</p><p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${map(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Website \u2197</a>`:''}${(()=>{const w=wires.find(w=>dineMatch(w)===x);return w?`<a href="${esc(w.u)}" target="_blank" rel="noopener">In the news \u2197</a>`:''})()}</p>${QSLcal.itemShare('dining',QSLcal.sid(x.n),x.n,`${x.n} \u2014 ${x.c} in ${x.hood}, Quincy`)}</div>`).join('')}</div>`}
+ <div class="grid">${gAdMix(list.map(x=>`<div class="card entry" data-sid="${QSLcal.sid(x.n)}">${x.partner?'<span class="partner">Print partner</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)} \u00b7 ${esc(x.hood)}</div><p>${esc(x.p)}</p><p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${map(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Website \u2197</a>`:''}${(()=>{const w=wires.find(w=>dineMatch(w)===x);return w?`<a href="${esc(w.u)}" target="_blank" rel="noopener">In the news \u2197</a>`:''})()}</p>${QSLcal.itemShare('dining',QSLcal.sid(x.n),x.n,`${x.n} \u2014 ${x.c} in ${x.hood}, Quincy`)}</div>`),{4:'guides-eat-card1',14:'guides-eat-card2',28:'guides-eat-card3'})}</div>${gAdBanner('guides-eat-banner')}`}
 function renderCity(){const G=window.QSL_GUIDES||{},C=G.city||[];
- return `<div class="grid">${C.map(sec=>`<section class="card"><h3>${sec.icon?`<span aria-hidden="true">${sec.icon}</span> `:''}${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a>`:i.tel?`<a href="tel:${esc(i.tel)}">${esc(i.t)}</a>`:esc(i.t)}</b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`).join('')}</div>`}
+ return `<div class="grid">${gAdMix(C.map(sec=>`<section class="card"><h3>${sec.icon?`<span aria-hidden="true">${sec.icon}</span> `:''}${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a>`:i.tel?`<a href="tel:${esc(i.tel)}">${esc(i.t)}</a>`:esc(i.t)}</b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`),{2:'guides-city-card1',4:'guides-city-card2'})}</div>${gAdBanner('guides-city-banner')}`}
 document.getElementById('gBody').addEventListener('click',e=>{const b=e.target.closest('#dHoods button');if(b){dHood=b.dataset.h;renderGuides()}});
 /* Local Services directory: data in services.js */
 const svS={c:'',q:'',all:false};
@@ -1607,12 +1615,13 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
 
 const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
+  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}const toTides=h==='tides';if(toTides)h='local';if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   {const main=['home','news','events','sports'];document.querySelectorAll('#botnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&!main.includes(v))))}
   window.scrollTo(0,0);
+  if(toTides){const t=document.getElementById('tides'),n=document.querySelector('header');t.style.scrollMarginTop=((n&&/sticky|fixed/.test(getComputedStyle(n).position)?n.offsetHeight:0)+8)+'px';t.scrollIntoView()}
 }
 addEventListener('hashchange',route);
 
@@ -1799,8 +1808,8 @@ document.querySelectorAll('[data-boq]').forEach(a=>{a.href=BOQ_BASE?BOQ_BASE+(BO
   document.getElementById('evCats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const list=items.map((e,i)=>({e,i})).filter(x=>(cat==='All'||x.e.cat===cat)&&(!free||isFree(x.e))&&whenOk(x.e));
   const g={};list.forEach(x=>{(g[group(x.e)]=g[group(x.e)]||[]).push(x)});
-  let n=0;const adAt=3;const adBlk=()=>{const A=(window.QSL_ADS||{})['events-infeed'];if(!A||typeof adHTML!=='function')return'';return A.sponsor&&A.sponsor.name?`<div style="margin:14px 0">${adHTML('events-infeed')}</div>`:`<div class="ad ph native" style="margin:14px 0">${adHTML('events-infeed')}</div>`};
-  document.getElementById('evList').innerHTML=order.filter(k=>g[k]).map(k=>`<div class="ev-group"><h3>${k}</h3>${g[k].map(x=>{n++;return card(x.e,x.i)+(n===adAt?adBlk():'')}).join('')}</div>`).join('')||'<p class="mut" style="margin-top:24px">No upcoming events match. Try another filter.</p>';}
+  let n=0;const adAt={3:'events-infeed',8:'events-infeed2',14:'events-infeed3'};const adBlk=id=>{const A=(window.QSL_ADS||{})[id];if(!A||typeof adHTML!=='function')return'';return A.sponsor&&A.sponsor.name?`<div style="margin:14px 0">${adHTML(id)}</div>`:`<div class="ad ph native" style="margin:14px 0">${adHTML(id)}</div>`};
+  document.getElementById('evList').innerHTML=order.filter(k=>g[k]).map(k=>`<div class="ev-group"><h3>${k}</h3>${g[k].map(x=>{n++;return card(x.e,x.i)+(adAt[n]?adBlk(adAt[n]):'')}).join('')}</div>`).join('')||'<p class="mut" style="margin-top:24px">No upcoming events match. Try another filter.</p>';}
  document.getElementById('evCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}});
  document.getElementById('evFree').addEventListener('change',draw);
  document.getElementById('evWhen').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){when=b.dataset.w;draw()}});
@@ -1967,7 +1976,7 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 (function(){const dlg=document.getElementById('searchDlg'),q=document.getElementById('sQ'),res=document.getElementById('sRes');if(!dlg)return;
  let idx=null;
  function build(){const I=[],add=(g,t,s,u,ext,txt)=>I.push({g,t,s,u,ext,k:(t+' '+s+' '+(txt||'')).toLowerCase()});
-  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#local'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
+  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#tides'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
   ((window.QSL_WIRE||{}).items||[]).forEach(w=>add('News',w.h,w.d+' \u00b7 '+w.src,w.u,true,w.s+' '+w.t));
   const T=new Date().toISOString().slice(0,10);
   ((window.QSL_EVENTS||{}).items||[]).filter(e=>e.date>=T).forEach(e=>add('Events',e.title,new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(e.time?' \u00b7 '+e.time:'')+' \u00b7 '+e.venue,e.u,true,(e.desc||'')+' '+e.cat+' '+(e.cost||'')+' '+(e.addr||'')));
