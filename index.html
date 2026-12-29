@@ -1400,6 +1400,10 @@ window.QSLcal=(function(){
 <script>
 {
 const QSL_LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
+/* On the live site, the passport stays hidden until passport.js has at least one stop without sample:true (?passport-admin=1 still opens it). */
+const QSL_PP_OFF=QSL_LIVE&&!((window.QSL_PASSPORT||{}).stops||[]).some(x=>!x.sample)&&new URLSearchParams(location.search).get('passport-admin')!=='1';
+window.qslLive=QSL_LIVE;window.qslPpOff=QSL_PP_OFF; // used by the search, passport and expert scripts below
+if(QSL_PP_OFF)document.querySelectorAll('a[href="#passport"],a[href="#rewards"]').forEach(a=>a.remove());
 const ADS=window.QSL_ADS||{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1497,6 +1501,7 @@ const guides={
   {n:'Merrymount Pet Grooming',m:'Pets',p:'Grooming by appointment; Saturday walk-in nail trims.'},
   {n:'Quarry Hill Tutoring',m:'Education',p:'Math and SAT prep for Quincy students.'}]
 };
+if(QSL_PP_OFF)delete guides['Shop Local Passport'];
 let dHood='All';
 function renderDining(){const G=window.QSL_GUIDES||{},L=G.dining||[];if(!L.length)return'<p class="mut">The dining guide is coming soon.</p>';
  const hoods=['All',...new Set(L.map(x=>x.hood).filter(Boolean))];if(!hoods.includes(dHood))dHood='All';
@@ -1564,7 +1569,7 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
 
 const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
+  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
@@ -1924,7 +1929,7 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 (function(){const dlg=document.getElementById('searchDlg'),q=document.getElementById('sQ'),res=document.getElementById('sRes');if(!dlg)return;
  let idx=null;
  function build(){const I=[],add=(g,t,s,u,ext,txt)=>I.push({g,t,s,u,ext,k:(t+' '+s+' '+(txt||'')).toLowerCase()});
-  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#local'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].forEach(([t,u])=>add('Pages',t,'',u,false));
+  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#local'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
   ((window.QSL_WIRE||{}).items||[]).forEach(w=>add('News',w.h,w.d+' \u00b7 '+w.src,w.u,true,w.s+' '+w.t));
   const T=new Date().toISOString().slice(0,10);
   ((window.QSL_EVENTS||{}).items||[]).filter(e=>e.date>=T).forEach(e=>add('Events',e.title,new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(e.time?' \u00b7 '+e.time:'')+' \u00b7 '+e.venue,e.u,true,(e.desc||'')+' '+e.cat+' '+(e.cost||'')+' '+(e.addr||'')));
@@ -2260,7 +2265,8 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 </style>
 <script>
 (function(){
- var P=window.QSL_PASSPORT;if(!P||!P.stops)return;
+ var P=window.QSL_PASSPORT;if(!P||!P.stops||window.qslPpOff)return;
+ if(window.qslLive&&P.stops.some(function(x){return !x.sample}))P.stops=P.stops.filter(function(x){return !x.sample}); // sample stops never show beside real ones on the live site
  var KEY='qsl-passport-'+(P.season||'').replace(/\W+/g,'-').toLowerCase(),EKEY=KEY+'-entered';
  function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2526,7 +2532,9 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
  function monthNow(){var q=parseInt(new URLSearchParams(location.search).get('expmonth'),10);return q>=1&&q<=12?q:new Date().getMonth()+1}
  function pick(page){var m=monthNow(),want=m%2?'odd':'even',sl=page.slots||[];
-  var cur=sl.filter(function(s){return s.months===want})[0]||{},other=sl.filter(function(s){return s.months!==want})[0]||{};return{m:m,cur:cur.expert,next:other.expert}}
+  var cur=sl.filter(function(s){return s.months===want})[0]||{},other=sl.filter(function(s){return s.months!==want})[0]||{};
+  function real(e){return e&&e.sample&&window.qslLive?null:e} // sample experts show in the preview only
+  return{m:m,cur:real(cur.expert),next:real(other.expert)}}
  function initials(n){return String(n||'').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()}
  function card(page){var p=pick(page),e=p.cur,mo=MONTHS[p.m-1];
   if(!e){return '<section class="exp exp-open" aria-label="'+esc(page.heading)+'"><div class="exp-hd"><h3>'+esc(page.heading)+'</h3><span class="exp-kick">Expert Contributor · '+esc(mo)+'</span></div>'+
