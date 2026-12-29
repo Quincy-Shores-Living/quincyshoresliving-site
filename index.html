@@ -66,6 +66,9 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .ad.filled .tag-ad{color:#a9c3dc}.ad.filled b{font:700 19px Lora,serif;display:block}.ad.filled span.l{color:#dbe6f2;font-size:14px}
 .ad.filled .btn{background:var(--sun)}
 .ad.filled img{max-height:84px;width:auto;border-radius:8px}
+.ad.pic{max-width:970px;margin-left:auto;margin-right:auto;text-align:right}
+.ad.pic a,.ad.pic picture,.ad.pic img{display:block}.ad.pic img{width:100%;height:auto;border-radius:8px}
+.ad.pic span{font-size:12px;color:var(--mut)}
 .side2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 @media(max-width:900px){.side2{grid-template-columns:1fr}.side2 .ad.rect{margin-inline:auto}}
 
@@ -132,10 +135,10 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .ap-steps svg{vertical-align:-5px;color:var(--teal)}
 .ap-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
 #appDlg .ap-done{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font:600 15px Inter,sans-serif;cursor:pointer}
-#signupDlg,#phDlg{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-#signupDlg::backdrop,#phDlg::backdrop{background:rgba(10,20,40,.55)}
-#signupDlg .hd,#phDlg .hd{background:var(--navy);color:#fff;padding:22px 24px}
-#signupDlg .hd h2,#phDlg .hd h2{font-size:26px;margin:0 0 4px}
+#signupDlg,#phDlg,#nbDlg{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#signupDlg::backdrop,#phDlg::backdrop,#nbDlg::backdrop{background:rgba(10,20,40,.55)}
+#signupDlg .hd,#phDlg .hd,#nbDlg .hd{background:var(--navy);color:#fff;padding:22px 24px}
+#signupDlg .hd h2,#phDlg .hd h2,#nbDlg .hd h2{font-size:26px;margin:0 0 4px}
 #signupDlg form{padding:20px 24px 24px;display:grid;gap:14px}
 #signupDlg fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 #signupDlg legend{font-size:14px;font-weight:600;margin-bottom:6px}
@@ -143,7 +146,7 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 #signupDlg .ck input{width:20px;height:20px;min-height:0;flex:none}
 #signupDlg .getapp{border-top:1px solid var(--line);padding-top:14px}
 #signupDlg .getapp .ghost{color:var(--teal);border:1px solid var(--teal);background:transparent}
-#signupDlg .x,#phDlg .x{position:absolute;top:10px;right:10px;background:transparent;color:#fff;font-size:24px;padding:0 10px;min-height:36px}
+#signupDlg .x,#phDlg .x,#nbDlg .x{position:absolute;top:10px;right:10px;background:transparent;color:#fff;font-size:24px;padding:0 10px;min-height:36px}
 .drop{font-size:13px;color:#cfe0ee;white-space:nowrap}
 .drop b{color:#fff}
 @media(max-width:1100px){.drop{display:none}}
@@ -383,6 +386,14 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 .nb{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--teal)}
 .nb ul{margin:0;padding-left:18px;font-size:15px}
 .nb .btn{align-self:flex-start;margin-top:auto}
+.nn-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.nn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.nn-i{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.nn-i img{width:calc(100% + 40px);max-width:none;margin:-20px -20px 8px;aspect-ratio:3/2;object-fit:cover;display:block}
+.nn-i .k{font-size:13px;font-weight:600;color:var(--teal)}
+.nn-i h4{font:700 19px/1.2 Lora,Georgia,serif;margin:0}
+.nn-i p{margin:0;font-size:15px}
+.nn-i .w{margin-top:auto;padding-top:4px;font-size:13px;color:var(--mut)}
 </style>
   <section class="card wk" id="wkBox" aria-labelledby="wkH" hidden>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 id="wkH" style="margin:0">This weekend in Quincy</h3><a href="#events">All events</a></div>
@@ -398,12 +409,17 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <button type="button" class="ghost" id="phBtn" style="color:var(--teal)">📷 Submit a Quincy photo</button>
   </section>
 </div>
+<section class="wrap" id="nnBox" aria-labelledby="nnH" style="margin-top:28px" hidden>
+  <div class="nn-hd"><h3 id="nnH" style="margin:0">Neighbor News</h3><a href="#home" id="nnMore">Share yours</a></div>
+  <div class="nn-list" id="nnList"></div>
+</section>
 <div class="wrap" style="margin-top:28px">
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px"><h3 style="margin:0">Coming up in Quincy</h3><a href="#events">Full calendar</a></div>
   <div class="grid" id="homeEvents" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px"></div>
 </div>
 <div class="wrap"><div class="ad leader" data-ad="home-midbanner" style="margin:28px 0 0"></div></div>
-<div class="wrap" style="margin-top:28px">
+<!-- Follow section hidden for now at Michael's request (Dec 28, 2026). To bring it back, remove the word hidden below. -->
+<div class="wrap" id="followBox" hidden style="margin-top:28px">
   <div class="card" style="background:var(--sand);border:0">
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
       <div><h3 style="margin:0">Follow Quincy Shores Living</h3><p class="small mut" style="margin:4px 0 0">Daily photos, weekend picks and contest updates between issues.</p></div>
@@ -536,20 +552,48 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 <!-- SPORTS -->
 <section class="view" id="v-sports">
 <style>
-.sp-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.sp-filter{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
-.sp-filter button{flex:none;background:var(--sand);color:var(--ink);font-weight:500;min-height:40px;border-radius:99px}
-.sp-filter button[aria-pressed=true]{background:var(--navy);color:#fff}
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:860px){.teams{grid-template-columns:1fr}}
+.sp-lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.sp-lead.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.sp-lead{grid-template-columns:minmax(0,1fr)}}
+.st-ph{width:100%;aspect-ratio:16/9;border-radius:12px;background:var(--sand);display:grid;place-items:center;color:var(--mut);font-size:14px;overflow:hidden}
+.st-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.st-k{display:block;margin-top:14px;font-size:14px;font-weight:600;color:#a31d26}
+:root[data-theme=dark] .st-k{color:#ff9a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st-k{color:#ff9a8f}}
+.sp-story h2{font-size:clamp(27px,3.4vw,38px);margin:6px 0 10px;text-wrap:balance}
+.sp-story .dek{font-size:17px;margin:0 0 12px;max-width:62ch}
+.sp-story .by{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--mut)}
+.sp-story .st-b{margin-top:14px;max-width:62ch}
+.sp-story .st-b p{margin:0 0 14px;font-size:17px}
+.sp-lk{background:none;border:0;padding:6px 0;min-height:0;color:var(--teal);font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.sp-up{background:var(--sand);border-radius:12px;padding:18px 20px}
+.sp-up .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sp-up h3{font-size:22px;margin:0}
+.sp-up ul{list-style:none;margin:8px 0 0;padding:0}
+.sp-up li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.sp-up .d{text-align:center;font-size:12px;font-weight:600;color:var(--mut);line-height:1.2}
+.sp-up .d b{display:block;font:700 21px Lora,Georgia,serif;color:var(--ink)}
+.sp-up .m b{display:block;font-size:15px;line-height:1.3}.sp-up .m span{font-size:13px;color:var(--mut)}
+.sp-up .m .t{font-weight:600;color:var(--ink)}
+.sp-up .t::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#b3202a}
+.sp-up .t.qhs::before{background:#2f66bd}.sp-up .t.co::before{background:#7a66b8}
+.sp-up .w{text-align:right;font-size:14px;font-weight:600;white-space:nowrap;display:grid;gap:4px;justify-items:end}
+.sp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:28px 0 14px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+@media(max-width:980px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team .more{padding:8px 16px 12px;border-top:1px solid var(--line)}
+.sp-low{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin-top:24px}
+.sp-low .ad{margin:0}
+.sp-low .fj{margin:0}
+@media(max-width:760px){.sp-low{grid-template-columns:minmax(0,1fr);justify-items:center}.sp-low .fj{width:100%;box-sizing:border-box}}
 .team{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.team-hd{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.team-hd h3{color:#fff;margin:0;font-size:22px}
+.team-hd{padding:14px 16px;color:#fff}
+.team-hd h3{color:#fff;margin:0;font-size:20px}
 .team-hd small{opacity:.85;font-size:13px}
 .team.nq .team-hd{background:linear-gradient(135deg,#b3202a,#6e1016)}
 .team.qhs .team-hd{background:linear-gradient(135deg,#1f4e9a,#0e2a5c)}
-.team.co .team-hd{background:linear-gradient(110deg,#b3202a 0%,#6e1016 48%,#1f4e9a 52%,#0e2a5c 100%)}
-.recs{display:flex;flex-wrap:wrap;gap:6px}
+.team.co .team-hd{background:#4a3a78}
+.recs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .recs span{background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
 .games{list-style:none;margin:0;padding:0}
 .games li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
@@ -563,20 +607,31 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
 .games.upc li{grid-template-columns:minmax(0,1fr) auto;background:var(--sand)}
 .games.upc .when{text-align:right;font-size:13px;font-weight:600}
 .empty{padding:16px;color:var(--mut);font-size:14px}
+.fj{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:20px;display:grid;gap:12px;align-items:start}
+.fj .k{font-size:13px;font-weight:600;color:var(--teal)}
+.fj h3{margin:4px 0 6px;font-size:24px}
+.fj .nx{margin:14px 0 0;padding:14px 16px;border-radius:10px;background:var(--sand)}
+.fj .nx b{display:block;font:700 18px Lora,Georgia,serif}
+.fj .nx .a{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.fj ul{list-style:none;margin:0;padding:0}
+.fj li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.fj details{margin-top:2px}.fj details summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:15px;padding:8px 0}
+.fj li time{font-weight:600}
 </style>
 <div class="band"><div class="wrap">
-  <div class="sp-top">
-    <div><h2>Quincy High School Sports</h2><p class="mut" style="margin:0;max-width:60ch">Latest scores and what’s next for the North Quincy Red Raiders and the Quincy Presidents, updated every morning.</p></div>
-    <p class="small mut" id="spUpd" style="margin:0"></p>
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Quincy High School Sports</h1>
+  <div class="sp-lead" id="spLead">
+    <article class="sp-story" id="spStory" hidden></article>
+    <aside class="sp-up" id="spUp" aria-labelledby="spUpH"></aside>
   </div>
-  <div class="ad strip" data-ad="sports-presented"></div>
-  <div class="sp-filter" id="spFilter" role="group" aria-label="Filter by sport"></div>
+  <div class="ad strip" data-ad="sports-presented" style="margin-top:24px"></div>
+  <div class="sp-h"><h2 style="margin:0;font-size:28px">Latest scores</h2><span class="small mut" id="spUpd"></span></div>
   <div class="teams">
     <article class="team nq" id="tNQ"></article>
     <article class="team qhs" id="tQHS"></article>
+    <article class="team co" id="tCO"></article>
   </div>
-  <article class="team co" id="tCO" style="margin-top:22px"></article>
-  <div style="display:flex;justify-content:center"><div class="ad rect" data-ad="sports-rect"></div></div>
+  <div class="sp-low"><section class="fj" id="fjBox" aria-labelledby="fjH" hidden></section><div class="ad rect" data-ad="sports-rect"></div></div>
   <p class="small mut" style="margin-top:14px">Scores from MaxPreps, school athletics accounts and local news; each links to its source. Coaches and parents: send scores to quincyshoresliving.bvm@gmail.com. <a href="mailto:quincyshoresliving.bvm@gmail.com?subject=Score%20correction&body=Team%20and%20sport%3A%0AGame%20date%20and%20opponent%3A%0AWhat%27s%20wrong%3A%0ACorrect%20score%20(and%20where%20to%20confirm%20it)%3A">See a wrong score? Tell us.</a></p>
 </div></div>
 </section>
@@ -1102,6 +1157,23 @@ footer nav a{padding:6px 0}
     <button type="button" class="ap-done" id="apDone">Got it</button>
   </div>
 </dialog>
+<dialog id="nbDlg" aria-labelledby="nbDH">
+  <div class="hd"><h2 id="nbDH">Share your good news</h2><p class="small" style="margin:0;color:#dbe6f2">We read every note before anything is posted. If we use yours, only first names and your neighborhood will appear.</p></div>
+  <button type="button" class="x" id="nbX" aria-label="Close">×</button>
+  <form id="nbForm" class="phform" name="neighbor-news" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="neighbor-news">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div><label for="nbType">What are you celebrating?</label><select id="nbType" name="type" style="width:100%"><option>New baby</option><option>Engagement</option><option>Wedding</option><option>Anniversary</option><option>Birthday</option><option>Graduation</option><option>Good deed</option><option>Other good news</option></select></div>
+    <div><label for="nbText">Tell us about it</label><textarea id="nbText" name="news" rows="4" maxlength="600" placeholder="Who, what and when, in a few lines" required></textarea></div>
+    <div><label for="nbHood">Neighborhood</label><input id="nbHood" name="neighborhood" placeholder="Wollaston" required></div>
+    <div><label for="nbFile">Photo (optional, JPG or PNG, under 8 MB)</label><input id="nbFile" name="photo" type="file" accept="image/jpeg,image/png,image/heic,image/webp"></div>
+    <div><label for="nbName">Your name</label><input id="nbName" name="name" autocomplete="name" required></div>
+    <div><label for="nbEmail">Your email (not published)</label><input id="nbEmail" name="email" type="email" autocomplete="email" required></div>
+    <label class="ck"><input type="checkbox" id="nbOk" name="permission" value="yes" required> Everyone named or pictured has agreed to this, and a parent or guardian has agreed for anyone under 18. Quincy Shores Living may publish it online and in print.</label>
+    <button type="submit">Send your news</button>
+    <p class="small mut" id="nbMsg" role="status" style="margin:0"></p>
+  </form>
+</dialog>
 <dialog id="phDlg" aria-labelledby="phH">
   <div class="hd"><h2 id="phH">Share your Quincy photo</h2><p class="small" style="margin:0;color:#dbe6f2">Sunsets over the bay, neighborhood moments, local landmarks. We pick favorites for "Quincy this week" and the magazine, with credit.</p></div>
   <button type="button" class="x" id="phX" aria-label="Close">×</button>
@@ -1204,6 +1276,9 @@ footer nav a{padding:6px 0}
 <script src="experts.js"></script>
 <script src="guides.js"></script>
 <script src="alerts.js"></script>
+<script src="neighbors.js"></script>
+<script src="freejacks.js"></script>
+<script src="sportsstory.js"></script>
 <style>
 /* calendar + share menus */
 .qm{position:relative;display:inline-block}
@@ -1211,6 +1286,10 @@ footer nav a{padding:6px 0}
 .qm>summary::-webkit-details-marker{display:none}
 .qm>summary:hover,.qm[open]>summary{border-color:var(--teal)}
 .qm.sm>summary{padding:4px 8px;font-size:13px}
+.qm.tx>summary{border:0;background:none;padding:6px 0;font-size:inherit;text-decoration:underline;text-underline-offset:2px}
+.qm.tx{font-size:14px}.g-score .qm.tx{display:block;font:500 12px Inter,sans-serif}.g-score .qm.tx>summary{padding:5px 0}
+.wire .qm.tx{margin-left:14px}
+.shl{outline:3px solid var(--sun);outline-offset:4px;border-radius:12px}
 .qm .qmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(10,20,40,.18);padding:6px;display:grid}
 .qm.up .qmenu{top:auto;bottom:calc(100% + 6px)}
 .qm .qmenu a,.qm .qmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 15px Inter,sans-serif;background:none;border:0;min-height:0;cursor:pointer}
@@ -1268,7 +1347,12 @@ window.QSLcal=(function(){
   /* fold long lines at 74 chars */
   return L.map(l=>{let o='';while(l.length>74){o+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return o+l}).join('\r\n')+'\r\n'}
  function slug(e){return (e.date+'-'+String(e.title||'')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
- function base(){return location.origin+location.pathname}
+ /* Web address used in shared links from the preview. Change it here when the site gets its own domain. */
+ const SITE='https://quincyshoresliving-site.netlify.app/';
+ function base(){return /claude|anthropic|localhost|^$/.test(location.hostname)||!location.protocol.startsWith('http')?SITE:location.origin+location.pathname}
+ const sid=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60).replace(/^-|-$/g,'');
+ /* share one item on a page: the link opens that page and highlights the item */
+ function itemShare(page,id,title,text,opt){return shareMenu({title,text,url:base()+(id?'?s='+encodeURIComponent(id):'')+'#'+page},Object.assign({tx:true},opt))}
  function link(e){return base()+'?ev='+encodeURIComponent(slug(e))+'#events'}
  function calMenu(e,opt){opt=opt||{};const i=reg.push(e)-1;const lbl=opt.label||'Add to calendar';
   return `<details class="qm${opt.sm?' sm':''}${opt.up?' up':''}"><summary aria-label="${esc(lbl)}: ${esc(e.title)}">${opt.icon?'\u{1F4C5}':''}${opt.icon&&!opt.text?'':esc(lbl)} <span aria-hidden="true">\u25BE</span></summary><div class="qmenu" role="menu">
@@ -1281,7 +1365,7 @@ window.QSLcal=(function(){
   <button type="button" role="menuitem" data-ics="${i}"><span class="ic">\u{1F4E5}</span><span>Other calendar app<small>.ics file for Outlook desktop and others</small></span></button>
   </div></details>`}
  function shareMenu(o,opt){opt=opt||{};const i=reg.push(o)-1;const url=o.url,txt=o.text||o.title;
-  return `<details class="qm${opt.sm?' sm':''}${opt.up?' up':''}"><summary aria-label="Share: ${esc(o.title)}">${esc(opt.label||'Share')} <span aria-hidden="true">\u25BE</span></summary><div class="qmenu" role="menu">
+  return `<details class="qm${opt.sm?' sm':''}${opt.tx?' tx':''}${opt.up?' up':''}"><summary aria-label="Share: ${esc(o.title)}">${esc(opt.label||'Share')} <span aria-hidden="true">\u25BE</span></summary><div class="qmenu" role="menu">
   ${navigator.share?`<button type="button" role="menuitem" data-share="${i}"><span class="ic">\u{1F4E4}</span>Share\u2026</button>`:''}
   <button type="button" role="menuitem" data-copy="${i}"><span class="ic">\u{1F517}</span><span class="cl">Copy link</span></button>
   <a role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener"><span class="ic">\u{1F4D8}</span>Facebook</a>
@@ -1308,7 +1392,7 @@ window.QSLcal=(function(){
  addEventListener('scroll',()=>document.querySelectorAll('details.qm[open]').forEach(d=>{if(d.dataset.sy!==undefined&&Math.abs(scrollY-(+d.dataset.sy))>40)d.open=false}),{passive:true});
  addEventListener('resize',()=>document.querySelectorAll('details.qm[open]').forEach(d=>d.open=false));
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.querySelectorAll('details.qm[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
- return{calMenu,shareMenu,eventShare,slug,link,base,ics,google,outlook,yahoo,span};
+ return{calMenu,shareMenu,itemShare,sid,eventShare,slug,link,base,ics,google,outlook,yahoo,span};
 })();
 </script>
 <script>
@@ -1330,7 +1414,7 @@ function renderWire(){
   const list=wires.filter(w=>topic==='All'||w.t===topic);
   let out='';
   list.forEach((w,i)=>{
-    out+=`<article class="wire" id="w${i}"><div><time>${esc(w.d)}</time><br><span class="tag">${esc(w.t)}</span></div><div class="body"><h3><a href="${esc(w.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(w.h)}</a></h3><p>${esc(w.s)}</p><a href="${esc(w.u)}" target="_blank" rel="noopener">Read more at ${esc(w.src)} ↗</a>${dineMatch(w)?`<a class="xlink" href="#dining">\u{1F4CD} ${esc(dineMatch(w).n)} in our dining guide</a>`:''}</div></article>`;
+    out+=`<article class="wire" id="w${i}" data-sid="${QSLcal.sid(w.h)}"><div><time>${esc(w.d)}</time><br><span class="tag">${esc(w.t)}</span></div><div class="body"><h3><a href="${esc(w.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(w.h)}</a></h3><p>${esc(w.s)}</p><a href="${esc(w.u)}" target="_blank" rel="noopener">Read more at ${esc(w.src)} ↗</a>${dineMatch(w)?`<a class="xlink" href="#dining">\u{1F4CD} ${esc(dineMatch(w).n)} in our dining guide</a>`:''}${QSLcal.itemShare('news',QSLcal.sid(w.h),w.h,w.h)}</div></article>`;
     if(i===1&&typeof adHTML==='function'){const a=ADS['news-infeed'];out+=a&&a.sponsor&&a.sponsor.name?adHTML('news-infeed'):`<div class="ad ph native" style="margin:8px 0">${adHTML('news-infeed')}</div>`}
     if((i+1)%3===0){const c=ctas[(i+1)/3%2|0];out+=`<div class="cta"><div><b>${c.h}</b><br><span class="small mut">${c.p}</span></div><a class="btn" href="${c.a}">${c.l}</a></div>`}
   });
@@ -1417,7 +1501,7 @@ function renderDining(){const G=window.QSL_GUIDES||{},L=G.dining||[];if(!L.lengt
  const list=L.filter(x=>dHood==='All'||x.hood===dHood);
  const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Quincy, MA');
  return `<div class="chips" id="dHoods" role="group" aria-label="Filter by neighborhood" style="margin-bottom:16px">${hoods.map(x=>`<button type="button" aria-pressed="${x===dHood}" data-h="${esc(x)}">${esc(x)}${x==='All'?' ('+L.length+')':''}</button>`).join('')}</div>
- <div class="grid">${list.map(x=>`<div class="card entry">${x.partner?'<span class="partner">Print partner</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)} \u00b7 ${esc(x.hood)}</div><p>${esc(x.p)}</p><p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${map(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Website \u2197</a>`:''}${(()=>{const w=wires.find(w=>dineMatch(w)===x);return w?`<a href="${esc(w.u)}" target="_blank" rel="noopener">In the news \u2197</a>`:''})()}</p></div>`).join('')}</div>`}
+ <div class="grid">${list.map(x=>`<div class="card entry" data-sid="${QSLcal.sid(x.n)}">${x.partner?'<span class="partner">Print partner</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)} \u00b7 ${esc(x.hood)}</div><p>${esc(x.p)}</p><p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${map(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Website \u2197</a>`:''}${(()=>{const w=wires.find(w=>dineMatch(w)===x);return w?`<a href="${esc(w.u)}" target="_blank" rel="noopener">In the news \u2197</a>`:''})()}</p>${QSLcal.itemShare('dining',QSLcal.sid(x.n),x.n,`${x.n} \u2014 ${x.c} in ${x.hood}, Quincy`)}</div>`).join('')}</div>`}
 function renderCity(){const G=window.QSL_GUIDES||{},C=G.city||[];
  return `<div class="grid">${C.map(sec=>`<section class="card"><h3>${sec.icon?`<span aria-hidden="true">${sec.icon}</span> `:''}${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a>`:i.tel?`<a href="tel:${esc(i.tel)}">${esc(i.t)}</a>`:esc(i.t)}</b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`).join('')}</div>`}
 document.getElementById('gBody').addEventListener('click',e=>{const b=e.target.closest('#dHoods button');if(b){dHood=b.dataset.h;renderGuides()}});
@@ -1478,7 +1562,7 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
 
 const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(h==='passport'){gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
+  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
@@ -1498,7 +1582,7 @@ document.getElementById('socFeed').innerHTML=['Latest Instagram post','Latest Fa
 (function(){const B=window.QSL_SPOTLIGHT;const el=document.getElementById('bizCard');if(!B){el.hidden=true;return}
  const sn={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',linkedin:'LinkedIn',youtube:'YouTube'};
  const soc=Object.keys(sn).filter(k=>B.social&&B.social[k]).map(k=>`<a href="${esc(B.social[k])}" target="_blank" rel="noopener">${sn[k]}</a>`).join('');
- el.innerHTML=`<div class="ph">${B.photo?`<img src="${esc(B.photo)}" alt="${esc(B.photoAlt||B.name)}">`:`<span><b style="font:700 26px Lora,serif;display:block">${esc(B.name)}</b><span style="opacity:.8">Photo coming soon</span></span>`}</div><div class="bd"><span class="tag">Business Spotlight of the Week</span>${B.sample?' <span class="sample">sample</span>':''}<h3 id="bizName" style="margin:10px 0 2px">${esc(B.name)}</h3><p class="small mut">${esc(B.category)}</p><p style="font-weight:600;margin-bottom:6px">${esc(B.headline)}</p><p class="small">${esc(B.story)}</p>${B.offer?`<p class="small" style="background:var(--sand);padding:8px 12px;border-radius:8px">${esc(B.offer)}</p>`:''}<dl>${B.address?`<dt>Address</dt><dd>${esc(B.address)}</dd>`:''}${B.hours?`<dt>Hours</dt><dd>${esc(B.hours)}</dd>`:''}${B.phone?`<dt>Phone</dt><dd><a href="tel:${esc(B.phone.replace(/\D/g,''))}">${esc(B.phone)}</a></dd>`:''}${B.website?`<dt>Website</dt><dd><a href="${esc(B.website)}" target="_blank" rel="noopener">Visit site</a></dd>`:''}</dl>${(B.reserve||B.order)?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${B.reserve?`<a class="btn" href="${esc(B.reserve)}" target="_blank" rel="noopener">Reserve a table</a>`:''}${B.order?`<a class="btn ghost" href="${esc(B.order)}" target="_blank" rel="noopener" style="color:var(--teal)">Order online</a>`:''}</div>`:''}${soc?`<div class="soc" style="color:var(--teal)">${soc}</div>`:''}${B.interview?`<a href="#spotlight" style="display:inline-block;margin-top:14px;font-weight:600">Read the owner interview →</a>`:''}</div>`;})();
+ el.innerHTML=`<div class="ph">${B.photo?`<img src="${esc(B.photo)}" alt="${esc(B.photoAlt||B.name)}">`:`<span><b style="font:700 26px Lora,serif;display:block">${esc(B.name)}</b><span style="opacity:.8">Photo coming soon</span></span>`}</div><div class="bd"><span class="tag">Business Spotlight of the Week</span>${B.sample?' <span class="sample">sample</span>':''}<h3 id="bizName" style="margin:10px 0 2px">${esc(B.name)}</h3><p class="small mut">${esc(B.category)}</p><p style="font-weight:600;margin-bottom:6px">${esc(B.headline)}</p><p class="small">${esc(B.story)}</p>${B.offer?`<p class="small" style="background:var(--sand);padding:8px 12px;border-radius:8px">${esc(B.offer)}</p>`:''}<dl>${B.address?`<dt>Address</dt><dd>${esc(B.address)}</dd>`:''}${B.hours?`<dt>Hours</dt><dd>${esc(B.hours)}</dd>`:''}${B.phone?`<dt>Phone</dt><dd><a href="tel:${esc(B.phone.replace(/\D/g,''))}">${esc(B.phone)}</a></dd>`:''}${B.website?`<dt>Website</dt><dd><a href="${esc(B.website)}" target="_blank" rel="noopener">Visit site</a></dd>`:''}</dl>${(B.reserve||B.order)?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${B.reserve?`<a class="btn" href="${esc(B.reserve)}" target="_blank" rel="noopener">Reserve a table</a>`:''}${B.order?`<a class="btn ghost" href="${esc(B.order)}" target="_blank" rel="noopener" style="color:var(--teal)">Order online</a>`:''}</div>`:''}${soc?`<div class="soc" style="color:var(--teal)">${soc}</div>`:''}${B.interview?`<a href="#spotlight" style="display:inline-block;margin-top:14px;font-weight:600">Read the owner interview →</a>`:''}${B.sample?'':`<div style="margin-top:12px">${QSLcal.itemShare(((B.interview||{}).qa||[]).some(x=>x.a)?'spotlight':'home','spotlight',B.name,`${B.name}: ${B.headline||'Business Spotlight'}`,{tx:false,sm:true})}</div>`}</div>`;el.dataset.sid='spotlight';})();
 /* ---- tides ---- */
 let TD=window.QSL_TIDES||{predictions:[]};
 const tt=x=>new Date(x.t.replace(' ','T'));
@@ -1608,26 +1692,34 @@ document.querySelectorAll('[data-boq]').forEach(a=>{a.href=BOQ_BASE?BOQ_BASE+(BO
 
 
 /* ---- sports ---- */
-(function(){const S=window.QSL_SPORTS;if(!S)return;let sport='All';
- const sports=['All',...new Set([...S.results,...S.upcoming].map(g=>g.sport))];
- const fd=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
- const ha=g=>g.home===true?'vs.':g.home===false?'at':'vs.';
- const T={nq:['North Quincy Red Raiders','North Quincy High School'],qhs:['Quincy Presidents','Quincy High School'],co:['Quincy / North Quincy','Co-op hockey']};
- function team(k){const R=S.results.filter(g=>g.team===k&&(sport==='All'||g.sport===sport)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
-  const U=S.upcoming.filter(g=>g.team===k&&(sport==='All'||g.sport===sport)&&g.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
-  const recs=(S.records||[]).filter(r=>r.team===k&&(sport==='All'||r.sport===sport));
-  return `<div class="team-hd"><div><h3>${T[k][0]}</h3><small>${T[k][1]}</small></div><div class="recs">${recs.map(r=>`<span>${esc(r.sport)} ${esc(r.rec)}</span>`).join('')}</div></div>`+
-   (R.length?`<ul class="games">${R.map(g=>{const r=g.us>g.them?'W':g.us<g.them?'L':'T';return `<li><span class="wl ${r}" aria-label="${r==='W'?'Win':r==='L'?'Loss':'Tie'}">${r}</span><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)} \u00b7 ${fd(g.date)}</span></span><span class="g-score">${g.us}\u2013${g.them}${g.u?`<a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.src||'Recap')} \u2197</a>`:''}</span></li>`}).join('')}</ul>`:'<p class="empty">No recent results for this sport.</p>')+
-   (U.length?`<div class="up-h">Coming up</div><ul class="games upc">${U.map(g=>`<li><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)}${g.where?' \u00b7 '+esc(g.where):''}</span></span><span class="when">${fd(g.date)}<br>${esc(g.time||'')}<br>${QSLcal.calMenu({title:`${T[k][0]} ${g.sport} ${ha(g)} ${g.opp}`,date:g.date,time:g.time,dur:2,venue:g.where||'',addr:'',city:g.home===true?'Quincy, MA':'',desc:'High school '+g.sport+(g.home===true?' (home game)':g.home===false?' (away game)':''),u:''},{sm:true,label:'Add'})}</span></li>`).join('')}</ul>`:'');}
- function draw(){document.getElementById('spFilter').innerHTML=sports.map(x=>`<button type="button" aria-pressed="${x===sport}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
-  const has=k=>[...S.results,...S.upcoming].some(g=>g.team===k&&(sport==='All'||g.sport===sport));
-  ['nq','qhs'].forEach(k=>{const el=document.getElementById(k==='nq'?'tNQ':'tQHS');el.hidden=!has(k);if(has(k))el.innerHTML=team(k)});
-  document.querySelector('.teams').hidden=!has('nq')&&!has('qhs');
-  document.getElementById('tCO').style.marginTop=document.querySelector('.teams').hidden?'0':'22px';
-  const co=document.getElementById('tCO');const coHas=[...S.results,...S.upcoming].some(g=>g.team==='co'&&(sport==='All'||g.sport===sport));co.hidden=!coHas;if(coHas)co.innerHTML=team('co');}
- document.getElementById('spFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sport=b.dataset.s;draw()}});
- if(S.updated)document.getElementById('spUpd').textContent='Updated '+new Date(S.updated+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
- draw();})();
+(function(){const S=window.QSL_SPORTS;if(!S)return;
+ const LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
+ const F=window.QSL_SPORTSTORY,st=document.getElementById('spStory');
+ if(F&&F.headline&&!(F.sample&&LIVE)){const body=(F.body||[]).filter(Boolean);
+  st.innerHTML=`${F.photo||!LIVE?`<div class="st-ph">${F.photo?`<img src="${esc(F.photo)}" alt="${esc(F.photoAlt||F.headline)}">`:'<span>Game photo goes here</span>'}</div>`:''}${F.photoCredit?`<span class="small mut">Photo: ${esc(F.photoCredit)}</span>`:''}<span class="st-k">${esc(F.kicker||'Sports')}${F.sample?' <span class="sample">sample</span>':''}</span><h2>${esc(F.headline)}</h2><p class="dek">${esc(F.dek||'')}</p><div class="by">${F.byline?`<span>By ${esc(F.byline)}</span>`:''}${F.date?`<span>${esc(F.date)}</span>`:''}${body.length?'<button type="button" class="sp-lk" id="stBtn" aria-expanded="false" aria-controls="stTxt">Read the story</button>':''}${F.sample?'':QSLcal.itemShare('sports','',F.headline,F.headline,{tx:false,sm:true})}</div><div class="st-b" id="stTxt" hidden>${body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+  st.hidden=false;const b=document.getElementById('stBtn'),x=document.getElementById('stTxt');
+  if(b)b.addEventListener('click',()=>{x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));b.textContent=x.hidden?'Read the story':'Close the story'});
+ }else document.getElementById('spLead').classList.add('solo');
+ const D=d=>new Date(d+'T12:00'),fd=d=>D(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ const now=new Date(),today=iso(now),wk=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+6));
+ const ha=g=>g.home===false?'at':'vs.';
+ const T={nq:['North Quincy Red Raiders','North Quincy'],qhs:['Quincy Presidents','Quincy'],co:['Quincy / North Quincy Hockey','Co-op']},EL={nq:'tNQ',qhs:'tQHS',co:'tCO'};
+ const mins=t=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'');return m?(+m[1]%12+(/pm/i.test(m[3])?12:0))*60+ +m[2]:0};
+ const sidOf=(k,g)=>QSLcal.sid([k,g.sport,g.date,g.opp].join(' ')),want=new URLSearchParams(location.search).get('s'),open={};let all=false;
+ function up(){const U=S.upcoming.filter(g=>g.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||mins(a.time)-mins(b.time)),L=all?U:U.slice(0,6),el=document.getElementById('spUp');
+  el.innerHTML=`<div class="hd"><h3 id="spUpH">${L.length&&L[L.length-1].date<=wk?'This week\u2019s games':'Coming up'}</h3>${U.length>6?`<button type="button" class="sp-lk" id="upAll" aria-expanded="${all}">${all?'Show fewer':'Full schedule'}</button>`:''}</div>`+
+  (L.length?`<ul>${L.map(g=>`<li><span class="d">${D(g.date).toLocaleDateString('en-US',{weekday:'short'})}<b>${D(g.date).getDate()}</b></span><span class="m"><span class="t ${esc(g.team)}">${T[g.team][1]}</span><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)}${g.where?' \u00b7 '+esc(g.where.replace(/, Quincy$/,'')):''}</span></span><span class="w">${esc(g.time||'Time TBA')}${QSLcal.calMenu({title:`${T[g.team][0]} ${g.sport} ${ha(g)} ${g.opp}`,date:g.date,time:g.time,dur:2,venue:g.where||'',addr:'',city:g.home===true?'Quincy, MA':'',desc:'High school '+g.sport+(g.home===true?' (home game)':g.home===false?' (away game)':''),u:''},{sm:true,label:'Add'})}</span></li>`).join('')}</ul>`:'<p class="empty" style="padding:12px 0 0">No games on the schedule right now.</p>');
+  const b=document.getElementById('upAll');if(b)b.addEventListener('click',()=>{all=!all;up();document.getElementById('upAll').focus()})}
+ function team(k){const el=document.getElementById(EL[k]),R=S.results.filter(g=>g.team===k).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  const recs=(S.records||[]).filter(r=>r.team===k);el.hidden=!R.length&&!recs.length;if(el.hidden)return;
+  if(open[k]===undefined)open[k]=!!want&&R.findIndex(g=>sidOf(k,g)===want)>2;const L=open[k]?R:R.slice(0,3);
+  el.innerHTML=`<div class="team-hd"><h3>${T[k][0]}</h3><div class="recs">${recs.map(r=>`<span>${esc(r.sport)} ${esc(r.rec)}</span>`).join('')}</div></div>`+
+   (L.length?`<ul class="games">${L.map(g=>{const r=g.us>g.them?'W':g.us<g.them?'L':'T',sc=`${T[k][0]} ${g.us}, ${g.opp} ${g.them}`,si=sidOf(k,g);return `<li data-sid="${si}"><span class="wl ${r}" aria-label="${r==='W'?'Win':r==='L'?'Loss':'Tie'}">${r}</span><span class="g-main"><b>${ha(g)} ${esc(g.opp)}</b><span>${esc(g.sport)} \u00b7 ${fd(g.date)}</span></span><span class="g-score">${g.us}\u2013${g.them}${g.u?`<a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.src||'Recap')} \u2197</a>`:''}${QSLcal.itemShare('sports',si,sc,`${sc} \u00b7 ${g.sport}, ${fd(g.date)}`)}</span></li>`}).join('')}</ul>`:'<p class="empty">No recent results.</p>')+
+   (R.length>3?`<div class="more"><button type="button" class="sp-lk" aria-expanded="${open[k]}">${open[k]?'Show fewer':'All recent results'}</button></div>`:'');
+  const b=el.querySelector('.more button');if(b)b.addEventListener('click',()=>{open[k]=!open[k];team(k);el.querySelector('.more button').focus()})}
+ if(S.updated)document.getElementById('spUpd').textContent='Updated '+D(S.updated).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ up();['nq','qhs','co'].forEach(team);})();
 
 
 /* ---- events ---- */
@@ -1684,6 +1776,7 @@ document.querySelectorAll('[data-boq]').forEach(a=>{a.href=BOQ_BASE?BOQ_BASE+(BO
 /* ---- ad slots ---- */
 const adWhere={"weather":"Every page (header)","home":"Home","feature":"Feature article","spotlight":"Spotlight interview","news":"News","guides":"Guides","events":"Events","sports":"Sports","magazine":"Magazine","contests":"Contests","local":"Tides & Real Estate","citizen":"Citizen Spotlight"};
 function adHTML(id){const a=ADS[id];if(!a)return'';const S=a.sponsor;
+ if(S&&S.name&&S.banner)return `<div class="ad pic"${S.width?` style="width:100%;max-width:${+S.width}px;margin:0 auto;align-self:center"`:''}><a href="${esc(S.url||'#')}"${/^https?:/.test(S.url||'')?' target="_blank"':''} rel="noopener sponsored" data-sponsor="${esc(S.name)}"><picture>${S.bannerPhone?`<source media="(max-width:640px)" srcset="${esc(S.bannerPhone)}">`:''}<img src="${esc(S.banner)}" alt="${esc(S.alt||S.name)}"></picture></a><span>Sponsored</span></div>`;
  if(S&&S.name)return `<a class="ad filled" href="${esc(S.url||'#')}" target="_blank" rel="noopener sponsored"><span class="tag-ad">Sponsored</span>${S.img?`<img src="${esc(S.img)}" alt="${esc(S.name)}">`:''}<span style="flex:1;min-width:200px"><b>${esc(S.name)}</b><span class="l">${esc(S.line||'')}</span></span><span class="btn">${esc(S.cta||'Learn more')}</span></a>`;
  return `<span class="tag-ad">Advertisement</span><span><b>Your ad here</b><small>${esc(a.label)} \u00b7 ${esc(a.size)}</small></span><a href="#advertise">Advertise with us \u2192</a>`}
 function fillAd(el){const id=el.dataset.ad;const a=ADS[id];if(!a){el.hidden=true;return}
@@ -1716,7 +1809,7 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
  document.getElementById('ftHero').innerHTML=F.photo?`<img src="${esc(F.photo)}" alt="${esc(F.photoAlt||F.headline)}">`:'';
  const part=b=>typeof b==='string'?`<p${F.sample&&b.startsWith('Sample article')?' class="note"':''}>${esc(b)}</p>`:b.h?`<h3>${esc(b.h)}</h3>`:b.quote?`<blockquote>${esc(b.quote)}${b.by?`<cite>\u2014 ${esc(b.by)}</cite>`:''}</blockquote>`:b.img?`<figure><img src="${esc(b.img)}" alt="${esc(b.alt||'')}">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:'';
  document.getElementById('ftBody').innerHTML=`${F.photoCredit?`<div class="ft-cr">Photo: ${esc(F.photoCredit)}</div>`:''}<span class="k">${esc(F.kicker||'Feature')}</span><h1>${esc(F.headline)}</h1><p class="dek">${esc(F.dek||'')}</p>
-  <div class="by">${F.byline?`<span>By <b>${esc(F.byline)}</b></span>`:''}${F.date?`<span>${esc(F.date)}</span>`:''}${F.readTime?`<span>${esc(F.readTime)}</span>`:''}</div>
+  <div class="by">${F.byline?`<span>By <b>${esc(F.byline)}</b></span>`:''}${F.date?`<span>${esc(F.date)}</span>`:''}${F.readTime?`<span>${esc(F.readTime)}</span>`:''}${F.sample?'':QSLcal.itemShare('feature','',F.headline,F.headline+' \u2014 '+(F.dek||''),{tx:false,sm:true})}</div>
   <div class="ft-body">${(F.body||[]).map(part).join('')}</div><p style="margin-top:26px"><a href="#">\u2190 Back to Today</a></p>`;})();
 
 /* ---- citizen spotlight (home card + Q&A page) ---- */
@@ -1730,7 +1823,7 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
  document.getElementById('czHero').innerHTML=`<div><span class="k">Citizen Spotlight${C.month?' \u00b7 '+esc(C.month):''}</span><h2>${esc(C.headline||C.name)}</h2><p>${esc(C.teaser||'')}</p><p class="small" style="font-size:15px;color:#a9c3dc">A conversation with ${esc(C.name)}${C.neighborhood?', '+esc(C.neighborhood):''}</p></div>`;
  document.getElementById('czSide').innerHTML=`<div class="owner"><div class="op">${C.photo?`<img src="${esc(C.photo)}" alt="${esc(C.photoAlt||C.name)}">`:`<span><b style="display:block;font:700 18px Lora,serif;color:var(--ink)">Portrait</b>Photo goes here<br><small>4:5, at least 800 px wide</small></span>`}</div><div class="on"><b>${esc(C.name)}</b><span class="small mut">${esc(C.title||'')}</span></div></div>`;
  const ans=a=>a?`<dd>${esc(a)}</dd>`:`<dd class="pending">Answer coming soon.</dd>`;
- document.getElementById('czBody').innerHTML=`${C.sample?'<span class="ivstat">Sample spotlight</span>':''}<p class="iv-intro">${esc(C.intro||'')}</p>
+ document.getElementById('czBody').innerHTML=`${C.sample?'<span class="ivstat">Sample spotlight</span>':''}<p class="iv-intro">${esc(C.intro||'')}</p>${C.sample?'':`<p>${QSLcal.itemShare('citizen','',C.headline||C.name,'Citizen Spotlight: '+C.name,{tx:false,sm:true})}</p>`}
   ${(C.qa||[]).map(x=>`<dl class="qa"><dt>${esc(x.q)}</dt>${ans(x.a)}</dl>`).join('')}
   ${C.quick&&C.quick.length?`<h3 style="margin-top:34px">Quick takes</h3><div class="quick">${C.quick.map(x=>`<div><span>${esc(x.q)}</span><b>${x.a?esc(x.a):'<i style="font-weight:400;color:var(--mut)">Coming soon</i>'}</b></div>`).join('')}</div>`:''}
   <p style="margin-top:30px"><a href="#">\u2190 Back to Today</a></p>`;
@@ -1855,6 +1948,42 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
  q.addEventListener('input',run);
  addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!dlg.open){e.preventDefault();open()}});})();
 
+/* ---- Free Jacks box (Sports page), from freejacks.js ---- */
+(function(){const F=window.QSL_FREEJACKS,el=document.getElementById('fjBox');if(!F||!el)return;
+ const n=new Date(),T=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+ const L=(F.home||[]).filter(g=>g.date>=T).sort((a,b)=>a.date.localeCompare(b.date));if(!L.length)return;
+ const fd=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o),g=L[0],first=(F.home||[]).every(x=>x.date>=T);
+ const ttl=x=>'Free Jacks '+(/^vs/.test(x.title)?x.title:'\u2014 '+x.title);
+ el.innerHTML=`<div><span class="k">Pro rugby in Quincy</span><h3 id="fjH">New England Free Jacks</h3><p class="mut" style="margin:0">${esc(F.intro)}${first?' The season starts in '+fd(g.date,{month:'long'})+'.':''}</p>
+  <div class="nx"><span class="small mut">Next home date</span><b>${esc(g.title)}</b><span class="small">${fd(g.date,{weekday:'long',month:'long',day:'numeric'})} \u00b7 ${esc(g.time||'Time to be announced')}${g.note?' \u00b7 '+esc(g.note):''}</span>
+  <div class="a">${QSLcal.calMenu({title:ttl(g),date:g.date,time:g.time||'',dur:2,venue:'Veterans Memorial Stadium',addr:'',city:'Quincy, MA',desc:'New England Free Jacks home date.'+(g.time?'':' Start time to be announced.'),u:F.url},{sm:true})}<a href="${esc(F.url)}" target="_blank" rel="noopener">Team schedule \u2197</a></div></div></div>
+  ${L.length>1?`<details><summary>More home dates (${L.length-1})</summary><ul>${L.slice(1).map(x=>`<li><time datetime="${x.date}">${fd(x.date,{weekday:'short',month:'short',day:'numeric'})}</time><span>${esc(x.title)}${x.time?' \u00b7 '+esc(x.time):''}</span></li>`).join('')}</ul></details>`:''}`;el.hidden=false})();
+
+/* ---- Neighbor News: approved items from neighbors.js + submission form (Netlify Forms) ---- */
+(function(){
+ const LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
+ const box=document.getElementById('nnBox'),list=document.getElementById('nnList');
+ const items=((window.QSL_NEIGHBORS||{}).items||[]).filter(x=>x&&x.headline&&!(x.sample&&LIVE)).slice(0,4);
+ if(box&&items.length){list.innerHTML=items.map(x=>`<article class="card nn-i">${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.photoAlt||'')}" loading="lazy">`:''}<span class="k">${esc(x.type||'Good news')}${x.sample?' <span class="sample">sample</span>':''}</span><h4>${esc(x.headline)}</h4><p>${esc(x.text||'')}</p><span class="w">${[x.names,x.hood,x.date].filter(Boolean).map(esc).join(' \u00b7 ')}</span></article>`).join('');box.hidden=false}
+ const d=document.getElementById('nbDlg'),f=document.getElementById('nbForm'),m=document.getElementById('nbMsg');if(!d||!f)return;
+ const open=e=>{e.preventDefault();m.textContent='';if(d.showModal)d.showModal();else d.setAttribute('open','')};
+ ['nbBtn','nnMore'].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener('click',open)});
+ document.getElementById('nbX').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ f.addEventListener('submit',async e=>{e.preventDefault();const g=n=>f.elements[n];if(g('bot-field').value)return;
+  const file=g('photo').files[0];
+  if(!g('news').value.trim()){m.textContent='Please tell us your news.';g('news').focus();return}
+  if(!g('neighborhood').value.trim()){m.textContent='Please add your neighborhood.';g('neighborhood').focus();return}
+  if(file&&file.size>8e6){m.textContent='That photo is over 8 MB. Please send a smaller copy.';return}
+  if(!g('name').value.trim()){m.textContent='Please add your name.';g('name').focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email').value.trim())){m.textContent='Please enter a valid email.';g('email').focus();return}
+  if(!g('permission').checked){m.textContent='Please confirm that everyone has agreed to this.';return}
+  if(!LIVE){m.textContent='Thanks! (Preview only \u2014 on the live site your news is sent to the editor.)';f.reset();return}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending\u2026';
+  try{const r=await fetch('/',{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;m.textContent='Thanks! We\u2019ll be in touch if we use it.';f.reset()}
+  catch(_){m.textContent='Sorry, that didn\u2019t go through. You can also email it to quincyshoresliving.bvm@gmail.com.'}
+  btn.disabled=false});})();
+
 /* ---- photo submissions (Netlify Forms, with upload) ---- */
 (function(){const d=document.getElementById('phDlg'),f=document.getElementById('phForm'),m=document.getElementById('phMsg'),b=document.getElementById('phBtn');if(!d||!f||!b)return;
  const LIVE=!/claude|anthropic|localhost|^$/.test(location.hostname)&&location.protocol.startsWith('http');
@@ -1921,13 +2050,19 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
  const count=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}};
  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
   const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
-  if(a.matches('[rel~=sponsored]')){const n=(a.querySelector('b')||a).textContent.trim();count('click/ad/'+slug(n),'Ad: '+n);return}
+  if(a.matches('[rel~=sponsored]')){const n=a.dataset.sponsor||(a.querySelector('b')||a).textContent.trim();count('click/ad/'+slug(n),'Ad: '+n);return}
   if(a.closest('.ev-feat')){const h=a.closest('.ev-feat').querySelector('h3');count('click/featured-event/'+slug(h&&h.textContent),'Featured event');return}
   if(a.closest('#bizCard')){count('click/spotlight/'+slug(a.textContent),'Spotlight link');return}
   if(a.closest('.s3c')){count('click/3-on-the-shore/'+slug(a.textContent),'3 on the Shore link')}
  },true);})();
 
 /* ---- link to one event: ?ev=<id>#events scrolls to it and highlights it ---- */
+/* shared items: ?s=<item> opens its page (from the #hash) and highlights it */
+(function(){const id=new URLSearchParams(location.search).get('s');if(!id)return;
+ const go=()=>{const el=[...document.querySelectorAll('.view.on [data-sid]')].find(x=>x.dataset.sid===id);if(!el)return;
+  const hd=document.querySelector('header');const y=el.getBoundingClientRect().top+scrollY-((hd?hd.offsetHeight:0)+24);
+  scrollTo({top:Math.max(0,y),behavior:'instant'});el.classList.add('shl');setTimeout(()=>el.classList.remove('shl'),5000)};
+ if(document.readyState==='complete')setTimeout(go,150);else addEventListener('load',()=>setTimeout(go,150))})();
 (function(){const id=new URLSearchParams(location.search).get('ev');if(!id)return;
  if(location.hash!=='#events'){location.hash='#events'}
  setTimeout(()=>{const el=document.querySelector('.ev[data-slug="'+CSS.escape(id)+'"]');if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),4000)},120);})();
@@ -1937,7 +2072,7 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
  document.getElementById('moreBtn').addEventListener('click',()=>{if(m.showModal)m.showModal();else m.setAttribute('open','')});
  document.getElementById('moreX').addEventListener('click',()=>m.close());
  m.addEventListener('click',e=>{if(e.target===m)m.close();const a=e.target.closest('a');if(a){m.close();if(a.id==='moreSearch'){e.preventDefault();window.qslSearch&&window.qslSearch()}}});
- const main=['home','news','events','sports'],mark=()=>{const h=location.hash.slice(1)||'home';const v=['shore','city','dining','passport'].includes(h)?'guides':h;document.querySelectorAll('#botnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&!main.includes(v))))};
+ const main=['home','news','events','sports'],mark=()=>{const h=location.hash.slice(1)||'home';const v=['shore','city','dining','passport','rewards'].includes(h)?'guides':h;document.querySelectorAll('#botnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&!main.includes(v))))};
  addEventListener('hashchange',mark);mark();})();
 })();
 </script>
@@ -2111,6 +2246,15 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 .pp-rw-fine{font-size:11.5px;opacity:.7;margin:6px 0 0}
 .pp-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font:600 15px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
 @media(min-width:761px){.pp-toast{bottom:28px}}
+.pp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.pp-tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:var(--sand);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.pp-tabs a[aria-current]{background:var(--navy);color:#fff}
+.pp-rq{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px;display:grid;gap:5px}
+.pp-rq b{font-weight:600}
+.pp-smp{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--teal);font:600 15px Inter,sans-serif;cursor:pointer;margin-top:auto}
+.pp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin:28px 0 8px}
+.pp-two ol,.pp-two ul{margin:0;padding-left:22px;display:grid;gap:9px;font-size:15.5px}
+.pp-rw-smp{display:inline-block;margin-top:16px;border:3px solid #f3a47c;color:#f3a47c;border-radius:10px;padding:5px 16px;font:800 20px Inter,sans-serif;letter-spacing:.08em}
 </style>
 <script>
 (function(){
@@ -2154,6 +2298,27 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
   if(newL)return 'Stamped! You’re now a'+(/^[AEIOU]/.test(newL.name)?'n ':' ')+newL.name+'. Your reward is ready.';
   var nx=nextLevel(after);return 'Stamped at '+name+'! '+after+' of '+P.stops.length+(nx?' · '+(nx.need-after)+' more for '+nx.name:'')+'.'}
 
+ // Rewards page (#rewards): what each level earns, what it takes to use it, and a sample of the reward screen
+ function rewardsPage(n,R,L,anySample){
+  var cum=0,h='<h3 class="pp-h">What you can earn</h3>';
+  if(anySample)h+='<p class="sample" style="margin:0 0 14px">Sample rewards shown. Final rewards will be posted when the passport opens.</p>';
+  h+='<div class="pp-lvls">'+L.map(function(l,i){cum+=(+l.entries||0);var got=n>=l.need,x=R[l.id],ready=got&&x&&!x.used&&!expired();
+   return '<article class="pp-lv'+(ready?' pp-lv-ready':'')+'"><div class="pp-lv-top"><span class="pp-lv-badge" aria-hidden="true">'+['🧭','🏠','🏆','⭐','🌊'][i%5]+'</span><div><h4>'+esc(l.name)+'</h4><div class="meta">'+(l.stamps==='all'?'All '+l.need+' stamps':l.need+' stamps')+'</div></div></div>'+
+    '<p class="pp-lv-rw">'+esc(l.reward)+'</p><ul class="pp-rq">'+(l.req?'<li><b>To use it:</b> '+esc(l.req)+'</li>':'')+(useBy()?'<li><b>Use by:</b> '+esc(nice(useBy()))+'</li>':'')+'<li><b>Grand prize chances so far:</b> '+cum+'</li></ul>'+
+    (ready?'<button type="button" class="pp-lv-btn" data-rew="'+esc(l.id)+'">Show my reward</button>':x&&x.used?'<div class="pp-lv-st">✓ Reward used '+esc(nice(x.used))+'</div>':'<button type="button" class="pp-smp" data-smp="'+esc(l.id)+'">See a sample reward</button>')+'</article>'}).join('')+'</div>'+
+   '<p style="margin:0 0 4px;font-size:15.5px">You keep the reward from every level you reach.</p>'+
+   (P.prize?'<div class="pp-prize" style="margin-top:16px"><span class="ic" aria-hidden="true">🎁</span><div><b>Grand prize:</b> '+esc(P.prize)+'.</div></div>':'')+
+   '<div class="pp-two"><section><h3 class="pp-h">How to use a reward</h3><ol><li>Collect enough stamps to reach a level. Your reward appears on your passport.</li><li>At any participating stop, open it <b>before you pay</b> and show the screen at the counter.</li><li>Staff type the passport PIN on your phone to mark it used.</li><li>They take the reward off your purchase. Each reward works once.</li></ol></section>'+
+   ((P.rewardRules||[]).length?'<section><h3 class="pp-h">The rules</h3><ul>'+P.rewardRules.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></section>':'')+'</div>'+
+   '<p style="margin:20px 0 0"><a href="#passport" style="font-weight:600">'+(n?'Back to my passport':'Start collecting stamps')+'</a></p>';
+  return h}
+ function sampleDlg(id){var l=levels().filter(function(x){return x.id===id})[0];if(!l)return;
+  var d=document.getElementById('ppSmp');if(!d){d=document.createElement('dialog');d.id='ppSmp';d.setAttribute('aria-label','Sample reward');d.style.cssText='border:0;padding:0;border-radius:20px;width:min(420px,calc(100vw - 24px));background:transparent';document.body.appendChild(d);
+   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.pp-rw-x'))d.close()})}
+  d.innerHTML='<div class="pp-rw"><button type="button" class="pp-rw-x" aria-label="Close">✕</button><div class="pp-rw-k">Quincy Shores Living · '+esc(P.title)+'</div><div class="pp-rw-lv">'+esc(l.name)+' reward</div><p class="pp-rw-what">'+esc(l.reward)+'</p><div class="pp-rw-code">'+esc(l.id.slice(0,3).toUpperCase())+'-00000</div>'+(l.req?'<div class="pp-rw-dates">'+esc(l.req)+(useBy()?' · Use by '+esc(nice(useBy())):'')+'</div>':'')+'<div><span class="pp-rw-smp">SAMPLE</span></div><p class="pp-rw-dates">This is what you’ll show at the counter. Your real reward will have its own code.</p></div>';
+  if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-smp]');if(b)sampleDlg(b.dataset.smp)});
+
  function render(){
   var root=document.getElementById('ppRoot');if(!root)return;
   var s=stamps(),n=count(),total=P.stops.length,R=syncRewards(),L=levels(),top=topLevel(n),nx=nextLevel(n),
@@ -2165,6 +2330,9 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
    '<div class="pp-side"><div class="pp-prog" aria-live="polite"><b>'+n+' of '+total+'</b><span>'+(top?'Level: '+esc(top.name)+' · ':'')+'stamps</span><div class="pp-bar"><i style="width:'+Math.min(100,Math.round(n/total*100))+'%"></i>'+ticks+'</div>'+
    '<span class="pp-next">'+(nx?(nx.need-n)+' more for '+esc(nx.name):'Every stop visited. You’re a '+esc(top?top.name:'')+'!')+'</span></div>'+
    (closed()?'':'<button type="button" class="pp-scanbtn" id="ppScanBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg>Scan QR code</button>')+'</div></div>';
+  var rwTab=window.qslPpTab==='rewards';
+  h+='<nav class="pp-tabs" aria-label="Passport pages"><a href="#passport"'+(rwTab?'':' aria-current="page"')+'>My passport</a><a href="#rewards"'+(rwTab?' aria-current="page"':'')+'>Rewards</a></nav>';
+  if(rwTab){root.innerHTML=h+rewardsPage(n,R,L,anySample);return}
   // levels
   var cum=0;
   h+='<h3 class="pp-h">Award levels</h3><div class="pp-lvls">'+L.map(function(l,i){cum+=(+l.entries||0);var got=n>=l.need,r=R[l.id],st=!got?'lock':r&&r.used?'used':expired()?'exp':'ready';
@@ -2202,7 +2370,7 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
    }
   }
   if(P.rules&&P.rules.length)h+='<div class="pp-rules"><b>How it works</b><ul>'+P.rules.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul></div>';
-  if(P.rewardRules&&P.rewardRules.length)h+='<div class="pp-rules"><b>Using your rewards</b><ul>'+P.rewardRules.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul></div>';
+  h+='<p style="margin:16px 0 0"><a href="#rewards" style="font-weight:600">See every reward and how to use it</a></p>';
   if(admin)h+='<div class="pp-admin"><b>Passport admin helper</b> (only shows with ?passport-admin=1)<p style="margin:6px 0">Pick a stop and type its code word to get the hash for passport.js and the stamp link to turn into a QR code for the counter sign.</p>'+
    '<select id="ppAId">'+P.stops.map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.id)+' · '+esc(x.name)+'</option>'}).join('')+'</select> <input id="ppAW" placeholder="Code word"> <button type="button" id="ppAGo" class="btn">Make hash &amp; link</button><div id="ppAOut"></div>'+
    '<p style="margin:14px 0 6px"><b>Staff PIN</b>: type a new PIN for counter staff to get the line for passport.js.</p><input id="ppAPin" inputmode="numeric" placeholder="New staff PIN"> <button type="button" id="ppAPinGo" class="btn">Make PIN hash</button><div id="ppAPinOut"></div>'+
