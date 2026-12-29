@@ -8,7 +8,7 @@ window.QSL_ADS={
  "home-rect":{label:"Home page box",size:"Medium rectangle · 300×250",sponsor:{name:"SAH Design, LLC",alt:"SAH Design, LLC: architecture, design, drafting and existing conditions. Design services from conceptual to construction documents. (508) 988-0358, sahdesignllc@gmail.com.",url:"mailto:sahdesignllc@gmail.com",banner:"photos/ad-sah-design.png",width:300}},
  "home-midbanner":{label:"Home page bottom banner",size:"Full-width banner · 970×120",sponsor:{name:"WJ Plumbing Co",alt:"WJ Plumbing Co: 24-hour emergency plumbing services. Request your free estimate today, 508-507-8946. MA Lic 32391, LSRC Lic# LR000781.",url:"https://www.wjplumbingco.com/",banner:"photos/ad-wj-plumbing.png",bannerPhone:"photos/ad-wj-plumbing-phone.png"}},
  "home-weekend":{label:"This weekend in Quincy sponsor",size:"Presented-by line in the weekend box on the Today page",sponsor:null},
- "news-infeed":{label:"News in-feed",size:"Native card between stories",sponsor:null},
+ "news-infeed":{label:"News in-feed",size:"Native card between stories",sponsor:{name:"Handyman on Wheels",alt:"Handyman on Wheels, South Shore, MA: the South Shore's trusted handyman. Licensed and insured home repair and maintenance, repairs, installs and small jobs, Quincy to Plymouth. Call or text (774) 719-4398, handymanonwheels.co.",url:"https://handymanonwheels.co/",banner:"photos/ad-handyman-on-wheels.png"}},
  "news-bottom":{label:"News page banner",size:"Full-width banner · 970×120",sponsor:null},
  "guides-box":{label:"Guides page box",size:"Medium rectangle · 300×250",sponsor:null},
  "guides-eat":{label:"Where to Eat & Drink sponsor",size:"Category banner",sponsor:null},
