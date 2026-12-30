@@ -2,7 +2,7 @@
    date "YYYY-MM-DD", time "3:00 PM" or "" (all day), end optional, cost "Free" etc., u = organizer/listing page, featured:true for paid placement */
 window.QSL_EVENTS={
 updated:"2026-12-30",
-featured:{sample:true,title:"Winter Wine Dinner",venue:"Your restaurant here",date:"2027-01-15",time:"7:00 PM",blurb:"Featured events appear here at the top of the calendar and on the home page. Ask about this spot.",u:"#advertise"},
+featured:{title:"Truffle Dinner with Chef Samuel Sardelli",venue:"Masons Steakhouse",addr:"1170 Hancock St",date:"2027-01-10",time:"6:00 PM",cost:"$135 per person, plus tax and gratuity",blurb:"Four courses built around fresh winter truffles from northern Italy. $135 per person plus tax and gratuity; optional wine pairing, $80.",u:"https://www.masonssteakhouse.com/holidays-and-public-events/"},
 items:[
  {title:"Girls hockey: Whitman-Hanson/Silver Lake at Quincy/North Quincy",date:"2026-12-30",time:"4:00 PM",venue:"Quincy Youth Arena",addr:"60 Murphy Memorial Dr",cat:"Sports & Outdoors",cost:"",desc:"A late-afternoon home game for the co-op girls during vacation week.",u:"https://masshshockey.com/girls/schedule",src:"Mass High School Hockey"},
  {title:"Girls basketball: Medfield at North Quincy",date:"2026-12-30",time:"5:00 PM",venue:"North Quincy High School",addr:"316 Hancock St",cat:"Sports & Outdoors",cost:"",desc:"Catch the Red Raiders girls at home before the new year.",u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/basketball/girls/schedule/",src:"MaxPreps"},
