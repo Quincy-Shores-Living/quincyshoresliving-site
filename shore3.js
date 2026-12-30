@@ -8,7 +8,7 @@ picks:[
   special:"Half-price oysters",when:"Saturday and Sunday, noon–5 PM",
   blurb:"A Latin-inspired spot on Hancock Street that opens at noon on weekends.",
   address:"1440 Hancock St, Quincy, MA 02169",phone:"(617) 302-2582",website:"https://www.pearlandlime.com/",reserve:"https://www.opentable.com/r/pearl-and-lime-reservations-quincy",order:"https://www.toasttab.com/pearlandlime",
-  photo:"",photoAlt:"",social:{instagram:"https://www.instagram.com/pearlandlime",facebook:"https://www.facebook.com/pearlandlime",tiktok:""}},
+  photo:"photos/pearl-and-lime-oysters.jpg",photoAlt:"A dozen oysters on ice with lemon wedges and two sauces",social:{instagram:"https://www.instagram.com/pearlandlime",facebook:"https://www.facebook.com/pearlandlime",tiktok:""}},
  {name:"Off the Hook Bar & Grill",category:"Bar & grill",hood:"Houghs Neck",
   special:"$5 double burger",when:"Sunday, 4–9 PM. Dine-in only, with any beverage purchase",
   blurb:"A Houghs Neck neighborhood spot with live music on weekends and a Sunday reggae brunch.",
