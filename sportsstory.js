@@ -1,6 +1,6 @@
 /* Lead story at the top of the Sports page. Michael edits this file; change it about once a week.
    photo: a wide photo in photos/ (at least 1200 px), used with permission. body: one entry per paragraph; opens with "Read the story".
-   sample:true shows in the preview only. Set sample:false once the story is real and has been checked. */
+   While sample is true the page leads with the latest final score instead. Set sample:false once the story is real and has been checked. */
 window.QSL_SPORTSTORY={
 sample:true,
 kicker:"North Quincy boys basketball",
