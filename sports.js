@@ -1,14 +1,14 @@
 /* High school sports: recent results + upcoming games for North Quincy (Red Raiders) and Quincy (Presidents).
    team: "nq" | "qhs" | "co" (Quincy/North Quincy co-op). Scores are ours-theirs from that team's view. Updated daily. */
 window.QSL_SPORTS={
-updated:"2026-12-29",
+updated:"2026-12-30",
 records:[
  {team:"nq",sport:"Girls Basketball",rec:"3-2"},
  {team:"nq",sport:"Boys Basketball",rec:"3-0"},
  {team:"qhs",sport:"Boys Basketball",rec:"4-1"},
  {team:"qhs",sport:"Girls Basketball",rec:"3-2"},
  {team:"co",sport:"Boys Hockey",rec:"3-3"},
- {team:"co",sport:"Girls Hockey",rec:"1-3-1"}
+ {team:"co",sport:"Girls Hockey",rec:"1-3-2"}
 ],
 results:[
  {team:"co",sport:"Boys Hockey",date:"2026-12-28",opp:"Stoneham",home:true,us:7,them:1,u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/ice-hockey/schedule/",src:"MaxPreps"},
@@ -37,9 +37,8 @@ results:[
  {team:"nq",sport:"Boys Basketball",date:"2026-12-11",opp:"Medford",home:true,us:66,them:39,u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/basketball/",src:"MaxPreps"}
 ],
 upcoming:[
- {team:"nq",sport:"Boys Basketball",date:"2026-12-29",time:"6:30 PM",opp:"Marshfield",home:true,where:"North Quincy High School, Quincy"},
  {team:"co",sport:"Girls Hockey",date:"2026-12-30",time:"4:00 PM",opp:"Whitman-Hanson/Silver Lake",home:true,where:"Quincy Youth Arena, Quincy"},
- {team:"qhs",sport:"Boys Basketball",date:"2026-12-30",time:"4:30 PM",opp:"Barnstable",home:false,where:""},
+ {team:"qhs",sport:"Boys Basketball",date:"2026-12-30",time:"4:30 PM",opp:"Barnstable",home:false,where:"Barnstable High School, Hyannis"},
  {team:"nq",sport:"Girls Basketball",date:"2026-12-30",time:"5:00 PM",opp:"Medfield",home:true,where:"North Quincy High School, Quincy"},
  {team:"co",sport:"Boys Hockey",date:"2026-12-31",time:"12:00 PM",opp:"Stoughton",home:true,where:"Quincy Youth Arena, Quincy"},
  {team:"co",sport:"Girls Hockey",date:"2027-01-02",time:"10:00 AM",opp:"Plymouth",home:false,where:"Armstrong Arena, Plymouth"},
@@ -49,6 +48,7 @@ upcoming:[
  {team:"qhs",sport:"Boys Basketball",date:"2027-01-05",time:"6:30 PM",opp:"Plymouth South",home:true,where:"Quincy High School, Quincy"},
  {team:"nq",sport:"Boys Basketball",date:"2027-01-05",time:"6:30 PM",opp:"Hanover",home:false,where:""},
  {team:"nq",sport:"Girls Basketball",date:"2027-01-05",time:"6:30 PM",opp:"Hanover",home:true,where:"North Quincy High School, Quincy"},
- {team:"qhs",sport:"Girls Basketball",date:"2027-01-05",time:"5:00 PM",opp:"Plymouth South",home:false,where:""}
+ {team:"qhs",sport:"Girls Basketball",date:"2027-01-05",time:"5:00 PM",opp:"Plymouth South",home:false,where:""},
+ {team:"co",sport:"Girls Hockey",date:"2027-01-06",time:"7:50 PM",opp:"Norwell/Scituate/Abington",home:false,where:"Hobomock Arena, Pembroke"}
 ]
 };
