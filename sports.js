@@ -1,18 +1,21 @@
 /* High school sports: recent results + upcoming games for North Quincy (Red Raiders) and Quincy (Presidents).
    team: "nq" | "qhs" | "co" (Quincy/North Quincy co-op). Scores are ours-theirs from that team's view. Updated daily. */
 window.QSL_SPORTS={
-updated:"2026-12-31",
+updated:"2027-01-01",
 records:[
  {team:"nq",sport:"Girls Basketball",rec:"3-3"},
- {team:"nq",sport:"Boys Basketball",rec:"3-0"},
- {team:"qhs",sport:"Boys Basketball",rec:"4-1"},
+ {team:"nq",sport:"Boys Basketball",rec:"4-1"},
+ {team:"qhs",sport:"Boys Basketball",rec:"4-2"},
  {team:"qhs",sport:"Girls Basketball",rec:"3-2"},
  {team:"co",sport:"Boys Hockey",rec:"3-3"},
  {team:"co",sport:"Girls Hockey",rec:"1-3-2"}
 ],
 results:[
+ {team:"qhs",sport:"Boys Basketball",date:"2026-12-30",opp:"Barnstable",home:null,us:55,them:66,u:"https://www.maxpreps.com/news/gWKuErImuk6EIRBLnxCHPA/basketball-recap-quincy-comes-up-short-in-high-profile-game-with-barnstable.htm",src:"MaxPreps"},
+ {team:"co",sport:"Boys Hockey",date:"2026-12-30",opp:"King Philip",home:false,us:5,them:3,u:"https://masshshockey.com/boys/schedule",src:"Mass High School Hockey"},
  {team:"nq",sport:"Girls Basketball",date:"2026-12-30",opp:"Medfield",home:true,us:45,them:51,u:"https://www.maxpreps.com/news/DMrFxX_cWE6iQeVnBTA0QQ/basketball-recap-north-quincy-comes-up-short-against-medfield.htm",src:"MaxPreps"},
  {team:"co",sport:"Girls Hockey",date:"2026-12-30",opp:"Whitman-Hanson/Silver Lake",home:true,us:1,them:5,u:"https://masshshockey.com/games/60114",src:"Mass High School Hockey"},
+ {team:"nq",sport:"Boys Basketball",date:"2026-12-29",opp:"Marshfield",home:true,us:54,them:58,u:"https://www.maxpreps.com/news/svWplRlRU0-KYlzxXm_pAA/basketball-recap-north-quincys-undefeated-season-over-after-five-games.htm",src:"MaxPreps"},
  {team:"co",sport:"Boys Hockey",date:"2026-12-28",opp:"Stoneham",home:true,us:7,them:1,u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/ice-hockey/schedule/",src:"MaxPreps"},
  {team:"co",sport:"Girls Hockey",date:"2026-12-28",opp:"Barnstable",home:true,us:3,them:3,u:"https://masshshockey.com/girls/schedule",src:"Mass High School Hockey"},
  {team:"nq",sport:"Girls Basketball",date:"2026-12-28",opp:"Braintree",home:false,us:35,them:62,u:"https://www.maxpreps.com/news/0tbpnURIbk-t2P-MLQN-Mg/basketball-recap-braintree-skates-past-north-quincy-with-ease.htm",src:"MaxPreps"},
@@ -26,18 +29,14 @@ results:[
  {team:"nq",sport:"Girls Basketball",date:"2026-12-22",opp:"Silver Lake",home:true,us:48,them:33,u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/basketball/girls/schedule/",src:"MaxPreps"},
  {team:"co",sport:"Girls Hockey",date:"2026-12-21",opp:"Pembroke",home:true,us:1,them:4,u:"https://masshshockey.com/games/60060",src:"Mass High School Hockey"},
  {team:"nq",sport:"Girls Basketball",date:"2026-12-19",opp:"Cathedral",home:false,us:55,them:64,u:"https://www.maxpreps.com/news/ikOwDFwwoUSMw6e8KPEtyw/basketball-recap-north-quincys-undefeated-season-over-after-three-games.htm",src:"MaxPreps"},
- {team:"co",sport:"Boys Hockey",date:"2026-12-19",opp:"Scituate",home:false,us:1,them:3,u:"https://x.com/NQRaiders",src:"NQ Athletics"},
  {team:"nq",sport:"Girls Basketball",date:"2026-12-18",opp:"Pembroke",home:true,us:66,them:34,u:"https://www.maxpreps.com/news/sfSUZSWw8E6MI5EyaYW-yA/basketball-recap-north-quincy-skates-past-pembroke-with-ease.htm",src:"MaxPreps"},
  {team:"nq",sport:"Boys Basketball",date:"2026-12-18",opp:"Pembroke",home:false,us:62,them:34,u:"https://x.com/NQRaiders",src:"NQ Athletics"},
  {team:"qhs",sport:"Boys Basketball",date:"2026-12-18",opp:"Hanover",home:true,us:78,them:39,u:"https://www.maxpreps.com/news/xia1d9curkuainW2YIOuWQ/basketball-recap-quincy-skates-past-hanover-with-ease.htm",src:"MaxPreps"},
  {team:"qhs",sport:"Girls Basketball",date:"2026-12-18",opp:"Hanover",home:false,us:43,them:22,u:"https://www.maxpreps.com/news/SU7XklbUeEKGPVTeuYdu8A/basketball-recap-quincy-has-no-trouble-against-hanover.htm",src:"MaxPreps"},
  {team:"qhs",sport:"Girls Basketball",date:"2026-12-17",opp:"Braintree",home:false,us:25,them:52,u:"https://www.maxpreps.com/news/uXc9D1b-MUuJksgJZJPHQw/basketball-recap-tough-loss-for-quincy.htm",src:"MaxPreps"},
- {team:"nq",sport:"Girls Basketball",date:"2026-12-15",opp:"Marshfield",home:false,us:57,them:55,u:"https://www.maxpreps.com/ma/north-quincy/north-quincy-raiders/basketball/girls/",src:"MaxPreps"},
- {team:"qhs",sport:"Boys Basketball",date:"2026-12-15",opp:"Duxbury",home:true,us:73,them:40,u:"https://www.maxpreps.com/news/xia1d9curkuainW2YIOuWQ/basketball-recap-quincy-skates-past-hanover-with-ease.htm",src:"MaxPreps"},
- {team:"qhs",sport:"Girls Basketball",date:"2026-12-15",opp:"Duxbury",home:false,us:53,them:44,u:"https://www.maxpreps.com/news/TIO3MGJXNE2E0qS6K2dWSA/basketball-recap-quincy-takes-care-of-duxbury.htm",src:"MaxPreps"}
+ {team:"qhs",sport:"Boys Basketball",date:"2026-12-15",opp:"Duxbury",home:true,us:73,them:40,u:"https://www.maxpreps.com/news/xia1d9curkuainW2YIOuWQ/basketball-recap-quincy-skates-past-hanover-with-ease.htm",src:"MaxPreps"}
 ],
 upcoming:[
- {team:"co",sport:"Boys Hockey",date:"2026-12-31",time:"12:00 PM",opp:"Stoughton",home:true,where:"Quincy Youth Arena, Quincy"},
  {team:"co",sport:"Girls Hockey",date:"2027-01-02",time:"10:00 AM",opp:"Plymouth",home:false,where:"Armstrong Arena, Plymouth"},
  {team:"nq",sport:"Boys Basketball",date:"2027-01-02",time:"1:30 PM",opp:"O'Bryant",home:true,where:"North Quincy High School, Quincy"},
  {team:"co",sport:"Boys Hockey",date:"2027-01-02",time:"2:30 PM",opp:"Braintree",home:false,where:"Zapustas Arena, Randolph"},
@@ -50,6 +49,8 @@ upcoming:[
  {team:"qhs",sport:"Boys Basketball",date:"2027-01-08",time:"5:30 PM",opp:"North Quincy",home:true,where:"Quincy High School, Quincy"},
  {team:"nq",sport:"Boys Basketball",date:"2027-01-08",time:"5:30 PM",opp:"Quincy",home:false,where:"Quincy High School, Quincy"},
  {team:"qhs",sport:"Girls Basketball",date:"2027-01-08",time:"7:00 PM",opp:"North Quincy",home:true,where:"Quincy High School, Quincy"},
- {team:"nq",sport:"Girls Basketball",date:"2027-01-08",time:"7:00 PM",opp:"Quincy",home:false,where:"Quincy High School, Quincy"}
+ {team:"nq",sport:"Girls Basketball",date:"2027-01-08",time:"7:00 PM",opp:"Quincy",home:false,where:"Quincy High School, Quincy"},
+ {team:"co",sport:"Boys Hockey",date:"2027-01-09",time:"6:00 PM",opp:"Marshfield",home:true,where:""},
+ {team:"co",sport:"Girls Hockey",date:"2027-01-09",time:"8:00 PM",opp:"Hingham",home:true,where:"Quincy Youth Arena, Quincy"}
 ]
 };
