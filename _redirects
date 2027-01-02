@@ -1,0 +1,2 @@
+# NOAA's buoy feed can't be read directly by browsers, so Netlify passes it through for the On the Water page.
+/buoy/44013.txt  https://www.ndbc.noaa.gov/data/realtime2/44013.txt  200

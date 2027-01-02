@@ -216,6 +216,7 @@ nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
       <a href="#events" data-v="events">Events</a>
       <a href="#sports" data-v="sports">Sports</a>
       <a href="#local" data-v="local">Tides &amp; Homes</a>
+      <a href="#water" data-v="water">On the Water</a>
       <a href="#contests" data-v="contests">Contests</a>
       <a href="#magazine" data-v="magazine">Magazine</a>
       <a href="#advertise" data-v="advertise">Advertise</a>
@@ -738,7 +739,7 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
   <div class="tide-top">
     <div>
       <h2>Tides on the Quincy Shore</h2>
-      <p class="mut" style="max-width:64ch">High and low tides for the week ahead, for beach walks, clamming, boating and the harbor walk. Heights are in feet above mean lower low water.</p>
+      <p class="mut" style="max-width:64ch">High and low tides for the week ahead, for beach walks, clamming, boating and the harbor walk. Heights are in feet above mean lower low water. <a href="#water">Surf, wind and fishing</a></p>
       <div id="tideNow" class="tnow"></div>
     </div>
     <aside class="tsq" aria-label="Tides sponsor" id="tsqBox">
@@ -755,6 +756,72 @@ a.feat:hover .ov .go{filter:brightness(1.08)}
     <div class="tdays" id="tideDays"></div>
     <p class="small mut" id="tideSrc" style="margin:14px 0 0"></p>
   </div>
+</div></div>
+</section>
+
+<!-- ON THE WATER (surf and fishing) -->
+<section class="view" id="v-water">
+<style>
+@media(min-width:1101px){header nav{gap:0}header nav a{padding-inline:8px}}
+.ow-hd{background:linear-gradient(135deg,#13294b,#1e7f86);color:#fff}
+.ow-hd h2{margin:0 0 8px}.ow-hd p{max-width:60ch;color:#dbe6f2;margin:0}
+.ow-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ow-jump button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.ow-now{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.ow-now .card{padding:16px 18px}
+.ow-now .k{font-size:14px;font-weight:600;color:var(--mut);display:block}
+.ow-now .n{font:700 30px/1.15 Lora,serif;display:block;margin:4px 0;font-variant-numeric:tabular-nums}
+.ow-now .s{font-size:14px;color:var(--mut);display:block}
+.ow-warn{background:#fdecd2;color:#5a3300;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.ow-warn b{display:block}
+.ow-t{width:100%;border-collapse:collapse;font-size:15px}
+.ow-t th,.ow-t td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.ow-t thead th{border-top:0;font-size:13px;color:var(--mut)}
+.ow-t tbody th{font-weight:600}.ow-t td{font-variant-numeric:tabular-nums}
+.ow-t td small{display:block;color:var(--mut);font-size:13px}
+.ow-two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.ow-op{font-weight:600;color:#2c7a4b}.ow-cl{color:var(--mut)}
+:root[data-theme=dark] .ow-op{color:#7fd0a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ow-op{color:#7fd0a0}}
+#owSurf,#owFish{scroll-margin-top:110px}
+.ow-links{list-style:none;margin:0;padding:0}.ow-links li{padding:10px 0;border-top:1px solid var(--line)}.ow-links li:first-child{border-top:0}
+.ow-links span{display:block;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.ow-now{grid-template-columns:1fr 1fr;gap:10px}.ow-now .card{padding:12px 14px}.ow-now .n{font-size:24px}.ow-fish thead{display:none}.ow-fish tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:10px 0}.ow-fish th,.ow-fish td{border:0;padding:2px 8px 2px 0}.ow-fish tbody th,.ow-fish td:last-child{grid-column:1/-1}}
+</style>
+<div class="band ow-hd"><div class="wrap">
+  <h2>On the Water</h2>
+  <p>Wind, waves, tides and fishing rules for Quincy Bay and the nearby coast, all in one place before you head out.</p>
+  <div class="ow-jump"><button type="button" data-ow="owSurf">Surf</button><button type="button" data-ow="owFish">Fishing</button></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div id="owAlert" aria-live="polite"></div>
+  <h3>Right now</h3>
+  <div class="ow-now" id="owNow"></div>
+  <p class="small mut" id="owSrc" style="margin:12px 0 0"></p>
+  <div class="ow-two" style="margin-top:28px">
+    <div class="card"><h3>Wind on Quincy Bay</h3><div id="owWind"></div></div>
+    <div class="card"><h3>Next tides</h3><div id="owTide"></div><p style="margin:12px 0 0"><a href="#tides">See the seven-day tide chart</a></p></div>
+  </div>
+</div></div>
+<div class="band" id="owSurf" style="background:var(--sand)"><div class="wrap">
+  <h2>Surf</h2>
+  <p class="mut" style="max-width:66ch">Quincy Bay is sheltered by the harbor islands, so it rarely has waves to surf. The closest ocean beach break is Nantasket Beach in Hull, which does best on a northeast swell with wind from the west.</p>
+  <div class="ow-two">
+    <div class="card"><h3>Offshore wave forecast</h3><div id="owWave"></div></div>
+    <div class="card"><h3>Reading the numbers</h3><p>These are open-water heights, a few miles off Nantasket. Waves at the beach can be smaller or larger, depending on swell direction and tide.</p><p>A longer period, 8 seconds or more, usually means cleaner and stronger waves. Short periods usually mean wind chop.</p><p style="margin:0">Nantasket can have rip currents. If you're caught in one, swim parallel to shore until you're out of it.</p></div>
+  </div>
+</div></div>
+<div class="band" id="owFish"><div class="wrap">
+  <h2>Fishing</h2>
+  <p class="mut" style="max-width:66ch" id="owRuleNote"></p>
+  <div class="card"><table class="ow-t ow-fish"><thead><tr><th scope="col">Fish</th><th scope="col">Today</th><th scope="col">Size</th><th scope="col">Season and daily limit</th></tr></thead><tbody id="owRules"></tbody></table></div>
+  <div class="ow-two" style="margin-top:24px">
+    <div class="card"><h3>Before you go</h3><p><b>Permit:</b> Anglers 16 and older need a Massachusetts saltwater permit. It costs $10 for ages 16 to 59 and is free from 60 up. Permits expire every December 31. Some exemptions apply, including for passengers on permitted charter boats.</p><p style="margin:0"><b>Eating your catch:</b> The state says children under 12, and anyone who is pregnant, nursing or may become pregnant, should not eat lobster, flounder, soft-shell clams or other bivalves from Boston Harbor, or bluefish from anywhere on the coast.</p></div>
+    <div class="card"><h3>Forecasts and official pages</h3><ul class="ow-links" id="owLinks"></ul></div>
+  </div>
+  <h3 style="margin-top:28px">Where to fish and launch</h3>
+  <div class="grid" id="owSpots"></div>
+  <p class="small mut" style="margin:24px 0 0">For planning only, not for navigation. Conditions change quickly, so check the official marine forecast before going out.</p>
 </div></div>
 </section>
 
@@ -1247,7 +1314,7 @@ footer nav a{padding:6px 0}
   <div class="wrap">
     <div><img src="logo-white.png" alt="Quincy Shores Living" width="126" height="80" style="display:block;height:80px;width:auto;margin-bottom:10px"><span class="small">Your neighborhood, every month.</span><address class="small" style="font-style:normal;margin-top:6px;color:#cfdbe8">P.O. Box 2345, Quincy, MA 02169</address><div class="soc" data-soc style="margin-top:14px"></div></div>
     <div class="fr">
-      <nav aria-label="Footer"><a href="#news">News</a><a href="#guides">Guides</a><a href="#events">Events</a><a href="#sports">Sports</a><a href="#local">Tides &amp; Homes</a><a href="#contests">Contests</a><a href="#magazine">Magazine</a><a href="#advertise">Advertise</a><a href="#editor">Editor desk</a></nav>
+      <nav aria-label="Footer"><a href="#news">News</a><a href="#guides">Guides</a><a href="#events">Events</a><a href="#sports">Sports</a><a href="#local">Tides &amp; Homes</a><a href="#water">On the Water</a><a href="#contests">Contests</a><a href="#magazine">Magazine</a><a href="#advertise">Advertise</a><a href="#editor">Editor desk</a></nav>
       <div class="disc" role="contentinfo" aria-label="Disclosures">
         <p><b>Disclosures.</b> Quincy Shores Living is an independently owned community publication. Content on this site is for general information only and is not legal, financial, medical, tax, real estate or other professional advice.</p>
         <p><b>Advertising.</b> We are supported by local advertisers. Paid placements, including ads, sponsorships, Business Spotlights, 3 on the Shore picks, Featured Events and contest sponsorships, may be compensated and are labeled as sponsored, featured or presented by. Advertisers do not control our news coverage, and appearing on this site is not an endorsement of any business, product or service.</p>
@@ -1275,6 +1342,7 @@ footer nav a{padding:6px 0}
   <a href="#dining">🍽️ Where to eat</a>
   <a href="#guides">📍 Guides</a>
   <a href="#local">🌊 Tides &amp; homes</a>
+  <a href="#water">🎣 Surf &amp; fishing</a>
   <a href="#services">🧰 Local services</a>
   <a href="#museums">🖼️ Museums &amp; attractions</a>
   <a href="#kids">🛝 Fun for kids</a>
@@ -1308,6 +1376,7 @@ footer nav a{padding:6px 0}
 <script src="passport.js"></script>
 <script src="experts.js"></script>
 <script src="guides.js"></script>
+<script src="water.js"></script>
 <script src="services.js"></script>
 <script src="alerts.js"></script>
 <script src="neighbors.js"></script>
@@ -1648,9 +1717,9 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
  ${deals?`<h3 style="margin:32px 0 12px">This week\u2019s deals</h3><div class="deals">${deals}</div>`:''}
  <div class="nl"><div><b>3 on the Shore, in your inbox every Thursday</b><p class="small mut" style="margin:4px 0 0">Three picks, their specials and the week\u2019s best local deals. Free.</p></div><button type="button" onclick="document.getElementById('signupBtn').click();setTimeout(()=>{const c=document.getElementById('suShore');if(c)c.checked=true},50)">Sign me up</button></div>`}
 
-const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
+const views=['home','spotlight','citizen','feature','news','events','sports','local','water','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}{const nt={museums:'Museums & Attractions',kids:'Fun for Kids',transit:'Getting Around'}[h];if(nt){gTab=nt;renderGuides();h='guides'}}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}const toTides=h==='tides';if(toTides)h='local';if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
+  let h=location.hash.slice(1);if(h==='surf'||h==='fishing')h='water';if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}{const nt={museums:'Museums & Attractions',kids:'Fun for Kids',transit:'Getting Around'}[h];if(nt){gTab=nt;renderGuides();h='guides'}}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}const toTides=h==='tides';if(toTides)h='local';if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
@@ -1703,7 +1772,7 @@ function renderTides(){
 renderTides();
 (async()=>{try{const d=new Date(),b=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');const c=new AbortController();setTimeout(()=>c.abort(),5000);
  const r=await fetch(`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${b}&range=192&station=${TD.stationId||'8443970'}&product=predictions&datum=MLLW&time_zone=lst_ldt&interval=hilo&units=english&format=json&application=QuincyShoresLiving`,{signal:c.signal});
- const j=await r.json();if(j.predictions&&j.predictions.length){TD={...TD,predictions:j.predictions};renderTides()}}catch(e){}})();
+ const j=await r.json();if(j.predictions&&j.predictions.length){TD={...TD,predictions:j.predictions};window.QSL_TIDES=TD;renderTides();dispatchEvent(new Event('qsl-tides'))}}catch(e){}})();
 /* ---- real estate ---- */
 (function(){const R=window.QSL_HOMES;if(!R)return;const M=R.market,$$=n=>'$'+Math.round(n).toLocaleString('en-US'),pc=(a,b)=>{const v=(a-b)/b*100;return `<span class="${v>=0?'up':'dn'}">${v>=0?'\u25b2':'\u25bc'} ${Math.abs(v).toFixed(1)}%</span>`};
  if(M){document.getElementById('mktH').textContent='Market snapshot \u00b7 '+M.month;
@@ -2020,7 +2089,7 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 (function(){const dlg=document.getElementById('searchDlg'),q=document.getElementById('sQ'),res=document.getElementById('sRes');if(!dlg)return;
  let idx=null;
  function build(){const I=[],add=(g,t,s,u,ext,txt)=>I.push({g,t,s,u,ext,k:(t+' '+s+' '+(txt||'')).toLowerCase()});
-  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#tides'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Museums and attractions','#museums'],['Fun for kids: playgrounds, skating, storytime','#kids'],['Getting around: MBTA Red Line, buses, ferry, parking','#transit'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
+  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#tides'],['On the Water: surf, waves, wind and fishing','#water'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Museums and attractions','#museums'],['Fun for kids: playgrounds, skating, storytime','#kids'],['Getting around: MBTA Red Line, buses, ferry, parking','#transit'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
   ((window.QSL_WIRE||{}).items||[]).forEach(w=>add('News',w.h,w.d+' \u00b7 '+w.src,w.u,true,w.s+' '+w.t));
   const T=new Date().toISOString().slice(0,10);
   ((window.QSL_EVENTS||{}).items||[]).filter(e=>e.date>=T).forEach(e=>add('Events',e.title,new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(e.time?' \u00b7 '+e.time:'')+' \u00b7 '+e.venue,e.u,true,(e.desc||'')+' '+e.cat+' '+(e.cost||'')+' '+(e.addr||'')));
@@ -2663,6 +2732,64 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
   var rc=document.getElementById('reoCta');if(rc&&RS.url){rc.target='_blank';rc.rel='noopener sponsored'}
   var ft=document.getElementById('reoFt');if(ft)ft.hidden=true}
  else if(!R){var ro=document.querySelector('.reo');if(ro)ro.hidden=true}
+})();
+</script>
+<script>
+/* ---- On the Water: live conditions from the National Weather Service and NOAA (public domain) ---- */
+(function(){
+const D=window.QSL_WATER,$=i=>document.getElementById(i);if(!D||!$('v-water'))return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='America/New_York',tm=d=>new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}),dy=d=>new Date(d).toLocaleDateString('en-US',{weekday:'short',timeZone:TZ});
+const DIR={N:'north',NNE:'north-northeast',NE:'northeast',ENE:'east-northeast',E:'east',ESE:'east-southeast',SE:'southeast',SSE:'south-southeast',S:'south',SSW:'south-southwest',SW:'southwest',WSW:'west-southwest',W:'west',WNW:'west-northwest',NW:'northwest',NNW:'north-northwest'};
+const S={wind:null,buoy:null,wave:null,load:true};
+const get=(u,j)=>{const c=new AbortController();setTimeout(()=>c.abort(),10000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return j?r.json():r.text()})};
+/* fixed content */
+{const md=new Date().toLocaleDateString('en-CA',{timeZone:TZ}).slice(5),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],f=x=>M[+x.slice(0,2)-1]+' '+(+x.slice(3));
+ $('owRuleNote').innerHTML=`Massachusetts ${esc(D.rulesYear)} rules for anglers north of Cape Cod, checked ${esc(D.checked)}. Seasons and limits can change during the year, so confirm on the <a href="${esc(D.rulesUrl)}" target="_blank" rel="noopener">state rules page</a> before keeping a fish.`;
+ $('owRules').innerHTML=D.fish.map(x=>{const o=x.open.find(r=>md>=r[0]&&md<=r[1]),yr=x.open.length===1&&x.open[0][0]==='01-01'&&x.open[0][1]==='12-31';
+  const sea=yr?`All year: ${esc(x.open[0][2])} a day`:x.open.map(r=>`${f(r[0])} to ${f(r[1])}: ${esc(r[2])} a day`).join('<br>');
+  return `<tr><th scope="row">${esc(x.n)}</th><td class="${o?'ow-op':'ow-cl'}">${o?'Open':'Closed'}</td><td>${esc(x.size)}</td><td>${sea}${x.note?`<small>${esc(x.note)}</small>`:''}</td></tr>`}).join('');
+ $('owSpots').innerHTML=D.spots.map(s=>`<div class="card"><span class="tag">${esc(s.tag)}</span><h3 style="margin:10px 0 2px">${esc(s.n)}</h3><p class="small mut">${esc(s.a)}</p><p>${esc(s.p)}</p><a href="${esc(s.u)}" target="_blank" rel="noopener">Details</a></div>`).join('');
+ $('owLinks').innerHTML=D.links.map(l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a><span>${esc(l.s)}</span></li>`).join('')}
+/* sunrise and sunset for Quincy, worked out from the date */
+function sun(rise){const r=Math.PI/180,lat=42.2529,lon=-71.0023,k=new Date().toLocaleDateString('en-CA',{timeZone:TZ}).split('-').map(Number),n=Math.round((Date.UTC(k[0],k[1]-1,k[2])-Date.UTC(2000,0,1))/864e5);
+ const J=n-lon/360,M=(357.5291+.98560028*J)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),L=(M+C+282.9372)%360,T=2451545+J+.0053*Math.sin(M*r)-.0069*Math.sin(2*L*r),d=Math.asin(Math.sin(L*r)*Math.sin(23.44*r)),w=Math.acos((Math.sin(-.833*r)-Math.sin(lat*r)*Math.sin(d))/(Math.cos(lat*r)*Math.cos(d)))/r;
+ return new Date((T+(rise?-1:1)*w/360-2440587.5)*864e5)}
+const card=(k,n,s)=>`<div class="card"><span class="k">${k}</span><span class="n">${n}</span><span class="s">${s||''}</span></div>`;
+function draw(){const wait=S.load?'Loading':'Not available',now=Date.now(),b=S.buoy,w=S.wind&&S.wind.find(p=>+new Date(p.endTime)>now);
+ const P=((window.QSL_TIDES||{}).predictions||[]).map(x=>({d:+new Date(x.t.replace(' ','T')),type:x.type,v:+x.v})).sort((a,c)=>a.d-c.d),next=P.filter(x=>x.d>now);
+ $('owNow').innerHTML=card('Wind, Quincy Bay',w?esc(w.windSpeed):wait,w?`From the ${DIR[w.windDirection]||esc(w.windDirection)}. Forecast for this hour.`:'')
+  +card('Tide',next[0]?(next[0].type==='H'?'Rising':'Falling'):'Not available',next[0]?`${next[0].type==='H'?'High':'Low'} at ${tm(next[0].d)}, ${next[0].v.toFixed(1)} ft`:'')
+  +card('Waves, Boston buoy',b&&b.h!=null?b.h.toFixed(1)+' ft':wait,b&&b.h!=null?(b.p!=null?`${Math.round(b.p)} seconds apart. `:'')+`Measured ${tm(b.ht)}.`:'')
+  +card('Water temperature',b&&b.t!=null?Math.round(b.t)+'\u00b0F':wait,b&&b.t!=null?`At the Boston buoy, ${tm(b.tt)}.`:'')
+  +card('Daylight',tm(sun(true)),`Sunset at ${tm(sun(false))}`);
+ $('owSrc').textContent='Wind is a National Weather Service forecast. The buoy is NOAA station 44013, about 16 nautical miles east of Boston, where seas are rougher than in Quincy Bay.';
+ $('owTide').innerHTML=next.length?`<table class="ow-t"><tbody>${next.slice(0,5).map(x=>`<tr><th scope="row">${x.type==='H'?'High':'Low'}</th><td>${dy(x.d)} ${tm(x.d)}</td><td>${x.v.toFixed(1)} ft</td></tr>`).join('')}</tbody></table>`:'<p>Tide times are updating.</p>';
+ const up=S.wind&&S.wind.filter(p=>+new Date(p.endTime)>now).filter((p,i)=>i%3===0).slice(0,8);
+ $('owWind').innerHTML=up&&up.length?`<table class="ow-t"><thead><tr><th scope="col">Time</th><th scope="col">Wind</th><th scope="col">Air</th><th scope="col">Sky</th></tr></thead><tbody>${up.map(p=>`<tr><th scope="row">${dy(p.startTime)} ${new Date(p.startTime).toLocaleTimeString('en-US',{hour:'numeric',timeZone:TZ})}</th><td>${esc(p.windDirection)} ${esc(p.windSpeed)}</td><td>${esc(p.temperature)}\u00b0</td><td>${esc(p.shortForecast)}</td></tr>`).join('')}</tbody></table>`:S.load?'<p>Loading the forecast.</p>':'<p>The live forecast didn\u2019t load. <a href="https://forecast.weather.gov/shmrn.php?mz=anz230" target="_blank" rel="noopener">See the Boston Harbor marine forecast</a>.</p>';
+ $('owWave').innerHTML=S.wave&&S.wave.length?`<table class="ow-t"><thead><tr><th scope="col">When</th><th scope="col">Height</th><th scope="col">Period</th></tr></thead><tbody>${S.wave.map(x=>`<tr><th scope="row">${x.l}</th><td>${x.h<1?'Under 1 ft':Math.round(x.h)+' ft'}</td><td>${x.p?Math.round(x.p)+' sec':'Not given'}</td></tr>`).join('')}</tbody></table><p class="small mut" style="margin:12px 0 0">Source: National Weather Service.</p>`:S.load?'<p>Loading the forecast.</p>':'<p>The live forecast didn\u2019t load. <a href="https://www.ndbc.noaa.gov/station_page.php?station=44013" target="_blank" rel="noopener">See the Boston buoy readings</a>.</p>'}
+/* National Weather Service grid values come as "start/PT6H" blocks */
+const MM=x=>{const m=/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(x)||[];return((+m[1]||0)*24+(+m[2]||0))*36e5};
+const at=(L,t)=>{const v=((L||{}).values||[]).find(x=>{const[a,d]=x.validTime.split('/');const s=+new Date(a);return t>=s&&t<s+MM(d)});return v&&v.value!=null?v.value:null};
+function waves(g){const out=[],now=Date.now(),hr=d=>+new Date(d).toLocaleString('en-US',{hour:'numeric',hourCycle:'h23',timeZone:TZ});
+ for(let t=Math.ceil(now/36e5)*36e5;out.length<7&&t<now+96*36e5;t+=36e5){const h=hr(t);if(h!==8&&h!==16)continue;const m=at(g.waveHeight,t);if(m==null)continue;
+  out.push({l:`${dy(t)} ${h===8?'morning':'afternoon'}`,h:/ft|foot/i.test(g.waveHeight.uom||'')?m:m*3.28084,p:at(g.wavePeriod,t)})}return out}
+function buoy(t){const L=t.trim().split(/\r?\n/),H=L[0].replace('#','').trim().split(/\s+/),o={},now=Date.now();
+ for(const r of L.slice(2,40)){const c=r.trim().split(/\s+/),v=k=>{const x=c[H.indexOf(k)];return x==null||x==='MM'?null:+x},when=Date.UTC(+c[0],+c[1]-1,+c[2],+c[3],+c[4]);if(!(now-when<6*36e5))break;
+  if(o.h==null&&v('WVHT')!=null){o.h=v('WVHT')*3.28084;o.p=v('DPD');o.ht=when}if(o.t==null&&v('WTMP')!=null){o.t=v('WTMP')*9/5+32;o.tt=when}if(o.h!=null&&o.t!=null)break}
+ return o}
+let last=0;
+async function load(){if(Date.now()-last<15*6e4)return;last=Date.now();const N='https://api.weather.gov';
+ const J=[
+  get(N+'/points/42.28,-70.99',1).then(p=>get(p.properties.forecastHourly,1)).then(j=>{S.wind=j.properties.periods;draw()}),
+  get(N+'/points/42.28,-70.8',1).then(p=>get(p.properties.forecastGridData,1)).then(j=>{S.wave=waves(j.properties);draw()}),
+  get('/buoy/44013.txt').then(t=>{S.buoy=buoy(t);draw()}),
+  get(N+'/alerts/active?zone=ANZ230',1).then(j=>{$('owAlert').innerHTML=(j.features||[]).map(f=>f.properties).map(a=>`<div class="ow-warn"><b>${esc(a.event)} for Boston Harbor</b>${esc(a.headline||'')}</div>`).join('')})];
+ await Promise.allSettled(J);S.load=false;draw()}
+const shown=()=>{if($('v-water').classList.contains('on')){draw();load()}},jump=()=>{const i={'#surf':'owSurf','#fishing':'owFish'}[location.hash];if(i)$(i).scrollIntoView()};
+document.querySelectorAll('[data-ow]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.ow).scrollIntoView()));
+addEventListener('hashchange',()=>setTimeout(()=>{shown();jump()},0));addEventListener('qsl-tides',draw);setInterval(shown,6e4);
+draw();shown();jump();
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
