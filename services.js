@@ -138,6 +138,7 @@ items:[
  {n:"Quincy College",cat:"Kids, Classes & Schools",s:"Community college",a:"1250 Hancock Street",p:"(617) 984-1700",u:"https://quincycollege.edu"},
  {n:"South Shore Children's Chorus",cat:"Kids, Classes & Schools",s:"Youth choir",a:"444 Washington Street",p:"(508) 369-6306",u:"https://www.sscchorus.org/"},
  {n:"The Woodward School",cat:"Kids, Classes & Schools",s:"Independent girls school",a:"1102 Hancock St",p:"(617) 773-5610",u:"https://www.thewoodwardschool.org"},
+ {n:"Jae Hun Kim Taekwon-Do",cat:"Kids, Classes & Schools",s:"Taekwon-do for children and adults",a:"1415 Hancock Street",p:"(617) 773-2000",u:"https://tkd-boston.com/locations-schedules/"},
  {n:"Brian's Kennels",cat:"Pets",s:"Kennel, training and grooming",a:"55 Hancock Street",p:"(617) 773-8373",u:"http://brianskennels.com"},
  {n:"Pink & Blue Pet Grooming",cat:"Pets",s:"Pet grooming",a:"259 Copeland Street",p:"(339) 235-9997",u:""},
  {n:"SeasideK9s",cat:"Pets",s:"Dog daycare and grooming",a:"405 Sea Street",p:"",u:"https://seasidek9s.com"},
