@@ -128,6 +128,7 @@ items:[
  {n:"Stone & Ivy Salon and Skin Care",cat:"Beauty, Spas & Fitness",s:"Hair and skin care",a:"25 School Street, Suite D",p:"",u:"http://www.stoneivysalon.com/"},
  {n:"Urban Beauty Lounge",cat:"Beauty, Spas & Fitness",s:"Beauty salon",a:"371 Billings Road",p:"(617) 481-5416",u:"http://urbanbeautylounge.com"},
  {n:"Wellness Aesthetics",cat:"Beauty, Spas & Fitness",s:"Med spa",a:"1354 Hancock St, Suite 206",p:"",u:"http://wellness-aesthetics.com/"},
+ {n:"RLuxe Nails & Spa",cat:"Beauty, Spas & Fitness",s:"Nails, waxing, facials and lashes",a:"1361A Hancock Street",p:"(617) 770-4343",u:"https://rluxnailsandspa.wordpress.com/"},
  {n:"Adams Montessori School",cat:"Kids, Classes & Schools",s:"Montessori school",a:"310 Adams St",p:"(617) 773-8200",u:"https://www.adamsmontessori.org"},
  {n:"Bailemos Dance Studio",cat:"Kids, Classes & Schools",s:"Ballroom dance lessons",a:"1515 Hancock Street, 3rd Floor",p:"(917) 209-1587",u:"https://Bostonbailemosdance.com"},
  {n:"EKS Music School",cat:"Kids, Classes & Schools",s:"Music lessons",a:"101 Adams Street, Suite 20",p:"(617) 770-7677",u:""},
