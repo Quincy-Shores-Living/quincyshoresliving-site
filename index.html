@@ -2016,7 +2016,7 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
   (U?`<div class="lbl">Next up</div><div class="row nxt"><b>${fd(U.date)}${U.time?', '+esc(U.time):''}</b><span>${T[U.team]} ${esc(U.sport)} ${U.home===false?'at':'vs.'} ${esc(U.opp)}</span></div>`:'');})();
 
 
-/* ---- weather (live from Open-Meteo, with the morning backup in weather.js) ---- */
+/* ---- weather (live from the National Weather Service, with the morning backup in weather.js) ---- */
 (function(){const box=document.getElementById('wx');if(!box)return;
  const C={clear:'Clear',partly_cloudy:'Partly cloudy',cloudy:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy_rain:'Heavy rain',snow:'Snow',sleet:'Sleet',storm:'Thunderstorms'};
  const sun='<circle cx="16" cy="16" r="6" fill="#f3b54a"/><g stroke="#f3b54a" stroke-width="2" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></g>';
@@ -2027,7 +2027,9 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
   drizzle:cl(3,4,'#cfdbe8')+drops(3,'#4fb7bd'),rain:cl(3,4,'#a9bcd2')+drops(3,'#1e7f86'),heavy_rain:cl(3,4,'#8aa0ba')+drops(4,'#1e7f86'),snow:cl(3,4,'#cfdbe8')+flakes,sleet:cl(3,4,'#cfdbe8')+drops(2,'#4fb7bd')+'<circle cx="19" cy="27" r="1.8" fill="#9fc3e8"/>',
   storm:cl(3,4,'#8aa0ba')+'<path d="M17 19l-4 6h4l-2 5 6-8h-4l2-3z" fill="#f3b54a"/>'};
  const icon=c=>`<svg viewBox="0 0 32 32" aria-hidden="true">${I[c]||I.cloudy}</svg>`;
- const wmo=c=>c===0?'clear':c<=2?'partly_cloudy':c===3?'cloudy':c<=48?'fog':c<=57?'drizzle':c<=65?(c>=65?'heavy_rain':'rain'):c<=67?'sleet':c<=77?'snow':c<=82?(c===82?'heavy_rain':'rain'):c<=86?'snow':'storm';
+ const nws=(t,p)=>{t=String(t||'').toLowerCase();const wet=p==null||p>=30;
+  if(wet){if(/thunder|t-storm/.test(t))return'storm';if(/sleet|freezing|wintry|ice|(rain.*snow|snow.*rain)/.test(t))return'sleet';if(/snow|flurr|blizzard/.test(t))return'snow';if(/heavy rain/.test(t))return'heavy_rain';if(/drizzle/.test(t))return'drizzle';if(/rain|shower/.test(t))return'rain'}
+  if(/fog/.test(t))return'fog';if(/partly|mostly sunny|mostly clear/.test(t))return'partly_cloudy';if(/sunny|clear|fair/.test(t))return'clear';return'cloudy'};
  let W=window.QSL_WEATHER,live=false;
  function draw(){if(!W||!W.daily||!W.daily.length){box.hidden=true;return}box.hidden=false;
   const td=new Date();const tk=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
@@ -2035,18 +2037,24 @@ document.querySelectorAll('[data-ad]').forEach(fillAd);
   document.getElementById('wxBtn').innerHTML=`${icon(cur.cond)}<b>${Math.round(cur.temp)}\u00b0</b><span class="tx">${esc(cur.text||C[cur.cond]||'')}</span><span class="hl">H ${Math.round(t.hi)}\u00b0 \u00b7 L ${Math.round(t.lo)}\u00b0</span>`;
   document.getElementById('wxBtn').setAttribute('aria-label',`Quincy weather: ${Math.round(cur.temp)} degrees, ${cur.text||C[cur.cond]||''}. Open 5-day forecast`);
   document.getElementById('wxDays').innerHTML=days.slice(0,5).map((d,i)=>`<div><span>${i===0?'Today':new Date(d.date+'T12:00').toLocaleDateString('en-US',{weekday:'short'})}</span>${icon(d.cond)}<b>${Math.round(d.hi)}\u00b0</b> <i>${Math.round(d.lo)}\u00b0</i>${d.pop>=30?`<em>${d.pop}%</em>`:''}</div>`).join('');
-  document.getElementById('wxSrc').textContent=live?'Live conditions from Open-Meteo.':'Forecast updated this morning.';}
+  document.getElementById('wxSrc').textContent=live?'Live forecast from the National Weather Service.':'Forecast updated this morning.';}
  const btn=document.getElementById('wxBtn'),pan=document.getElementById('wxPanel');
  btn.addEventListener('click',e=>{e.stopPropagation();const o=pan.hidden;pan.hidden=!o;btn.setAttribute('aria-expanded',o)});
  document.addEventListener('click',e=>{if(!box.contains(e.target)){pan.hidden=true;btn.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){pan.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
  {const A=(window.QSL_ADS||{})['weather-presented'];const el=document.getElementById('wxAd');if(A){const S=A.sponsor;el.innerHTML=S&&S.name?`<a class="wx-sp on" href="${esc(S.url||'#')}" target="_blank" rel="noopener sponsored"><span><small>Weather presented by</small><b>${esc(S.name)}</b>${S.line?`<span style="font-size:12px;opacity:.85">${esc(S.line)}</span>`:''}</span><span class="btn" style="min-height:32px;padding:0 10px;font-size:12px">${esc(S.cta||'Learn more')}</span></a>`:`<div class="wx-sp ph"><span><small>Weather presented by</small><b>Your business here</b></span><a href="#advertise" style="font-weight:600">Advertise \u2192</a></div>`}}
  draw();
- (async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),5000);
-  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=42.2529&longitude=-71.0023&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=6',{signal:c.signal});
-  const j=await r.json();if(!j.daily||!j.current)return;
-  W={current:{temp:j.current.temperature_2m,cond:wmo(j.current.weather_code)},daily:j.daily.time.map((d,i)=>({date:d,hi:j.daily.temperature_2m_max[i],lo:j.daily.temperature_2m_min[i],cond:wmo(j.daily.weather_code[i]),pop:j.daily.precipitation_probability_max[i]||0}))};
-  W.current.text=C[W.current.cond];live=true;draw()}catch(e){}})();
+ (async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),10000);
+  const get=u=>fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const pt=(await get('https://api.weather.gov/points/42.2529,-71.0023')).properties;
+  const [H,F]=(await Promise.all([get(pt.forecastHourly),get(pt.forecast)])).map(j=>j.properties.periods);
+  const now=H.find(p=>+new Date(p.endTime)>Date.now());if(!now||!F.length)return;
+  const pop=p=>(p.probabilityOfPrecipitation||{}).value||0,old=(W&&W.daily)||[],by={};
+  F.forEach(p=>{const k=p.startTime.slice(0,10),o=by[k]=by[k]||{date:k,pop:0};if(p.isDaytime){o.hi=p.temperature;o.d=p}else if(+p.startTime.slice(11,13)>=12||o.lo==null){o.lo=p.temperature;o.n=p}o.pop=Math.max(o.pop,pop(p))});
+  const daily=Object.values(by).map(o=>{const b=old.find(x=>x.date===o.date),hrs=H.filter(p=>p.startTime.slice(0,10)===o.date).map(p=>p.temperature),s=o.d||o.n;
+   if(o.hi==null)o.hi=b?b.hi:hrs.length?Math.max(...hrs):null;return{date:o.date,hi:o.hi,lo:o.lo,pop:o.pop,cond:nws(s.shortForecast,pop(s))}}).filter(o=>o.hi!=null&&o.lo!=null);
+  if(!daily.length)return;
+  W={current:{temp:now.temperature,cond:nws(now.shortForecast,pop(now)),text:now.shortForecast},daily};live=true;draw()}catch(e){}})();
 })();
 
 renderWire();renderGuides();renderCount();route();

@@ -1,4 +1,4 @@
-/* Quincy weather backup (the page also tries live conditions from Open-Meteo). Refreshed each morning.
+/* Quincy weather backup (the page also tries live conditions from the National Weather Service). Refreshed each morning.
    cond: clear | partly_cloudy | cloudy | fog | drizzle | rain | heavy_rain | snow | sleet | storm */
 window.QSL_WEATHER={updated:"2027-01-02T04:54",
 current:{temp:31,cond:"partly_cloudy",text:"Partly cloudy"},
