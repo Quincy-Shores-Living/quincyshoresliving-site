@@ -1,14 +1,14 @@
 /* High school sports: recent results + upcoming games for North Quincy (Red Raiders) and Quincy (Presidents).
    team: "nq" | "qhs" | "co" (Quincy/North Quincy co-op). Scores are ours-theirs from that team's view. Updated daily. */
 window.QSL_SPORTS={
-updated:"2027-01-01",
+updated:"2027-01-02",
 records:[
  {team:"nq",sport:"Girls Basketball",rec:"3-3"},
  {team:"nq",sport:"Boys Basketball",rec:"4-1"},
  {team:"qhs",sport:"Boys Basketball",rec:"4-2"},
  {team:"qhs",sport:"Girls Basketball",rec:"3-2"},
- {team:"co",sport:"Boys Hockey",rec:"3-3"},
- {team:"co",sport:"Girls Hockey",rec:"1-3-2"}
+ {team:"co",sport:"Boys Hockey",rec:"4-3"},
+ {team:"co",sport:"Girls Hockey",rec:"1-4-2"}
 ],
 results:[
  {team:"qhs",sport:"Boys Basketball",date:"2026-12-30",opp:"Barnstable",home:null,us:55,them:66,u:"https://www.maxpreps.com/news/gWKuErImuk6EIRBLnxCHPA/basketball-recap-quincy-comes-up-short-in-high-profile-game-with-barnstable.htm",src:"MaxPreps"},
