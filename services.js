@@ -250,5 +250,6 @@ items:[
  {n:"Target North Quincy",cat:"Shops, Hotels & Fun",s:"General merchandise store",a:"289 Hancock St",p:"(617) 706-9953",u:"https://www.target.com/sl/north-quincy-t-station/3325"},
  {n:"The Next Chapter Books & More",cat:"Shops, Hotels & Fun",s:"Independent bookstore",a:"1147 Hancock St",p:"(617) 481-9075",u:"https://thenextchapter-booksandmore.com"},
  {n:"Toodie's Fine Jewelry",cat:"Shops, Hotels & Fun",s:"Fine jewelry store",a:"1163 Hancock St",p:"(617) 479-9464",u:""},
- {n:"Wollaston Yacht Club",cat:"Shops, Hotels & Fun",s:"Yacht club",a:"692 Quincy Shore Drive",p:"(617) 477-8448",u:"https://wollastonyc.com"}
+ {n:"Wollaston Yacht Club",cat:"Shops, Hotels & Fun",s:"Yacht club",a:"692 Quincy Shore Drive",p:"(617) 477-8448",u:"https://wollastonyc.com"},
+ {n:"Metro by T-Mobile",cat:"Shops, Hotels & Fun",s:"Prepaid phones and wireless plans",a:"1363 Hancock Street",p:"(617) 328-1278",u:"https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-quincy-ma-10231556/"}
 ]};
