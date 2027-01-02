@@ -1276,6 +1276,9 @@ footer nav a{padding:6px 0}
   <a href="#guides">📍 Guides</a>
   <a href="#local">🌊 Tides &amp; homes</a>
   <a href="#services">🧰 Local services</a>
+  <a href="#museums">🖼️ Museums &amp; attractions</a>
+  <a href="#kids">🛝 Fun for kids</a>
+  <a href="#transit">🚇 Getting around</a>
   <a href="#city">🏛️ City info</a>
   <a href="#passport">🎟️ Shop local passport</a>
   <a href="#contests">🏆 Contests</a>
@@ -1524,6 +1527,9 @@ const guides={
  'Where to Eat & Drink':'dining',
  '3 on the Shore':'three',
  'Shop Local Passport':'passport',
+ 'Museums & Attractions':'museums',
+ 'Fun for Kids':'kids',
+ 'Getting Around':'transit',
  'City Info':'city',
  'Local Services':'services'
 };
@@ -1542,6 +1548,25 @@ function renderDining(){const G=window.QSL_GUIDES||{},L=G.dining||[];if(!L.lengt
 function renderCity(){const G=window.QSL_GUIDES||{},C=G.city||[];
  return `<div class="grid">${gAdMix(C.map(sec=>`<section class="card"><h3>${sec.icon?`<span aria-hidden="true">${sec.icon}</span> `:''}${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a>`:i.tel?`<a href="tel:${esc(i.tel)}">${esc(i.t)}</a>`:esc(i.t)}</b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`),{2:'guides-city-card1',4:'guides-city-card2'})}</div>${gAdBanner('guides-city-banner')}`}
 document.getElementById('gBody').addEventListener('click',e=>{const b=e.target.closest('#dHoods button');if(b){dHood=b.dataset.h;renderGuides()}});
+/* Getting Around, Museums & Attractions, Fun for Kids: data in guides.js */
+const gMap=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Quincy, MA');
+const gPick={museums:'All',kids:'All'};
+function gPlaces(page,L,tests,word){const F=Object.keys(tests);if(!F.includes(gPick[page]))gPick[page]='All';const on=gPick[page],list=L.filter(tests[on]);
+ return `<div class="chips" role="group" aria-label="Filter places" style="margin-bottom:16px">${F.map(f=>`<button type="button" aria-pressed="${f===on}" data-gp="${page}" data-f="${esc(f)}">${esc(f)} (${L.filter(tests[f]).length})</button>`).join('')}</div>
+ <div class="grid">${list.map(x=>`<div class="card entry" data-sid="${QSLcal.sid(x.n)}"><h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)}${x.w?' \u00b7 '+esc(x.w):''}</div><p>${esc(x.p)}</p>${x.when?`<p class="small" style="margin:0 0 4px"><b>When:</b> ${esc(x.when)}</p>`:''}${x.cost?`<p class="small" style="margin:0 0 8px"><b>Cost:</b> ${esc(x.cost)}</p>`:''}<p class="small" style="margin:0;display:flex;flex-wrap:wrap;gap:4px 14px"><a href="${gMap(x.addr)}" target="_blank" rel="noopener">${esc(x.addr)} \u2197</a><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Details for ${esc(x.n)}">Details \u2197</a></p>${QSLcal.itemShare(page,QSLcal.sid(x.n),x.n,`${x.n} \u2014 ${word} in Quincy`)}</div>`).join('')}</div>`}
+function renderMuseums(){const L=(window.QSL_GUIDES||{}).museums||[];if(!L.length)return'<p class="mut">This guide is coming soon.</p>';
+ return gPlaces('museums',L,{'All':()=>true,'Year-round':x=>x.season==='year','Seasonal':x=>x.season==='seasonal','Free':x=>!!x.free},'a place to visit')}
+const gDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gKids=()=>((window.QSL_GUIDES||{}).kids||[]).filter(x=>!x.until||x.until>=gDay());
+function renderKids(){const L=gKids();if(!L.length)return'<p class="mut">This guide is coming soon.</p>';
+ const seen=new Set(),ev=((window.QSL_EVENTS||{}).items||[]).filter(e=>e.cat==='Family & Kids'&&e.date>=gDay()).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).filter(e=>!seen.has(e.title)&&seen.add(e.title)).slice(0,6);
+ return (ev.length?`<section class="card" style="margin-bottom:24px"><h3>Coming up for families</h3><ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 24px">${ev.map(e=>`<li><b><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)} \u2197</a></b><br><span class="small mut">${new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}${e.time?' \u00b7 '+esc(e.time):''} \u00b7 ${esc(e.venue)}</span></li>`).join('')}</ul><p class="small" style="margin:14px 0 0"><a href="#events">See all events</a></p></section>`:'')+
+ gPlaces('kids',L,{'All':()=>true,'Free':x=>!!x.free,'Indoor':x=>x.w==='Indoor','Outdoor':x=>x.w==='Outdoor'},'fun for kids')}
+function renderTransit(){const T=(window.QSL_GUIDES||{}).transit;if(!T)return'<p class="mut">This guide is coming soon.</p>';
+ return `<h3 style="margin:0 0 12px">Red Line stations</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${T.stations.map(s=>`<div class="card entry" data-sid="${QSLcal.sid(s.n+' station')}"><h3>${esc(s.n)}</h3><div class="meta"><a href="${gMap(s.n+' MBTA station')}" target="_blank" rel="noopener">${esc(s.addr)} \u2197</a></div><p class="small" style="margin:10px 0 4px"><b>Parking:</b> ${esc(s.park)}</p><p class="small" style="margin:0 0 4px"><b>Buses:</b> ${esc(s.bus)}</p><p class="small" style="margin:0 0 12px"><b>Access:</b> ${esc(s.acc)}</p><a href="${esc(s.u)}" target="_blank" rel="noopener" aria-label="Next trains and station details for ${esc(s.n)}">Next trains and details \u2197</a></div>`).join('')}</div>
+ <section class="card" style="margin:24px 0"><h3>Quincy bus schedules</h3><p class="small mut" style="margin:0 0 12px">These routes all stop at Quincy Center. Pick one for its map and times.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${T.buses.map(b=>`<a href="https://www.mbta.com/schedules/${esc(b)}/line" target="_blank" rel="noopener" aria-label="Route ${esc(b)} schedule" style="display:inline-grid;place-items:center;min-width:58px;min-height:44px;border:1px solid var(--line);border-radius:9px;font-weight:600;text-decoration:none">${esc(b)}</a>`).join('')}</div></section>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${T.more.map(sec=>`<section class="card"><h3><span aria-hidden="true">${sec.icon}</span> ${esc(sec.h)}</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${sec.items.map(i=>`<li><b><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} \u2197</a></b><br><span class="small mut">${esc(i.d)}</span></li>`).join('')}</ul></section>`).join('')}</div>`}
+document.getElementById('gBody').addEventListener('click',e=>{const b=e.target.closest('button[data-gp]');if(b){const p=b.dataset.gp,f=b.dataset.f;gPick[p]=f;renderGuides();[...document.querySelectorAll('#gBody button[data-gp]')].find(x=>x.dataset.f===f)?.focus()}});
 /* Local Services directory: data in services.js */
 const svS={c:'',q:'',all:false};
 const svTag='<span class="sv-tag">Featured</span>',svTel=p=>'tel:'+p.replace(/\D/g,''),svWeb=b=>b.u?`<a href="${esc(b.u)}"${b.u.startsWith('mailto:')?'':' target="_blank" rel="noopener'+(b.featured?' sponsored':'')+'"'} aria-label="${b.u.startsWith('mailto:')?'Email':'Website for'} ${esc(b.n)}">${b.u.startsWith('mailto:')?'Email':'Website'}</a>`:'';
@@ -1569,15 +1594,19 @@ const cal=[['Mon Dec 22','City council meeting','City Hall, 6:30 PM'],['Wed Dec 
 let gTab=store.get('qsl-gtab','Where to Eat & Drink');if(!(gTab in guides))gTab='Where to Eat & Drink';
 function renderGuides(){
   document.getElementById('gTabs').innerHTML=Object.keys(guides).map(k=>`<button role="tab" aria-selected="${k===gTab}" data-g="${esc(k)}">${esc(k)}</button>`).join('');
+  {const t=document.getElementById('gTabs'),b=t.querySelector('[aria-selected=true]');requestAnimationFrame(()=>{if(b)t.scrollLeft=Math.max(0,b.offsetLeft-t.offsetLeft-16)})}
   const g=guides[gTab];let h='';
   if(g==='three'){h=renderShore3()}
   else if(g==='passport'){h='<div id="ppRoot"></div>';setTimeout(function(){window.qslPassport&&window.qslPassport()},0)}
   else if(g==='dining'){h=renderDining()}
   else if(g==='city'){h=renderCity()}
+  else if(g==='museums'){h=renderMuseums()}
+  else if(g==='kids'){h=renderKids()}
+  else if(g==='transit'){h=renderTransit()}
   else if(g==='services'){h=renderServices();setTimeout(function(){window.qslExperts&&window.qslExperts()},0)}
   document.getElementById('gBody').innerHTML=h;
-  {const GN=window.QSL_GUIDES||{};document.getElementById('gNote').textContent=g==='dining'?'Listings checked '+(GN.checked||'recently')+'. Hours change, so call ahead or check the restaurant\u2019s site. Own a Quincy restaurant that\u2019s missing? Email quincyshoresliving.bvm@gmail.com.':g==='city'?'Phone numbers and links checked December 2026. In an emergency, always call 911.':g==='services'?'Listings checked '+((window.QSL_SERVICES||{}).checked||'recently')+'. Featured businesses are paid placements. Details can change, so call ahead. Own a Quincy business that\u2019s missing or needs a correction? Email quincyshoresliving.bvm@gmail.com.':''}
-  {const map={'Where to Eat & Drink':'guides-eat','3 on the Shore':'guides-specials','Local Services':'guides-services','City Info':'guides-city','Shop Local Passport':'guides-passport'};const el=document.getElementById('gAd');const id=map[gTab];el.className='ad strip';el.removeAttribute('hidden');el.style.display='';if(id){el.dataset.ad=id;fillAd(el)}else{el.hidden=true;el.style.display='none'}}
+  {const GN=window.QSL_GUIDES||{};document.getElementById('gNote').textContent=g==='dining'?'Listings checked '+(GN.checked||'recently')+'. Hours change, so call ahead or check the restaurant\u2019s site. Own a Quincy restaurant that\u2019s missing? Email quincyshoresliving.bvm@gmail.com.':g==='museums'||g==='kids'?'Details checked '+(GN.exploreChecked||'recently')+'. Hours, seasons and prices change, so check before you go. Know a spot we should add? Email quincyshoresliving.bvm@gmail.com.':g==='transit'?'Fares, parking and routes checked '+(GN.exploreChecked||'recently')+'. Quincy Shores Living is not part of the MBTA; see mbta.com for live service.':g==='city'?'Phone numbers and links checked December 2026. In an emergency, always call 911.':g==='services'?'Listings checked '+((window.QSL_SERVICES||{}).checked||'recently')+'. Featured businesses are paid placements. Details can change, so call ahead. Own a Quincy business that\u2019s missing or needs a correction? Email quincyshoresliving.bvm@gmail.com.':''}
+  {const map={'Where to Eat & Drink':'guides-eat','3 on the Shore':'guides-specials','Local Services':'guides-services','City Info':'guides-city','Museums & Attractions':'guides-museums','Fun for Kids':'guides-kids','Getting Around':'guides-transit','Shop Local Passport':'guides-passport'};const el=document.getElementById('gAd');const id=map[gTab];el.className='ad strip';el.removeAttribute('hidden');el.style.display='';if(id){el.dataset.ad=id;fillAd(el)}else{el.hidden=true;el.style.display='none'}}
 }
 document.getElementById('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gTab=b.dataset.g;store.set('qsl-gtab',gTab);renderGuides()}});
 
@@ -1621,7 +1650,7 @@ function renderShore3(){const S=window.QSL_SHORE3;if(!S)return'';
 
 const views=['home','spotlight','citizen','feature','news','events','sports','local','guides','contests','magazine','advertise','editor'];
 function route(){
-  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}const toTides=h==='tides';if(toTides)h='local';if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
+  let h=location.hash.slice(1);if(h==='shore'){gTab='3 on the Shore';renderGuides();h='guides'}if(QSL_PP_OFF&&(h==='passport'||h==='rewards'))h='guides';if(h==='passport'||h==='rewards'){window.qslPpTab=h;gTab='Shop Local Passport';renderGuides();h='guides'}if(h==='city'){gTab='City Info';renderGuides();h='guides'}{const nt={museums:'Museums & Attractions',kids:'Fun for Kids',transit:'Getting Around'}[h];if(nt){gTab=nt;renderGuides();h='guides'}}if(h==='dining'){gTab='Where to Eat & Drink';renderGuides();h='guides'}if(h==='services'){gTab='Local Services';renderGuides();h='guides'}const toTides=h==='tides';if(toTides)h='local';if(h==='weekend'){h='events';window.qslEvWhen&&window.qslEvWhen('weekend')}
   const v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
@@ -1991,13 +2020,16 @@ const pad=n=>String(n).padStart(2,'0'),now=new Date(),nowKey=now.getFullYear()+'
 (function(){const dlg=document.getElementById('searchDlg'),q=document.getElementById('sQ'),res=document.getElementById('sRes');if(!dlg)return;
  let idx=null;
  function build(){const I=[],add=(g,t,s,u,ext,txt)=>I.push({g,t,s,u,ext,k:(t+' '+s+' '+(txt||'')).toLowerCase()});
-  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#tides'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
+  [['Today','#'],['News','#news'],['Events','#events'],['High school sports and scores','#sports'],['Tides','#tides'],['Real estate and home sales','#local'],['Where to eat and drink','#dining'],['3 on the Shore weekend specials','#shore'],['Shop Local Passport: collect stamps at local businesses and win prizes','#passport'],['Local services directory: dentists, banks, home repair, senior care','#services'],['City info: trash, snow, schools, phone numbers','#city'],['Museums and attractions','#museums'],['Fun for kids: playgrounds, skating, storytime','#kids'],['Getting around: MBTA Red Line, buses, ferry, parking','#transit'],['Contests and Best of Quincy','#contests'],['Magazine','#magazine'],['Advertise with us','#advertise']].filter(([,u])=>!(window.qslPpOff&&u==='#passport')).forEach(([t,u])=>add('Pages',t,'',u,false));
   ((window.QSL_WIRE||{}).items||[]).forEach(w=>add('News',w.h,w.d+' \u00b7 '+w.src,w.u,true,w.s+' '+w.t));
   const T=new Date().toISOString().slice(0,10);
   ((window.QSL_EVENTS||{}).items||[]).filter(e=>e.date>=T).forEach(e=>add('Events',e.title,new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(e.time?' \u00b7 '+e.time:'')+' \u00b7 '+e.venue,e.u,true,(e.desc||'')+' '+e.cat+' '+(e.cost||'')+' '+(e.addr||'')));
   const G=window.QSL_GUIDES||{};
   (G.dining||[]).forEach(r=>add('Restaurants',r.n,r.c+' \u00b7 '+r.hood+' \u00b7 '+r.addr,'#dining',false,r.p));
   ((window.QSL_SERVICES||{}).items||[]).forEach(b=>add('Local services',b.n,[b.s,b.p||b.a].filter(Boolean).join(' \u00b7 '),'#services',false,b.cat+' '+b.a));
+  (G.museums||[]).forEach(x=>add('Museums & attractions',x.n,x.c+' \u00b7 '+x.addr,'#museums',false,x.p));
+  (G.kids||[]).filter(x=>!x.until||x.until>=T).forEach(x=>add('Fun for kids',x.n,x.c+' \u00b7 '+x.addr,'#kids',false,x.p+' '+x.w));
+  if(G.transit){G.transit.stations.forEach(x=>add('Getting around',x.n+' station','Red Line \u00b7 '+x.addr,'#transit',false,'mbta train subway t parking bus '+x.bus));G.transit.more.forEach(sec=>sec.items.forEach(i=>add('Getting around',i.t,i.d,i.u,true,sec.h+' mbta')))}
   (G.city||[]).forEach(sec=>sec.items.forEach(i=>add('City info',i.t,i.d,i.u||(i.tel?'tel:'+i.tel:'#city'),!!i.u,sec.h)));
   const S=window.QSL_SPORTS||{};const TN={nq:'North Quincy',qhs:'Quincy High',co:'Quincy/North Quincy'};
   (S.upcoming||[]).filter(g=>g.date>=T).forEach(g=>add('Games',`${TN[g.team]||''} ${g.sport} ${g.home===false?'at':'vs.'} ${g.opp}`,new Date(g.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(g.time?' \u00b7 '+g.time:'')+(g.where?' \u00b7 '+g.where:''),'#sports',false,'game schedule upcoming'));

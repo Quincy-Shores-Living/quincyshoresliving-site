@@ -83,5 +83,62 @@ city:[
  {h:"City Hall & library",icon:"🏛️",items:[
   {t:"City of Quincy",d:"Departments, permits, meetings and city news.",u:"https://www.quincyma.gov/"},
   {t:"Thomas Crane Public Library",d:"Main library in Quincy Center plus neighborhood branches.",u:"https://thomascranelibrary.org/"}]}
+],
+/* Getting Around, Museums & Attractions and Fun for Kids tabs.
+   when = hours or season, cost = price text (leave "" to hide either). free:true = shows under the Free filter.
+   museums: season = "year" or "seasonal". kids: w = "Indoor" or "Outdoor"; until = last day to show it, "YYYY-MM-DD" (optional). */
+exploreChecked:"January 2027",
+transit:{
+stations:[
+ {n:"North Quincy",addr:"Hancock St and Hunt St",bus:"210, 211, 217",park:"Garage, $5 weekdays, $3 weekends. Overnight parking allowed.",acc:"Elevators to the platform",u:"https://www.mbta.com/stops/place-nqncy"},
+ {n:"Wollaston",addr:"90 Woodbine St",bus:"211",park:"$6 weekdays, $3 weekends. No overnight parking.",acc:"Elevators to the platform",u:"https://www.mbta.com/stops/place-wlsta"},
+ {n:"Quincy Center",addr:"Hancock St, across from 1250 Hancock",bus:"Most Quincy bus routes",park:"No MBTA garage here. Plan to walk, bus or get dropped off.",acc:"Accessible. Also a Commuter Rail stop.",u:"https://www.mbta.com/stops/place-qnctr"},
+ {n:"Quincy Adams",addr:"Burgin Pkwy and Centre St",bus:"230, 238",park:"Garage, $9 weekdays, $3 weekends. Overnight parking allowed. MBTA riders use the A side for now.",acc:"Elevators to the platform",u:"https://www.mbta.com/stops/place-qamnl"}
+],
+buses:["210", "211", "215", "216", "217", "220", "222", "225", "230", "236", "238", "245"],
+more:[
+ {h:"Check before you go",icon:"🔔",items:[
+  {t:"Red Line alerts",d:"Delays, shuttle buses and elevator notices, straight from the MBTA.",u:"https://www.mbta.com/schedules/Red/alerts"},
+  {t:"Planned 2027 Red Line work",d:"Early MBTA plans list closures that reach Quincy on April 8–12, April 24–25 and Aug. 7–15. Dates may change.",u:"https://www.dotnews.com/2026/11/24/t-plans-24-days-of-diversions-on-red-line-in-27-braintree-branch-is-main-focus-of-work/"}]},
+ {h:"Fares",icon:"💳",items:[
+  {t:"Subway $2.40, local bus $1.70",d:"One way. Children 11 and under ride free. Tap a CharlieCard, credit card or phone.",u:"https://www.mbta.com/fares"},
+  {t:"Reduced fares",d:"See who qualifies and how to apply.",u:"https://www.mbta.com/fares/reduced"}]},
+ {h:"Quincy ferry",icon:"⛴️",items:[
+  {t:"Ferry schedule and alerts",d:"Seasonal boats link Squantum Point in Marina Bay with the Aquarium dock in Boston and Logan Airport. Check dates before you go.",u:"https://www.mbta.com/schedules/Boat-F7/alerts"},
+  {t:"Parking at the dock",d:"Free daily at Squantum Point Park, no overnight parking. Bus 211 connects to North Quincy station.",u:"https://www.mbta.com/stops/Boat-Quincy"}]},
+ {h:"Logan Airport",icon:"✈️",items:[
+  {t:"Logan Express from Quincy Adams",d:"The Braintree airport bus moved to the Quincy Adams garage for now. Reserve parking ahead.",u:"https://www.massport.com/logan-airport/getting-to-logan/logan-express/braintree"}]}
+]},
+museums:[
+ {n:"Adams National Historical Park",c:"Presidential homes",addr:"1250 Hancock St",p:"Start at the visitor center, then tour the birthplaces of John and John Quincy Adams and the family's later home, Peace Field.",when:"Visitor center: weekdays 11–4 in winter. The homes are closed until spring.",cost:"Homes $15 in season, under 16 free",season:"year",u:"https://www.nps.gov/adam/planyourvisit/hours.htm"},
+ {n:"United First Parish Church",c:"Church of the Presidents",addr:"1306 Hancock St",p:"Two presidents and their first ladies rest in the Adams family crypt below this Quincy Center church.",when:"Tours mid-April to mid-November. Call 617-773-0062 for days.",cost:"By donation",free:true,season:"seasonal",u:"https://ufpc.org/visitors-program-1"},
+ {n:"Quincy Historical Society",c:"Local history museum",addr:"8 Adams St",p:"Quincy's own story, told inside the old Adams Academy.",when:"Mon, Tue, Thu and Fri, 10–3",cost:"Free",free:true,season:"year",u:"https://quincyhistory.org/"},
+ {n:"Hancock Adams Common",c:"Park and statues",addr:"1305 Hancock St",p:"Lawns, fountains and bronze statues fill the space between City Hall and the church, where Hancock Street traffic once ran.",when:"",cost:"Free",free:true,season:"year",u:"https://theclio.com/entry/106521"},
+ {n:"Hancock Cemetery",c:"Historic burial ground",addr:"1307 Hancock St",p:"Early Quincy leaders and veterans of the Revolution are buried here, with graves dating from 1630 to 1854.",when:"",cost:"",season:"year",u:"https://www.nps.gov/adam/planyourvisit/nearbyattractions.htm"},
+ {n:"USS Salem & U.S. Naval Shipbuilding Museum",c:"Navy ship museum",addr:"549 South St, Pier 3",p:"Climb aboard a Navy cruiser docked at the old Fore River shipyard.",when:"Weekends mid-April to late November, 10–4; Fridays too in summer (2026 hours)",cost:"$20 adults, $15 ages 4–12, 3 and under free",season:"seasonal",u:"https://www.uss-salem.org/visit/"},
+ {n:"Quincy Quarry & Granite Workers Museum",c:"Granite history",addr:"Lyons Turning Mill, Quarry Hills Dr",p:"Meet the stonecutters behind the city's granite trade, inside a former turning mill.",when:"First weekend of the month through November, 11–3. Call 617-472-1322.",cost:"",season:"seasonal",u:"https://discoverquincy.com/museum-attraction/quincy-quarry-and-granite-workers-museum/"},
+ {n:"Quincy Quarries Reservation",c:"Climbing and skyline views",addr:"Ricciuti Dr",p:"Old granite quarries turned state park, with rock climbing, short hikes and a view of Boston. Swimming is not allowed.",when:"Dawn to dusk",cost:"Free, with free parking",free:true,season:"year",u:"https://mass.gov/locations/quincy-quarries-reservation"},
+ {n:"Granite Railway Incline",c:"Historic site",addr:"75 Mullin Ave",p:"A surviving piece of the 1826 railroad that hauled Quincy granite for the Bunker Hill Monument.",when:"",cost:"",season:"year",u:"https://discoverquincy.com/museum-attraction/granite-railway-incline/"},
+ {n:"Quincy House",c:"Historic house tour",addr:"20 Muirhead St",p:"The Quincy family's country house in Wollaston, now cared for by Historic New England.",when:"Saturdays mid-May to mid-November, tours 9–1",cost:"$15 adults, $13 seniors and students, $7 children",season:"seasonal",u:"https://www.historicnewengland.org/property/quincy-house/"},
+ {n:"Dorothy Quincy Homestead",c:"Historic house tour",addr:"34 Butler Rd",p:"A 1686 house and National Historic Landmark that was home to generations of Quincys.",when:"Summer open houses, Thu–Sat 11–3 (2026 season)",cost:"$10",season:"seasonal",u:"https://discoverquincy.com/museum-attraction/dorothy-quincy-homestead/"},
+ {n:"Abigail Adams Cairn",c:"Revolutionary War landmark",addr:"1 Viden Rd",p:"A stone marker where Abigail Adams and young John Quincy watched the Battle of Bunker Hill. Parking is limited on this residential street.",when:"Dawn to dusk",cost:"",season:"year",u:"https://www.nps.gov/places/abigail-adams-cairn.htm"},
+ {n:"Moswetuset Hummock",c:"Native American historic site",addr:"440 E Squantum St",p:"A quarter-mile loop around the wooded seat of Chickatawbut, a leader of the Massachusett people in the 1620s.",when:"Dawn to dusk",cost:"Free",free:true,season:"year",u:"https://www.nsrwa.org/listing/moswetuset-hummock/"},
+ {n:"Thomas Crane Public Library",c:"Landmark building",addr:"40 Washington St",p:"The historic Richardson building draws architecture fans. Ask about guided tours.",when:"Mon–Thu 9–9, Fri–Sat 9–5, Sun 1–5",cost:"Free",free:true,season:"year",u:"https://tcplquincy.org/visit/locations/"},
+ {n:"QArts Gallery",c:"Art gallery",addr:"1229 Hancock St",p:"Changing shows by local artists, run by the Quincy Art Association.",when:"Usually Thu–Fri 2–5, Sat–Sun 12–5. Run by volunteers, so check first.",cost:"",season:"year",u:"https://www.quincyartma.org/contact-8"}
+],
+kids:[
+ {n:"Hancock Street outdoor rink",c:"Ice skating",addr:"1485 Hancock St",p:"Free skating in the middle of Quincy Center, with rentals on site. Kids 13 and under need an adult.",when:"Mon–Sat noon–8, Sun 10–6, through Feb. 21",cost:"Free",free:true,w:"Outdoor",until:"2027-02-21",u:"https://patch.com/massachusetts/quincy/hit-ice-free-downtown-quincy-winter"},
+ {n:"Thomas Crane Public Library",c:"Storytimes, crafts and book clubs",addr:"40 Washington St",p:"Programs for babies through grade 7 at the main library, with more at the branches.",when:"See the library's events calendar",cost:"Free",free:true,w:"Indoor",u:"https://tcplquincy.org/youth/kids/"},
+ {n:"Olindy's Bowling Lanes",c:"Candlepin bowling",addr:"170 Quincy Ave",p:"Small balls and bumpers on all 16 lanes make this an easy first bowling trip.",when:"Open daily most of the year. Hours vary, so call 617-472-3597.",cost:"Paid",w:"Indoor",u:"https://olindysbowling.com/"},
+ {n:"Hale Family YMCA",c:"Swim, gymnastics and sports",addr:"79 Coddington St",p:"Swim lessons, youth basketball, karate, gymnastics and more. Nonmembers can sign up for classes at a higher rate.",when:"Winter session Jan. 2–Mar. 27. Call 617-479-8500.",cost:"Paid",w:"Indoor",u:"https://ssymca-media-offload.s3.amazonaws.com/wp-content/uploads/2026/11/24085857/FINAL.Winter-2027-Program-Guide_WEB.pdf"},
+ {n:"Faxon Park",c:"Playground and woods",addr:"1 Faxon Park Rd",p:"Separate play areas for younger and older kids, a climbing rock, swings, picnic tables and wooded trails.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/faxon-park/"},
+ {n:"Arthur Boyson Park",c:"Playground",addr:"10 Heron Rd",p:"Swings, climbers and a seesaw, plus a shade pavilion and basketball court. Listed as wheelchair accessible; only two parking spots.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/arthur-boyson-park/"},
+ {n:"Merrymount Park",c:"Playground and fields",addr:"1 Merrymount Pkwy",p:"The city's largest park has a playground, ball fields, Pageant Field and plenty of parking.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/merrymount-park/"},
+ {n:"Caddy Memorial Park",c:"Playground by the beach",addr:"Quincy Shore Dr at Furnace Brook Pkwy",p:"A playground with its own parking lot near Wollaston Beach.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/caddy-memorial-park/"},
+ {n:"Monroe Playground & Skate Park",c:"Skate park",addr:"Pond St",p:"Skate park, basketball, a batting cage and a youth soccer field in Quincy Point.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/monroe-playground/"},
+ {n:"Wollaston Beach",c:"Beach",addr:"Quincy Shore Dr",p:"Sand, a seaside walk and a bathhouse, with playgrounds along the shore. Check for lifeguards and water quality before swimming.",when:"Dawn to dusk",cost:"Free, with free parking",free:true,w:"Outdoor",u:"https://mass.gov/locations/quincy-shores-reservation"},
+ {n:"Squantum Point Park",c:"Easy walk",addr:"552 Victory Rd",p:"Flat, accessible paths by the water in Marina Bay, good for strollers and scooters.",when:"Dawn to dusk",cost:"Free",free:true,w:"Outdoor",u:"https://www.nsrwa.org/listing/squantum-point-park/"},
+ {n:"Ryan Boathouse sailing",c:"Summer sailing, ages 8–16",addr:"Merrymount Park, Black's Creek",p:"One-week boating and sailing clinics from the city's Recreation Department.",when:"July and August. Call 617-376-1394 for 2027 dates.",cost:"Paid",w:"Outdoor",u:"https://quincyma.myrec.com/info/activities/program_details.aspx?ProgramID=28632"},
+ {n:"USS Salem",c:"Explore a Navy ship",addr:"549 South St, Pier 3",p:"Kids can see what life was like aboard a real Navy cruiser.",when:"Weekends mid-April to late November (2026 season)",cost:"$15 ages 4–12, 3 and under free",w:"Indoor",u:"https://www.uss-salem.org/visit/"}
 ]
 };
